@@ -1,0 +1,27 @@
+# Source: docs/architecture/candidates/ONTO1-SIM-4LAYER-V0.1/tbox/shapes.sim.ttl
+# Source sha256: cd0a584af86c721b80e7f13f5794e1f301d9e3c75a1c5bc012affb60d44ddb3f
+# 说明：此文件为 JUnit 测试资源，正文逐字复制自上述候选形状；改动候选形状须同步本资源与 Onto1SimShapeValidationTest 的哈希常量。
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix simcard: <https://onto1.sim.invalid/abox/kcard/> .
+@prefix simcust: <https://onto1.sim.invalid/abox/customer/> .
+@prefix simfield: <https://onto1.sim.invalid/fields/> .
+@prefix siml1: <https://onto1.sim.invalid/l1#> .
+@prefix siml2: <https://onto1.sim.invalid/l2#> .
+@prefix siml3: <https://onto1.sim.invalid/l3#> .
+@prefix siml4: <https://onto1.sim.invalid/l4#> .
+@prefix simprod: <https://onto1.sim.invalid/abox/product/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+siml1:SourceIdentifierShape a sh:NodeShape ;
+  sh:targetClass siml1:SourceIdentifier ;
+  sh:message "MISSING_SOURCE_IDENTIFIER（fail_closed=true）" ;
+  sh:property [ sh:path simfield:sourceSystem ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:message "MISSING_SOURCE_SYSTEM" ] ;
+  sh:property [ sh:path simfield:objectType ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:message "MISSING_OBJECT_TYPE" ] ;
+  sh:property [ sh:path simfield:originalId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:message "MISSING_ORIGINAL_ID" ; sh:pattern "^[A-Za-z][A-Za-z0-9_-]*$" ] ;
+  sh:property [ sh:path simfield:validFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ; sh:minLength 1 ; sh:message "MISSING_VALIDITY_WINDOW" ] ;
+  sh:property [ sh:path simfield:extractedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:minLength 1 ; sh:message "MISSING_EXTRACTED_AT" ] ;
+  sh:property [ sh:path simfield:authorizationBasis ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:message "MISSING_AUTHORIZATION_BASIS" ] .
