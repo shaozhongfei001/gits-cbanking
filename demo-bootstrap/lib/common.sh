@@ -10,6 +10,7 @@ BOOTSTRAP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 : "${GITS_ROOT:=$(cd "${BOOTSTRAP_DIR}/.." && pwd)}"
 : "${KERT_ROOT:=$(cd "${GITS_ROOT}/../Leibniz-KERT" && pwd 2>/dev/null || echo "${GITS_ROOT}/../Leibniz-KERT")}"
+: "${LIGHTRAG_ROOT:=$(cd "${GITS_ROOT}/../lightrag" && pwd 2>/dev/null || echo "${GITS_ROOT}/../lightrag")}"
 
 BUNDLE_DIR="${BUNDLE_DIR:-${BOOTSTRAP_DIR}/bundle}"
 

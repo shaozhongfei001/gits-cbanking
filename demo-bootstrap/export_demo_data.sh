@@ -9,9 +9,10 @@
 #   3. 导出结束生成 MANIFEST.json（每项含文件数/体积/sha256），供目标机校验。
 #
 # 用法：
-#   ./export_demo_data.sh                 # 完整导出
-#   ./export_demo_data.sh --slim          # 剔除 90_control/jobs 历史执行结果（省 ~6.6M）
-#   ./export_demo_data.sh --no-gits       # 只导出 KERT 侧（GITS 数据走 git）
+#   ./export_demo_data.sh                 # 完整导出（GITS + KERT + LightRAG）
+#   ./export_demo_data.sh --slim          # 剔除历史执行结果与大语料（省空间）
+#   ./export_demo_data.sh --no-gits       # 跳过 GITS 侧
+#   ./export_demo_data.sh --no-lightrag   # 跳过 LightRAG 侧
 #   ./export_demo_data.sh --tarball       # 额外打包为 tar.gz 便于传输
 #   ./export_demo_data.sh --dest <dir>    # 指定导出目录（默认 bundle/）
 
@@ -20,33 +21,36 @@ source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/common.sh"
 
 SLIM=0
 NO_GITS=0
+NO_LIGHTRAG=0
 TARBALL=0
 DEST="${BUNDLE_DIR}"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --slim)     SLIM=1; shift ;;
-    --no-gits)  NO_GITS=1; shift ;;
-    --tarball)  TARBALL=1; shift ;;
-    --dest)     DEST="${2:?--dest 需要参数}"; shift 2 ;;
-    -h|--help)  sed -n '2,20p' "${BASH_SOURCE[0]}"; exit 0 ;;
-    *)          die "未知参数: $1（用 --help 查看用法）" ;;
+    --slim)        SLIM=1; shift ;;
+    --no-gits)     NO_GITS=1; shift ;;
+    --no-lightrag) NO_LIGHTRAG=1; shift ;;
+    --tarball)     TARBALL=1; shift ;;
+    --dest)        DEST="${2:?--dest 需要参数}"; shift 2 ;;
+    -h|--help)     sed -n '2,20p' "${BASH_SOURCE[0]}"; exit 0 ;;
+    *)             die "未知参数: $1（用 --help 查看用法）" ;;
   esac
 done
 
 log "=================================================================="
-log " GITS + KERT 演示数据导出"
+log " GITS + KERT + LightRAG 演示数据导出"
 log "=================================================================="
-log "GITS_ROOT : ${GITS_ROOT}"
-log "KERT_ROOT : ${KERT_ROOT}"
-log "导出目标  : ${DEST}"
-log "模式      : $([[ $SLIM -eq 1 ]] && echo slim || echo full) / $([[ $NO_GITS -eq 1 ]] && echo 'KERT only' || echo 'GITS+KERT')"
+log "GITS_ROOT     : ${GITS_ROOT}"
+log "KERT_ROOT     : ${KERT_ROOT}"
+log "LIGHTRAG_ROOT : ${LIGHTRAG_ROOT}"
+log "导出目标      : ${DEST}"
+log "模式          : $([[ $SLIM -eq 1 ]] && echo slim || echo full)"
 log ""
 
 assert_dir "${KERT_ROOT}" "KERT 仓库根目录（可用 KERT_ROOT 环境变量覆盖）"
 
 # 准备导出目录（覆盖式：已存在时同名文件被覆盖，重复导出幂等）
-mkdir -p "${DEST}/kert" "${DEST}/gits"
+mkdir -p "${DEST}/kert" "${DEST}/gits" "${DEST}/lightrag"
 MANIFEST="${DEST}/MANIFEST.json"
 
 # ---------------------------------------------------------------- 工具函数
@@ -225,6 +229,74 @@ if [[ $NO_GITS -eq 0 ]]; then
   fi
 fi
 
+# ================================================================ LIGHTRAG 侧
+if [[ $NO_LIGHTRAG -eq 0 ]]; then
+  step "导出 LightRAG 侧数据"
+  if [[ -d "${LIGHTRAG_ROOT}" ]]; then
+    # 1) 当前知识库（.env WORKING_DIR=./rag_storage_bailian，启动即加载）
+    if [[ -d "${LIGHTRAG_ROOT}/rag_storage_bailian" ]]; then
+      copy_dir "${LIGHTRAG_ROOT}/rag_storage_bailian" "lightrag/rag_storage_bailian"
+      add_manifest "LightRAG 知识库(当前)" "vector-store" \
+        "${LIGHTRAG_ROOT}/rag_storage_bailian" "lightrag/rag_storage_bailian" \
+        "graphml+KV+向量；.env WORKING_DIR 指向它，启动即加载"
+    else
+      warn "未找到 ${LIGHTRAG_ROOT}/rag_storage_bailian，跳过"
+    fi
+
+    # 2) 旧知识库（历史快照，非当前库）
+    if [[ -d "${LIGHTRAG_ROOT}/rag_storage" ]]; then
+      copy_dir "${LIGHTRAG_ROOT}/rag_storage" "lightrag/rag_storage"
+      add_manifest "LightRAG 知识库(旧)" "vector-store" \
+        "${LIGHTRAG_ROOT}/rag_storage" "lightrag/rag_storage" \
+        "历史快照，非当前库"
+    fi
+
+    # 3) 语料输入（重新 ingest 用；slim 排除大语料）
+    if [[ -d "${LIGHTRAG_ROOT}/inputs" ]]; then
+      if [[ $SLIM -eq 0 ]]; then
+        copy_dir "${LIGHTRAG_ROOT}/inputs" "lightrag/inputs"
+        add_manifest "LightRAG 语料 inputs" "corpus" \
+          "${LIGHTRAG_ROOT}/inputs" "lightrag/inputs" \
+          "corpus/regulations/ccb_products/__parsed__"
+      else
+        info "$(printf '%-42s %s' 'LightRAG 语料 inputs' 'slim 模式跳过（可直接用 rag_storage_bailian 演示）')"
+      fi
+    fi
+
+    # 4) 配置 .env（无明文 DASHSCOPE key，由环境变量注入）
+    if [[ -f "${LIGHTRAG_ROOT}/.env" ]]; then
+      copy_file "${LIGHTRAG_ROOT}/.env" "lightrag/.env"
+      add_manifest "LightRAG 配置 .env" "config" \
+        "${LIGHTRAG_ROOT}/.env" "lightrag/.env" \
+        "LLM/存储/认证；本地开发默认凭据，生产需更换"
+    fi
+
+    # 5) 工具脚本 + 元数据
+    if [[ -d "${LIGHTRAG_ROOT}/tools" ]]; then
+      copy_dir "${LIGHTRAG_ROOT}/tools" "lightrag/tools"
+      add_manifest "LightRAG 工具脚本 tools" "scripts" \
+        "${LIGHTRAG_ROOT}/tools" "lightrag/tools" \
+        "build_ccb_catalog/fetch_regulations/ingest_corpus/survey"
+    fi
+    if [[ -d "${LIGHTRAG_ROOT}/meta" ]]; then
+      copy_dir "${LIGHTRAG_ROOT}/meta" "lightrag/meta"
+      add_manifest "LightRAG 元数据 meta" "meta" \
+        "${LIGHTRAG_ROOT}/meta" "lightrag/meta" \
+        "_fetch_manifest.json 等法规抓取清单"
+    fi
+
+    # 6) 启动脚本（必须在 lightrag 根目录，与 rag_storage_bailian 平级）
+    for f in start.sh stop.sh readMe.md; do
+      [[ -f "${LIGHTRAG_ROOT}/${f}" ]] && copy_file "${LIGHTRAG_ROOT}/${f}" "lightrag/${f}"
+    done
+    add_manifest "LightRAG 启动脚本" "scripts" \
+      "${LIGHTRAG_ROOT}/start.sh" "lightrag/start.sh" \
+      "start.sh/stop.sh/readMe.md 一并复制"
+  else
+    warn "未找到 lightrag 仓库（${LIGHTRAG_ROOT}），跳过"
+  fi
+fi
+
 # ================================================================ MANIFEST
 step "生成 MANIFEST.json"
 {
@@ -234,8 +306,10 @@ step "生成 MANIFEST.json"
   printf '  "exported_by": "%s",\n' "$(hostname 2>/dev/null || echo unknown)"
   printf '  "mode": "%s",\n' "$([[ $SLIM -eq 1 ]] && echo slim || echo full)"
   printf '  "includes_gits": %s,\n' "$([[ $NO_GITS -eq 1 ]] && echo false || echo true)"
+  printf '  "includes_lightrag": %s,\n' "$([[ $NO_LIGHTRAG -eq 1 ]] && echo false || echo true)"
   printf '  "gits_root": "%s",\n' "${GITS_ROOT}"
   printf '  "kert_root": "%s",\n' "${KERT_ROOT}"
+  printf '  "lightrag_root": "%s",\n' "${LIGHTRAG_ROOT}"
   printf '  "items": [\n'
   first=1
   for it in "${manifest_items[@]}"; do

@@ -50,6 +50,24 @@ if [[ ${SKIP_GITS:-0} -eq 0 ]]; then
 else
   log "  (已跳过)"
 fi
+
+log ""
+log " LightRAG"
+if [[ ${SKIP_LIGHTRAG:-0} -eq 0 ]]; then
+  if [[ -d "${LIGHTRAG_ROOT}" ]]; then
+    check "知识库 rag_storage_bailian"  "${LIGHTRAG_ROOT}/rag_storage_bailian" dir
+    check "配置 .env"                    "${LIGHTRAG_ROOT}/.env" file
+    check "启动脚本 start.sh"            "${LIGHTRAG_ROOT}/start.sh" file
+    if [[ -d "${LIGHTRAG_ROOT}/inputs" ]]; then
+      check "语料 inputs"                "${LIGHTRAG_ROOT}/inputs" dir
+    fi
+    log "  · 外部派生检索层，需重建 .venv 并设 DASHSCOPE_API_KEY 后 ./start.sh 启动"
+  else
+    log "  (未找到 lightrag 目录，跳过)"
+  fi
+else
+  log "  (已跳过)"
+fi
 log "------------------------------------------------------------"
 
 # 04_serve 版本目录与 parquet 明细

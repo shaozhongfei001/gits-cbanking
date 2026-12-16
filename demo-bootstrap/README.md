@@ -1,8 +1,8 @@
-# GITS + KERT 演示环境数据包与重建脚本
+# GITS + KERT + LightRAG 演示环境数据包与重建脚本
 
 把本机的**测试 / 验证 / 演示数据**盘点、导出，并可在另一台开发机上**一键重建演示环境**。
 
-- 导出：`./export_demo_data.sh`（源机执行，产物在 `bundle/`，当前 **931 个文件 / 72M**）
+- 导出：`./export_demo_data.sh`（源机执行，产物在 `bundle/`，当前 **1201 个文件 / 316M**）
 - 重建：`./init_demo_env.sh --bundle <数据包目录>`（目标机执行）
 
 ---
@@ -12,19 +12,21 @@
 **源机（导出数据）**
 ```bash
 cd /home/szf/dev/gits-cbanking/demo-bootstrap
-./export_demo_data.sh                 # 完整导出到 ./bundle
+./export_demo_data.sh                 # 完整导出到 ./bundle（GITS + KERT + LightRAG）
 ./export_demo_data.sh --tarball       # 额外打包 gits-kert-demo-bundle-<日期>.tar.gz
-./export_demo_data.sh --slim          # 精简：剔除 90_control/jobs 历史执行结果（省 ~6.6M）
+./export_demo_data.sh --slim          # 精简：剔除 jobs 历史 + LightRAG 大语料（省 ~240M）
+./export_demo_data.sh --no-lightrag   # 跳过 LightRAG 侧
 ```
 
 **目标机（重建环境）**
 ```bash
 git clone <gits-cbanking> && git clone <Leibniz-KERT>   # 两仓需在同一父目录下
+# LightRAG 非 git 仓库，需整体迁移（scp/rsync/tar 其目录到同父目录）
 cd gits-cbanking/demo-bootstrap
 ./init_demo_env.sh --bundle /path/to/bundle
 ```
 
-两仓路径可用环境变量覆盖：`GITS_ROOT` / `KERT_ROOT`。
+路径可用环境变量覆盖：`GITS_ROOT` / `KERT_ROOT` / `LIGHTRAG_ROOT`。
 
 ---
 
@@ -81,6 +83,19 @@ cd gits-cbanking/demo-bootstrap
 | V022 | `CUST-CORP-0002~0006` 经营案例 + 12 商机 |
 | V023 | **演示主客户 `CUST-CORP-0003`** 补全 + 商机信号 |
 
+### 2.3 LightRAG（lightrag，外部派生检索层）
+
+> 非 git 仓库，数据必须整体迁移。知识库由 LLM ingest 产生，无法确定性重放，仅支持 restore。
+
+| 数据资产 | 规模 | 说明 |
+|---|---|---|
+| `rag_storage_bailian/` | 12 文件 / 4.4M | **当前知识库**（`.env` 的 `WORKING_DIR` 指向它），graphml + KV + 向量，启动即加载 |
+| `rag_storage/` | 12 文件 / 1.9M | 旧知识库快照（非当前库） |
+| `inputs/` | 60 文件 / 233M | 语料：`corpus`（原始 docx/pdf）、`__parsed__`（解析产物）、`regulations`（法规）、`ccb_products`（产品目录）；重新 ingest 才需要，`--slim` 可剔除 |
+| `.env` | 1 文件 | LLM/存储/认证配置（无明文 DASHSCOPE key，由环境变量注入） |
+| `tools/*.py` | 5 文件 | 建目录/抓法规/ingest/survey 脚本 |
+| `meta/_fetch_manifest.json` | 1 文件 | 6 部对公信贷法规抓取清单 |
+
 ---
 
 ## 3. 目录结构
@@ -92,17 +107,19 @@ demo-bootstrap/
 ├── init_demo_env.sh             目标机一键重建（编排以下步骤）
 ├── lib/common.sh                路径约定、日志、校验公共库
 ├── steps/
-│   ├── 00-prereq.sh             环境前置检查（两仓、Python 依赖、工具链）
+│   ├── 00-prereq.sh             环境前置检查（三仓、Python 依赖、工具链）
 │   ├── 10-restore-kert-workspace.sh  恢复 KERT 工作区（restore / regen）
+│   ├── 15-restore-lightrag.sh        恢复 LightRAG 数据（知识库/语料/配置）
 │   ├── 20-build-kert-graph.sh        Kuzu 产品知识图库
 │   ├── 30-build-analytics.sh         DuckDB 分析库（含造数 CSV 补齐）
 │   ├── 40-verify-gits-data.sh        GITS 数据校验（含 manifest sha256 逐文件比对）
 │   └── 50-smoke.sh                   冒烟：输出数据资产状态总表
-└── bundle/                      导出产物（931 文件 / 72M）
+└── bundle/                      导出产物（1201 文件 / 316M）
     ├── MANIFEST.json            数据清单 + 每项 sha256
     ├── kert/                    bank_front_ws、kuzu、duckdb、seed CSV、demo 输入/产出
-    └── gits/                    scenario-seed、db-migration、knowledge-architecture、
-                                 product-knowledge、specs-data
+    ├── gits/                    scenario-seed、db-migration、knowledge-architecture、
+    │                            product-knowledge、specs-data
+    └── lightrag/                rag_storage_bailian、rag_storage、inputs、.env、tools、meta
 ```
 
 ---
