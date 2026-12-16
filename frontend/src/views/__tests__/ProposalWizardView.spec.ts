@@ -203,6 +203,37 @@ describe('P24 ProposalWizardView C2 degrade', () => {
     expect(draftBox.get('[data-testid="proposal-draft-raw"]').text()).toContain('# 第一章 企业概况')
   })
 
+  it('omits run metadata, status badges and field-name stat cells from the report', async () => {
+    const { generateServiceProposal } = await import('../../api/v14')
+    ;(generateServiceProposal as ReturnType<typeof vi.fn>).mockResolvedValue(proposalFixture())
+    const { wrapper } = await mountP24()
+
+    await wrapper.get('[data-testid="p24-generate"]').trigger('click')
+    await flushPromises()
+
+    const draftBox = wrapper.get('[data-testid="p24-skill-draft"]')
+    expect(draftBox.find('.draft-meta-line').exists()).toBe(false)
+    expect(draftBox.find('.status-row').exists()).toBe(false)
+    expect(draftBox.find('.cover-notice').exists()).toBe(false)
+    expect(draftBox.find('[data-testid="proposal-draft-stats"]').exists()).toBe(false)
+
+    const coverText = draftBox.get('.cover').text()
+    for (const removed of [
+      '类型：INITIAL',
+      'runId RUN-PROPOSAL-1',
+      '非正式草稿 · C2 降级',
+      '回包状态 SUCCESS',
+      '静态预览 · 不写入业务对象',
+      '本页所有业务文字逐字取自',
+    ]) {
+      expect(coverText).not.toContain(removed)
+    }
+    const reportText = draftBox.text()
+    for (const removed of ['章节 · outline.chapters', '引用 · citations', '待确认 · unknowns', '边界 · limitations']) {
+      expect(reportText).not.toContain(removed)
+    }
+  })
+
   it('stores the generated draft for P23/P25 (same runId, no write API)', async () => {
     const { generateServiceProposal } = await import('../../api/v14')
     ;(generateServiceProposal as ReturnType<typeof vi.fn>).mockResolvedValue(proposalFixture())

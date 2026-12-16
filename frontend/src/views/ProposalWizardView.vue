@@ -165,12 +165,14 @@ function goRecord() {
   padding: 32px 34px 48px;
 }
 
-/* ── 表单区 ── */
+/* ── 表单区（沿用报告式白卡 + 品牌蓝上边线 + 项目语义 token） ── */
 .wizard-form {
-  padding: 16px 18px;
-  background: var(--bg-surface, #fff);
-  border: 1px solid var(--border-light, #d0d6e0);
-  border-radius: 13px;
+  padding: 18px 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-top: 3px solid var(--brand-primary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
 }
 
 .form-row {
@@ -182,7 +184,7 @@ function goRecord() {
 
 .form-label {
   font-size: 13px;
-  color: var(--v8-nav-text);
+  color: var(--text-secondary);
 }
 
 .form-select {
@@ -190,26 +192,33 @@ function goRecord() {
   height: 34px;
   padding: 0 10px;
   font-size: 13px;
-  border: 1px solid var(--border-light, #d0d6e0);
-  border-radius: 6px;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
 }
+.form-select:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 1px; }
 
 .form-note {
   margin: 10px 0 0;
   font-size: 12px;
-  line-height: 1.6;
-  color: var(--v8-nav-text);
+  line-height: 1.7;
+  color: var(--text-secondary);
 }
 
 .err {
   margin: 10px 0 0;
+  padding: 9px 12px;
   font-size: 13px;
-  color: #c0392b;
+  color: var(--danger-700);
+  background: var(--color-danger-bg);
+  border: 1px solid var(--color-danger-border);
+  border-radius: var(--radius-xs);
 }
 
 .empty {
   font-size: 13px;
-  color: var(--v8-nav-text);
+  color: var(--text-secondary);
 }
 
 .loading-state {
@@ -218,11 +227,14 @@ function goRecord() {
   justify-content: center;
   gap: 12px;
   padding: 40px 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
 }
 
 .loading-text {
   font-size: 14px;
-  color: var(--v8-nav-text);
+  color: var(--text-secondary);
 }
 
 .draft-container {

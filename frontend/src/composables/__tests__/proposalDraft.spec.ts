@@ -3,6 +3,8 @@ import {
   detectChapterBase,
   draftParagraphs,
   normalizeChapterCode,
+  parseDraftInline,
+  splitParagraphTables,
   splitProposalDraft,
 } from '../proposalDraft'
 
@@ -290,5 +292,42 @@ describe('normalizeChapterCode', () => {
     expect(normalizeChapterCode(null)).toBeNull()
     expect(normalizeChapterCode(undefined)).toBeNull()
     expect(normalizeChapterCode('CH-')).toBeNull()
+  })
+})
+
+describe('parseDraftInline · 行内标记切分', () => {
+  it('逐字保留文字，仅标注加粗/代码/来源/事实标签类型', () => {
+    const source = '**交易规模。** 客户月均交易量为 2.8 亿元。（F，来源：enterpriseData.transactionSummary，2025-01-01）【C】'
+    const tokens = parseDraftInline(source)
+    expect(tokens.map(t => t.type)).toEqual(['strong', 'text', 'src', 'lab'])
+    // 标记由元素承载：把 strong 还原为 **text** 后与原文逐字比对
+    const rendered = tokens.map(t => (t.type === 'strong' ? `**${t.text}**` : t.text)).join('')
+    expect(rendered).toBe(source)
+  })
+
+  it('无标记时返回单个 text token', () => {
+    expect(parseDraftInline('公司成立于 2005 年。')).toEqual([
+      { type: 'text', text: '公司成立于 2005 年。' },
+    ])
+  })
+})
+
+describe('splitParagraphTables · 报告式表格切分', () => {
+  it('连续竖线行切成表头与数据行，跳过 Markdown 分隔行', () => {
+    const blocks = splitParagraphTables([
+      '前文说明。',
+      '| 指标 | 数值 | 口径 |\n| --- | --- | --- |\n| 授信使用率 | 66.7% | 中等偏上 |',
+    ])
+    expect(blocks).toEqual([
+      { kind: 'text', text: '前文说明。' },
+      { kind: 'table', table: { head: ['指标', '数值', '口径'], rows: [['授信使用率', '66.7%', '中等偏上']] } },
+    ])
+  })
+
+  it('无表格时逐段保留原文', () => {
+    expect(splitParagraphTables(['第一段。', '第二段第一行\n第二段第二行'])).toEqual([
+      { kind: 'text', text: '第一段。' },
+      { kind: 'text', text: '第二段第一行\n第二段第二行' },
+    ])
   })
 })

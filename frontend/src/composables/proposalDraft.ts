@@ -365,3 +365,80 @@ export function normalizeChapterCode(ref: string | null | undefined): string | n
   if (!digits) return null
   return `CH${digits[0].padStart(2, '0')}`
 }
+
+/* ── 报告式展现的展示层切分（不改写正文文字） ────────────────── */
+
+export interface InlineToken {
+  type: 'text' | 'strong' | 'code' | 'src' | 'lab'
+  text: string
+}
+
+/** 行内标记：`**加粗**` / `` `代码` `` / 中文括号来源标注 / 【F】事实标签。 */
+const RE_INLINE_TOKEN = /(\*\*[^*]+\*\*|`[^`]+`|（[^（）]*(?:来源|标签|日期|推断|计划|基于)[^（）]*）|（[FCHPAB][，,][^（）]*）|【[FCHPAB]】)/g
+
+/**
+ * 把一段正文切成可逐片段渲染的 token；未命中的文字原样返回，
+ * 组件按 type 选择元素，不使用 v-html，也不增删任何字符。
+ */
+export function parseDraftInline(text: string): InlineToken[] {
+  const tokens: InlineToken[] = []
+  let cursor = 0
+  for (const match of text.matchAll(RE_INLINE_TOKEN)) {
+    const at = match.index ?? 0
+    if (at > cursor) tokens.push({ type: 'text', text: text.slice(cursor, at) })
+    const raw = match[0]
+    if (raw.startsWith('**')) tokens.push({ type: 'strong', text: raw.slice(2, -2) })
+    else if (raw.startsWith('`')) tokens.push({ type: 'code', text: raw.slice(1, -1) })
+    else if (raw.startsWith('【')) tokens.push({ type: 'lab', text: raw })
+    else tokens.push({ type: 'src', text: raw })
+    cursor = at + raw.length
+  }
+  if (cursor < text.length) tokens.push({ type: 'text', text: text.slice(cursor) })
+  return tokens
+}
+
+export interface DraftTable {
+  head: string[]
+  rows: string[][]
+}
+
+export type PresentationBlock =
+  | { kind: 'text'; text: string }
+  | { kind: 'table'; table: DraftTable }
+
+const RE_TABLE_DIVIDER = /^:?-{2,}:?$/
+
+/** 把 draftParagraphs 的输出再切成「正文段 / 表格」两类，供报告式表格化渲染。 */
+export function splitParagraphTables(paragraphs: string[]): PresentationBlock[] {
+  const blocks: PresentationBlock[] = []
+  for (const paragraph of paragraphs) {
+    const lines = paragraph.split('\n')
+    let pendingText: string[] = []
+    let pendingTable: string[] = []
+    const flushText = () => {
+      const text = pendingText.join('\n').trim()
+      if (text) blocks.push({ kind: 'text', text })
+      pendingText = []
+    }
+    const flushTable = () => {
+      if (!pendingTable.length) return
+      const parsed = pendingTable
+        .map(line => line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim()))
+        .filter(cells => !cells.every(cell => RE_TABLE_DIVIDER.test(cell) || cell === ''))
+      if (parsed.length) blocks.push({ kind: 'table', table: { head: parsed[0], rows: parsed.slice(1) } })
+      pendingTable = []
+    }
+    for (const line of lines) {
+      if (line.trim().startsWith('|')) {
+        if (pendingText.length) flushText()
+        pendingTable.push(line)
+      } else {
+        if (pendingTable.length) flushTable()
+        pendingText.push(line)
+      }
+    }
+    if (pendingTable.length) flushTable()
+    else flushText()
+  }
+  return blocks
+}
