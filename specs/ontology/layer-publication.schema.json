@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gientech.com/gits/kno/ontology/layer-publication.schema.json",
+  "title": "ONTO1 Four-Layer Publication",
+  "description": "L1 公共语义 / L2 KERT 元模型 / L3 GITS 运行本体 / L4 注册表与兼容集的分层发布合同。每层独立版本线、Owner、ACL 与流水线；latest 仅导航，生产钉值必须固定 versionIRI + contentHash。状态为候选 Proposal，非生效声明；复用既有 status=CANDIDATE 词汇，不引入新状态词汇。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "layer",
+    "releaseId",
+    "versionIRI",
+    "contentHash",
+    "authorityEntity",
+    "hostingRepo",
+    "status"
+  ],
+  "properties": {
+    "layer": {
+      "type": "string",
+      "enum": ["L1", "L2", "L3", "L4"]
+    },
+    "releaseId": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9._-]{2,63}$"
+    },
+    "versionIRI": {
+      "type": "string",
+      "format": "uri",
+      "description": "不可变版本 IRI；禁止把 latest 作生产钉值"
+    },
+    "contentHash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "该层制品的 sha256；与 versionIRI 共同构成双侧钉值"
+    },
+    "authorityEntity": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hostingRepo": {
+      "type": "string",
+      "minLength": 1,
+      "description": "与 authorityEntity 分列且非同一值"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["CANDIDATE"],
+      "description": "复用既有词汇；不引入新状态词汇"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+# 来源: specs/ontology/examples/l1-abox-negative.json
+# sha256: 46162e5ec841b70eddc3d3f6c5bb3d230a71008e11419b2f3ad854fda1a73b77
+# 开发侧测试数据图：逐字段对应权威负例夹具；形状源见 specs/ontology/shapes/l1-abox-authority.shacl.ttl。
+@prefix gits: <https://gientech.com/gits/kno/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+gits:l1AboxAuthorityNegative a gits:L1AboxAuthorityDefinition ;
+    gits:contractId "CTR-ONTO1-ABOX-001" ;
+    gits:authorityEntity "Leibniz-KERT" ;
+    gits:hostingRepo "Leibniz-KERT" ;
+    gits:sourceIdentifier gits:sourceIdentifierNegative ;
+    gits:knowledgeState "SUPPORTED" ;
+    gits:evidenceRef gits:evidenceRefNegative ;
+    gits:status "CANDIDATE" ;
+    gits:migration_status "landed" .
+
+gits:sourceIdentifierNegative
+    gits:sourceSystemId "Leibniz-KERT" ;
+    gits:sourceObjectType "L1_ABOX_AUTHORITY_DEFINITION" ;
+    gits:sourceRecordId "L1-ABOX-AUTHORITY" ;
+    gits:sourceVersion "0.1-candidate" ;
+    gits:observedAt "2026-12-16T13:16:05Z"^^xsd:dateTime .
+
+gits:evidenceRefNegative a gits:EvidenceRefTarget ;
+    gits:evidenceId "EVID-ONTO1-T8-001" ;
+    gits:quote "A-Box 权威不可由 GITS/KERT 自定" ;
+    gits:usage "负例：权威实体与承载仓混同且来源标识缺授权依据" ;
+    gits:authorityLevel "PUBLIC_PLUS" .

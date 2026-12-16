@@ -1,0 +1,9 @@
+{
+  "layer": "L2",
+  "releaseId": "ONTO1-L2-KERT-META-V0.1-CANDIDATE",
+  "versionIRI": "https://gientech.com/gits/kno/ontology/l2/0.1-candidate",
+  "contentHash": "4f6e4c943fd5d71bd08fd255f87c23a3bd8ca0458d96778c3531d6a43149417c",
+  "authorityEntity": "KERT Knowledge Owner",
+  "hostingRepo": "Leibniz-KERT",
+  "status": "CANDIDATE"
+}

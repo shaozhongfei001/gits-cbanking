@@ -118,7 +118,7 @@
     {
       "id": "CTR-DATA-002",
       "kind": "source_contract_instance",
-      "authority_source": "specs/data/src-edwcrm-cust-base.v0.1.json",
+      "authority_source": "../Leibniz-KERT/specs/ontology/gits-cbanking/specs/data/src-edwcrm-cust-base.v0.1.json",
       "owner": "data_mapping_owner",
       "compatibility": "versioned_mapping",
       "consumers": [
@@ -131,7 +131,7 @@
       ],
       "migration_target": "Leibniz-KERT",
       "migration_adr": "ADR-0018",
-      "migration_status": "pending_kert_landing"
+      "migration_status": "superseded_by_kert"
     },
     {
       "id": "CTR-EVIDENCE-001",
@@ -165,7 +165,7 @@
     {
       "id": "CTR-MAP-001",
       "kind": "turtle",
-      "authority_source": "specs/data/customer-source-mapping.r2rml.ttl",
+      "authority_source": "../Leibniz-KERT/specs/ontology/gits-cbanking/specs/data/customer-source-mapping.r2rml.ttl",
       "owner": "data_mapping_owner",
       "compatibility": "versioned_mapping",
       "consumers": [
@@ -175,12 +175,12 @@
       "generated": [],
       "migration_target": "Leibniz-KERT",
       "migration_adr": "ADR-0018",
-      "migration_status": "pending_kert_landing"
+      "migration_status": "superseded_by_kert"
     },
     {
       "id": "CTR-DATA-003",
       "kind": "source_contract_instance",
-      "authority_source": "specs/data/src-oracle-metric-ontology.v0.1.json",
+      "authority_source": "../Leibniz-KERT/specs/ontology/gits-cbanking/specs/data/src-oracle-metric-ontology.v0.1.json",
       "owner": "data_mapping_owner",
       "compatibility": "versioned_mapping",
       "consumers": [
@@ -193,12 +193,12 @@
       ],
       "migration_target": "Leibniz-KERT",
       "migration_adr": "ADR-0018",
-      "migration_status": "pending_kert_landing"
+      "migration_status": "superseded_by_kert"
     },
     {
       "id": "CTR-DATA-004",
       "kind": "seed_claims",
-      "authority_source": "specs/data/oracle-seed-claims.v0.1.json",
+      "authority_source": "../Leibniz-KERT/specs/ontology/gits-cbanking/specs/data/oracle-seed-claims.v0.1.json",
       "owner": "data_mapping_owner",
       "compatibility": "versioned_mapping",
       "consumers": [
@@ -211,7 +211,7 @@
       "note": "2505条Oracle元数据种子Claim：175指标+910字段血缘+234对象血缘+1182衍生字段+4风险信号",
       "migration_target": "Leibniz-KERT",
       "migration_adr": "ADR-0018",
-      "migration_status": "pending_kert_landing"
+      "migration_status": "superseded_by_kert"
     },
     {
       "id": "CTR-V11-001",
@@ -1068,6 +1068,88 @@
       ],
       "status": "CANDIDATE",
       "note": "Loop PC0（REQ-PI-01）。产品中心领域对象：ProductFamily/Product/ProductKnowledgeVersion/ProductSummary/ProductTerm/ApplicabilityBoundary/Prerequisite/ProcessStep/MaterialGroup/MaterialItem/PricingItem/AgreementClause/SalesBoundary/ComparisonSet/FAQ/EvidenceRef/Coverage/AuditEvent。EvidenceRef 对齐 CTR-PK-EVR-001、Release 对齐 CTR-PK-RLS-001、分类法复用 CTR-PK-TAX-001（不另建平行模型）。ComparisonSet additionalProperties=false 使五个推荐性禁字段实例必然校验失败。"
+    },
+    {
+      "id": "CTR-ONTO1-ABOX-001",
+      "kind": "json_schema",
+      "authority_source": "specs/ontology/l1-abox-authority.schema.json",
+      "owner": "knowledge_architecture_owner",
+      "compatibility": "explicit_migration",
+      "consumers": [
+        "operational_ontology",
+        "semantic_runtime",
+        "kert_release_consumer"
+      ],
+      "generated": [
+        "generated/ontology/l1-abox-authority.schema.json"
+      ],
+      "status": "CANDIDATE",
+      "note": "ONTO1 选项 B：L1 A-Box 权威迁入 Leibniz-KERT 的受控权威定义（候选 Proposal，非生效声明）。复用既有 status=CANDIDATE 词汇，不引入新状态词汇；W17 已按 F-03 把四条既有 migration_status 推进为既有落地态 superseded_by_kert（ADR-0018:127），并把 authority_source 改指 KERT 侧同内容受控副本。authorityEntity/hostingRepo 分列且非同一值；SourceIdentifier 六必填；knowledgeState 九态 fail-safe；GITS 侧只持授权投影。合同先行：本源 → make generate → make check → 实现。依据 OWNER_CONTINUE_20261216 与合同差分文档 §2 出口①。"
+    },
+    {
+      "id": "CTR-ONTO1-LAYERS-001",
+      "kind": "json_schema",
+      "authority_source": "specs/ontology/layer-publication.schema.json",
+      "owner": "knowledge_architecture_owner",
+      "compatibility": "explicit_migration",
+      "consumers": [
+        "operational_ontology",
+        "semantic_runtime",
+        "kert_release_consumer",
+        "api_app"
+      ],
+      "generated": [
+        "generated/ontology/layer-publication.schema.json"
+      ],
+      "status": "CANDIDATE",
+      "note": "ONTO1 四层分层发布合同：L1 公共 / L2 KERT 元模型 / L3 GITS 运行本体 / L4 注册表与兼容集。每层独立版本线、Owner、ACL、流水线；versionIRI + contentHash 构成双侧钉值，latest 仅导航不作生产钉值。实例见 specs/ontology/instances/layer-L{1,2,3,4}.json。复用 status=CANDIDATE 词汇，不引入新状态词汇。"
+    },
+    {
+      "id": "CTR-ONTO1-SKOS-001",
+      "kind": "turtle",
+      "authority_source": "specs/semantic/task-type-scheme.ttl",
+      "owner": "knowledge_architecture_owner",
+      "compatibility": "explicit_migration",
+      "consumers": [
+        "semantic_runtime",
+        "operational_ontology"
+      ],
+      "generated": [],
+      "status": "CANDIDATE",
+      "note": "ONTO1 SKOS 词表候选：TaskType 由 owl:Class 概念化为 skos:ConceptScheme + skos:Concept。沿用 PROVISIONAL_SIM_LEGACY_NAMESPACE 旧域，不发布新中立 IRI；词表概念退役属 T-9 major 变更，须替代映射。不改写 specs/semantic/gits-core.owl.ttl 基线（sha256 705578d6324abd0c…）。"
+    },
+    {
+      "id": "CTR-ONTO1-SHACL-001",
+      "kind": "turtle",
+      "authority_source": "specs/ontology/shapes/l1-abox-authority.shacl.ttl",
+      "owner": "knowledge_architecture_owner",
+      "compatibility": "explicit_migration",
+      "consumers": [
+        "operational_ontology",
+        "semantic_runtime",
+        "kert_release_consumer"
+      ],
+      "generated": [],
+      "status": "CANDIDATE",
+      "note": "ONTO1 W5 消费/验收层候选 SHACL 形状：按 R4 以「发布前摄取」验证场景决定形状，sh:closed / sh:disjoint / sh:in / sh:message 逐条回源 specs/ontology/l1-abox-authority.schema.json；复用 status=CANDIDATE，不引入新状态词汇。正负例夹具见 specs/ontology/examples/l1-abox-{positive,negative}.json，机读判定见 memory/waves/W5-fixture-validator.py。事实同步（W12）：W5 时刻登记的「本机无 Jena 原生执行能力」表述已被证伪——W11 用模块内 Jena 6.2.0 ShaclValidator 原生执行本形状并留证（见 memory/waves/W11-SHACL-NATIVE-TABLE.md）；W12 经合同先行链为 EvidenceRefShape 补 sh:targetClass，使嵌套具名码 ONTOLOGY_AUTHORITY_LEVEL_INVALID 进入顶层报告（见 memory/waves/W12-CONTRACT-FIRST-TABLE.md）。以上仅为开发侧证据载体，CQ1~CQ6 / R1~R9 共 15 项验收判定仍 NOT_EVALUATED（W5-ACCEPTANCE-TABLE.md），形状原生执行结果不得外推为验收通过、不得计为 Gate ACCEPT 或选项 B 生效。"
+    },
+    {
+      "id": "CTR-ONTO1-PROJECTION-001",
+      "kind": "json_schema",
+      "authority_source": "specs/ontology/l1-abox-projection.schema.json",
+      "owner": "knowledge_architecture_owner",
+      "compatibility": "explicit_migration",
+      "consumers": [
+        "operational_ontology",
+        "semantic_runtime",
+        "gits_interpretation_consumer",
+        "api_app"
+      ],
+      "generated": [
+        "generated/ontology/l1-abox-projection.schema.json"
+      ],
+      "status": "CANDIDATE",
+      "note": "ONTO1 W6 消费侧候选授权投影合同：GITS 侧只持授权投影，projectionOf 锚定 CTR-ONTO1-ABOX-001，authorityEntity 与 hostingRepo 分列，versionIRI + contentHash 构成双侧钉值；复用 status=CANDIDATE，不引入新状态词汇。候选 Proposal / NOT_EFFECTIVE，投影合同生效登记属 S4 HUMAN_GATE，未在本合同宣告；不写 modules/ / adapters/ / apps/（不在 LOOP scope）。夹具见 specs/ontology/examples/l1-abox-projection-{positive,negative}.json，实例见 specs/ontology/instances/projection-L1-GITS.json，S4 处置见 memory/waves/W6-S4-CONSUMPTION-TABLE.md。"
     }
   ]
 }

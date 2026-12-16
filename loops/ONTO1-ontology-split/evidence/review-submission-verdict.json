@@ -1,0 +1,11 @@
+{
+  "file": "docs/review/ARCH-ONTO-2026-001_委员会书面复审决议_V1.0-20261216.md",
+  "sha256": "e37c8f3ede72f42beeca3fa84035baf401c81ec05f2ccd351095805ab1e6b9ca",
+  "signed_at": "2026-12-16",
+  "signers": [
+    "邵钟飞"
+  ],
+  "verdict_item1": "PASS_WITH_REQUIRED_CHANGES",
+  "received_at": "2026-12-16",
+  "received_by": "tech_lead"
+}

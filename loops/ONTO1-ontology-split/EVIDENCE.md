@@ -292,3 +292,163 @@
   关闭项：U-1（G5 死代码 BLOCKER）· U-2 · U-6（E2 前缀制盲区）· U-7（白名单通配吞登记证据）· **U-11（D-11 点状落地，MAJOR）** · **U-12（权威值条文漂移，宽口径判据）** · N-8 · C5 计数口径。
   未关闭：**C-2**（Wave 3）· **C7 字面**（A3 已下线）· U-8（Wave 2 按包抽样）· U-10（KERT 归属待追认）。
 - 判据（每轮 QA 复算）：含自证行日志哈希 == 磁盘（现 **9/9，0 不符**）· **D-11 之后缺自证 = 0** · 孤儿日志 = **0** · `registered ∩ allowlisted = 0` · 受控目录零改动 · KERT 零写入。
+
+---
+
+## 6. 2026-12-11 授权验证与修复快照（技术证据，**非 Gate 结论**）
+
+- 授权：Owner「需要我决定的事项都授权」；执行角色 `tech_lead`，Baton 未交接，未派发新工作包。
+- 命令结果：`make check` RC=0（22/23 PASS + 1 INCONCLUSIVE）；`make contract-verify` RC=0（12 个契约测试 / 127 个合同文件）；`.venv/bin/python scripts/onto1_wave0_readiness.py --precheck` RC=0 PASS；`make index-status STRICT=1` RC=2 FAIL。
+- 已闭合的完整性失败：`contract-check`（61 个制品置 444，内容聚合哈希不变）、`loop-instances`（Owner 授权冻结 2 个实例，见 `loops/_instance_baseline.json` 的 `$amendment`）。
+- 环境修复：`pip` 因代理 502 不可用，改从本机同版本环境复用 jsonschema / pyarrow / numpy 到 gitignore 的 `.venv`；Maven 以 `-Ddependency-check.skip=true` 跳过 NVD 下载后安装 14 个模块成功。
+- **不得据此提升 Gate**：`gate_state.current` 仍 `RETURN_TO_HLD`、Wave 0 仍 BLOCKED、`EVIDENCE.json.independent_qa.status` 仍 `pending`、`qa_pass_recorded=false`；未记 `QA_PASS`、`DEV_SELF_CHECK_PASS` 或任何业务/客户验收；未改 `specs/`、`generated/` 内容、`EVIDENCE.json`。
+- 保留的未达成项：`semantic-consumption` NOT_MET · `gate-injection-tests` INCONCLUSIVE · `INDEX_ABSENT`（本机无索引生成器，须走 GOV-CFI-001 的 IDE 刷新流程，不得伪造 DERIVED 产物）。
+- 失败明细、根因与复跑结果见根 `FAILURES.md` 的 `FAIL-2026-12-11-01`。
+
+---
+
+## 7. 2026-12-11 路径 A｜Wave 0 送审材料备齐与差距矩阵（**候选，非 Gate 结论**）
+
+- 授权：Owner 在「按理想设计完成开发交付」被治理阻塞后，选择 **A = 走正规解锁**，由 TL 备齐 Wave 0 送审材料与差距矩阵，人类完成 C-1/C-3/D1~D4。
+- 交付物（均为 `CANDIDATE`，Wave -1 只读产出）：`docs/dispatch/ONTO1-Wave0输入锚点核对表-V1.0-CANDIDATE.md`（A1~A12 锚点 + 替代打包命令 + 缺口登记）、`docs/dispatch/ONTO1-理想设计与磁盘事实差距矩阵-V1.0-CANDIDATE.md`（Wave 0~G6 逐波次对照 + 人类动作→解锁映射）。**不入 `evidence/`、不进 Gate 判定、不作 ADR 依据**。
+- 送审包复验：`onto1_review_package_check.py --gate` RC=0（`[R1] 12/12`、`[R2]` 两件、`[R3] 14 件`）；`--selftest` RC=0（M1/M2 被拦、M0 对照 PASS）；01~14 逐件哈希与 `MANIFEST.md:17-30` 一致；`git status` 在 `docs/review/` 与 `evidence/` 下无新增脏项。
+- 环境缺口与替代路径：本机无 `zip` 命令 ⇒ `onto1_zip_manifest_verify.py --dryrun` RC=1（`FileNotFoundError: 'zip'`），操作卡第 3 步同样会失败；已用 Python 标准库 `zipfile` 在 `/tmp` 造包并实测 `--zip` ⇒ `members=15 missing=0 extra=0 mismatch=0` / `PASS`，替代命令写入锚点表 §4。
+- 锚点状态：A1~A9 **READY**（复审包、基线本体 `705578d6324abd0c…`、`04` 映射、`03` 矩阵、attribution 87 行、消费者扫描 `PENDING_TRIAGE=0`、基线提交）；A10 D3 签署件 **NOT_READY**（仅 DRAFT，Wave 2 硬前置）；A11 已签署 `14` **BLOCKING**（唯一能解 Wave 0）；A12 基线 v2 登记 **PENDING**。
+- 程序缺口 G1~G5（只登记、不改写历史文书）：缺 `zip` 命令；操作卡/送审清单的「16 项」与脚本 `members=15` 口径不同；《送审操作清单》V1.0 §2.1 仍用旧角色名；C-3 隐藏前置未进该清单正文；`14` 在冻结包内、填名即改哈希。详见锚点表 §3。
+- **不得据此提升 Gate**：`gate_state.current` 仍 `RETURN_TO_HLD`，Wave 0~3 与 `owner_activated` 仍 BLOCKED，`EVIDENCE.json.independent_qa.status` 仍 `pending`；未记 `QA_PASS` / `DEV_SELF_CHECK_PASS`；未改 `specs/`·`generated/` 内容·冻结复审包 01~14·`MANIFEST.md`·`13`/`14` 签署栏；未代签、未代勾六项技术结论、未充当独立 QA。
+- 结论：设计侧候选材料已齐，**磁盘侧四层拆分/SKOS/L4/换消费/状态机一项未落地**，这是 `forbidden_now` 的预期结果，不是遗漏。
+
+---
+
+## 8. 2026-12-11 Owner 四项决策与单人场景最小方案（**候选，非 Gate 结论**）
+
+- **Owner 决定**（原文要点已落 `memory/OWNER-DECISIONS-2026-09-21-LANDING.md` §十）：① C-3-a **维持 `OWNER_REVIEW`**；② C-1-a 具名评审人 = 项目 Owner（邵钟飞）、四席仍同一人，细节由 TL 建议方案；③ 并行推进 D1~D4；④ 按 TL 建议处理。背景：目前开发只有 Owner 一人，无法做真正的技术决策。
+- **必须点明的治理后果**：该选择等同 `OWNER-DECISIONS-2026-09-21-LANDING.md §9.4` 的**路径 A**。`LOOP.yaml:55` 要求「委员会有效签署页 14 通过 V1~V9」，`ROLE_BOARD.yaml:224` 已判定本组合 **V8 不通过 ⇒ Wave 0 仍 BLOCKED**，`LOOP.yaml:75` 禁止以 Owner 发函提前提升门禁 ⇒ **本决定本身不能开启 Wave 0**。唯一合法解卡路径是 Owner 以自身权限书面改写 `wave_0` 解锁条件（TL 不代改），待签草案已备。
+- 新增交付物（均 `CANDIDATE`）：`docs/dispatch/ONTO1-单人Owner最小操作方案-V1.0-CANDIDATE.md`（把琐碎动作压缩为 **3 个**：签决议 → 填 `14` → 交回；含六项技术结论 AI 建议稿、待签治理修订草案、命令）、`docs/architecture/ONTO1-L1-八类术语-SIM演示数据暂定绑定-V1.0-CANDIDATE.md`（基于演示数据补 A-Box 暂定绑定）、以及 §十 决议台账。
+- **L1 暂定绑定的实测结论**：13 个 `PROD-*` 产品实例（`products.ttl`）+ 3 条客户主档（`V018__customer_seed_data.sql`）可得；`legal_entity` / `group_relationship` **只有表结构、零种子行**（`V003__customer_context.sql:45-52`），`group_flag` 布尔与「3 家/5 家子公司」自然语言**不构成实例** ⇒ 八类中仅 2 类 + `SourceIdentifier` 可填到「暂定夹具」级，其余 5 类登记为待 D4。`ontology_seed.json` 的 32 个运营域对象属 L3，**不计入 L1**。缺 `authorizationBasis` ⇒ 具名拒绝 `MISSING_SOURCE_IDENTIFIER`，CQ1/CQ2/CQ3 保持 `NOT_EVALUATED`。
+- **不得据此提升 Gate**：`RETURN_TO_HLD`、Wave 0~3 BLOCKED、`independent_qa.status=pending`、`do_not_start` 均不变；未改 `LOOP.yaml` / `ROLE_BOARD.yaml` 的门禁与评审规则、未改 `14`（哈希仍 `df2933d1…`）、未预填或代勾六项技术结论、未代签、未记 `QA_PASS` / `DEV_SELF_CHECK_PASS`；未改 `specs/`·`generated/`·冻结复审包。
+- **附录 A 决议签署状态（2026-12-11 追加登记，技术证据，非 Gate 结论）**：Owner 邵钟飞具名文字确认签署 `ONTO1-OWNER-2026-12-11-01`（会话内文字确认，非手写/非电子签章）；**决议未生效** —— 第 5 条三项生效条件仅第 1 项满足。三动作：① 已完成，② 填 `14`、③ 交回待 Owner。`wave_0` 解锁条件、V8 判据、`gate_effect` 均未改；`14` 哈希仍 `df2933d1…`，Gate 仍 `RETURN_TO_HLD`，Wave 0 仍 BLOCKED，未记 `QA_PASS`。明细见 `memory/OWNER-DECISIONS-2026-09-21-LANDING.md` §10.1。
+- **Owner 授权「代替执行 ②」的处置（2026-12-11，技术证据，非 Gate 结论）**：已执行可做的秘书处动作——另存空白副本 `docs/dispatch/ONTO1-14签署页-填写副本-V1.0-CANDIDATE.md`（`CANDIDATE/NOT_SIGNED/NOT_EFFECTIVE`，附 AI 候选填写指引）。**部分拒绝**：代勾六项结论、代填姓名/签字/日期、代签，依据 `LOOP.yaml:68-75`、最小方案 §6、附录 A 第 5 条、预案 `:40` V8、`AI_GUIDE.md:19`；AI 代勾会使签署件成为 `OWNER_REVIEW` 并退回补正，反而阻断 ③ 与 V1~V9。校验：副本正文逐字一致、`- [x]` 0 处 / `- [ ]` 16 处、签署表 5 行全空、冻结包 `14` 哈希 `df2933d1…` 未变。`--gate` PASS；② ③ 仍待 Owner 本人完成，Gate 未变。
+## 9. 2026-12-11 L1~L4 SIM 四层本体制品（**候选，非 Gate 结论**）
+
+- Owner 指令「基于演示数据进行设计、要有实际本体交付物、不耗在文档签署上」⇒ 落附录 A 第 4 条 / O-07 SIM 暂定路线。新增 `docs/architecture/candidates/ONTO1-SIM-4LAYER-V0.1/`：20 文件，含 L1/L2/L3 三份 SIM T-Box TTL、SHACL `SourceIdentifierShape`、L4 SKOS `TaskTypeScheme`、5 个 Draft 2020-12 Schema、3 份 SIM A-Box、`mapping.sim.json`、`namespaces.json`、`PROVENANCE.json`、`VERSION`、可复现构建器与守卫。
+- **实测计数**：39 `owl:Class`（8/12/19）+ 1 `skos:ConceptScheme`（3 concepts）+ 5 Schema 对象 = **45 模型资产**；36 对象属性、0 数据属性；2 条 `owl:imports`（L2/L3 → L1）；32→45 映射 19 保留 / 10 迁移重构 / 3 转制品 / 0 退役；A-Box 13 `ProductOffering` + 3 `CustomerRole` + 13 `ProductKnowledgeCard` + 13 条 `describesProduct`；集团个体 0、隔离关系实例 0、`SourceIdentifier` 个体 0。
+- **回源**：基线 32 类/34 属性取自 `specs/semantic/gits-core.owl.ttl`；13 产品取自 `products.ttl`；3 客户取自 `V018__customer_seed_data.sql`；3 种 `task_type` 取自 `tasks.jsonl`；映射解析自复审包 `04-基线32项映射表.md`；输入 sha256 全记 `PROVENANCE.json`，守卫 C10 逐项复核。
+- **verify（独立评审后加固）**：`--gate` PASS（C1~C15 15/15）、`--selftest` PASS（31/31：M0~M8、S1~S9、T1~T12 共 21 个语义破坏变异全被具名判据拦下、P0 合法六字段 `SourceIdentifier` 正例放行）；旧稿「判据有牙齿」的空泛说法已改为可核验的变异清单。二次构建 39 个非脚本文件哈希逐字不变（DETERMINISTIC_REBUILD PASS）。`git status --short -- specs/ generated/ docs/review/ LOOP.yaml` 为空，冻结 `14` 哈希 `df2933d1…` 未变。
+- **fail-closed 与开放项**：无 `authorizationBasis` ⇒ 零 `SourceIdentifier` 个体、具名拒绝 `MISSING_AUTHORIZATION_BASIS`；集团族零种子行；产品关系磁盘实为 30 条 SIM 已批准关系三元组 + 10 条未解析引用（`product-relations.SIM.ttl` / `UNRESOLVED.json`，`quarantinedAliases` 现为空集），`LOOP.yaml:136-141` 的 12 属配置 v1.1.0 之前的旧口径，正式关系发布仍 `NOT_AUTHORIZED`；本 SIM 目录 A-Box 未投影关系实例，**不是「40 处全隔离、零实例」**；CQ1/CQ2/CQ3 仍 `NOT_EVALUATED`；IRI 仍 `PENDING:{NS-L1}#X`，SIM 命名空间为 `.invalid` 保留域，无 `owl:versionIRI` 钉值。5 条暂定解释（原 `SIM-OPEN-01~05` 编号已停用）见该目录 README §5。
+- **不得据此提升 Gate**：全部 `SIMULATION_ONLY / NOT_AUTHORITATIVE / NOT_EFFECTIVE`；不改 `specs/`·`generated/`·`CONTRACT_INDEX.yaml`·冻结包·`LOOP.yaml`·治理规则；未新增 `CTR-SEM-003/004/005`、未跑 `make generate`、未切换消费入口、未标 `ACTIVE`/`DESIGN_APPROVED`/`QA_PASS`、未代签代勾；本目录不入 `evidence/`、不进 Gate 判定、不作 ADR 依据。**`semantic-consumption` 仍 `NOT_MET`，SIM 示例不构成其闭合证据**。门禁 `RETURN_TO_HLD`、Wave 0~3 BLOCKED、`INDEX_ABSENT` 均未变；Baton 仍 `tech_lead`、未记 `QA_PASS`。
+- 索引新鲜度 `INDEX_ABSENT`；本批次未用索引定位，全部结论回源 `文件:行` 与只读实测。
+
+## 10. 2026-12-11 全波次演练 Wave 0~G6（**候选，非 Gate 结论**）
+
+- Owner 指令「继续按理想设计完成全部目标落地」⇒ 追加 `docs/architecture/candidates/ONTO1-SIM-4LAYER-V0.1/wave_rehearsal.py` 与 `rehearsal/` 沙箱（21 文件），把 Wave 0~G6 的**技术形态**全部真跑一遍：基线 v2 + A1~A12 锚点、契约库七件骨架 + ACTIVE 五条件、`CTR-SEM-003/004/005` 草案 + 32/32 覆盖 + 等价性禁用 + 3 场景 Shape、四层内容哈希与 `planHash` + 原子窗口（`executed=false`）、R1~R9 + 六 CQ 的 rdflib SPARQL 正负例与变异矩阵、ACTIVE 核验、G6 三跃迁。
+- **实测（口径已按独立评审更正）**：`--gate` PASS 11/11（G1~G11）、`--selftest` PASS 12/12（M0~M11）；冻结 R1~R9 `NOT_EVALUATED (0/9 未执行)`（沙箱内部 7 项形态检查 7/7，不得折算为 8/9）；冻结 08 号矩阵 CQ4/CQ5/CQ6 全部 `NOT_EVALUATED`（未跑 planHash 重算 / L4 四态原因码 / 动作回执复算），6 项沙箱 SPARQL 探针仅报测量值；产品关系磁盘为 30 条 SIM 已批准关系 + 10 条未解析（非「O-06 隔离 40 处」）；ACTIVE 五条件 0/5（未执行核验）⇒ `NOT_MET`；G6 `NOT_ATTAINED`。旧稿「CQ4/5/6 PASS」「R1~R9 8/9」「ACTIVE 1/5」为自创编号与写死布尔值，已撤回。
+- **权威零改动**：报告记录 7 个权威文件（含 KERT `ontology_reference.json`、冻结 `14`、`LOOP.yaml`、`CONTRACT_INDEX.yaml`、`generated/manifest.json`、Java 装配）演练前后哈希逐字一致；`git status --short -- specs/ generated/ docs/review/ LOOP.yaml` 为空；`authoritativeLanding=0`；7 个波次全部如实标 `BLOCKED`。
+- **不能由 AI 完成的部分（定义性阻塞，非文档拖延）**：`DESIGN_APPROVED`/Wave 0 解锁需有效签署页 `14` + V1~V9 `ACCEPTED`；`QA_PASS` 需独立 QA（`LOOP.yaml:68-75` 禁止 TL/AI 充当）；`OWNER_ACTIVATED` 需四 Owner 分域激活签署；拆分权威本体、切换消费入口、正式重钉、标 ACTIVE 均在 `forbidden_now`（`:23-33`）。因此「全部目标」中的**权威落地**仍为 0，本批次只交付可复现的技术形态与判据。
+- 门禁 `RETURN_TO_HLD`、Wave 0~3 BLOCKED、`semantic-consumption` NOT_MET、`INDEX_ABSENT` 均未变；Baton 仍 `tech_lead`、未记 `QA_PASS` / `DEV_SELF_CHECK_PASS`。
+
+## 11. 技术口径代决策（2026-12-11，**候选，非 Gate 结论**）
+
+Owner 授权「基于演示数据和需求建议/决策，减少形式主义」⇒ TL 曾提出 6 项代决策并写入 `PROVENANCE.json.decisions` 与候选目录 README §5；**独立只读评审后 Owner 对 D2、D5 不予确认**，其余四项方向保留，D1 的 pySHACL 与 Kuzu 标「未验证」：① 框架栈 Jena 6.2.0 (arq+shacl) + rdflib 7.6 + jsonschema（Wave 2 前拟引官方 LinkML；排除推理机/OWLAPI/RDF4J/TDB2/Fuseki/ROBOT/skosify；pySHACL/Kuzu 本仓未安装未使用 ⇒ 未验证）；② **NOT_CONFIRMED**：45 项口径与三份 T-Box / L2 七属性 domain-range **不冻结为设计基线**，逐条差异登记于 `PROVENANCE.json.attributeRegistry` 与 README §5a（`segmentOf` 待裁定）；③ `refersToCustomer` = `REMODELED`（LegalEntity→CustomerRole），禁 `equivalentClass`；④ 缺 `authorizationBasis` 保持零实例 + 具名拒绝，六必填按 `ONTO1-D4-决策包-V1.0.md:122-127` 改正（增 `validFrom`、去 `sourceVersion`）；⑤ **NOT_CONFIRMED**：不得称「技术设计基线定型」；⑥ SKOS 用 rdflib+SHACL、Shape 按三场景。原先 5 条 `SIM-OPEN-*` 编号已停用，收敛为 2 类外部依赖（D3 根域/D2-D4 会签、独立 QA 与分域激活）。重建后 SIM 守卫 15/15 + 31/31、全波次演练 11/11 + 12/12 仍全绿；但这些只是 CANDIDATE 级自检，**不构成 Gate 判定或设计基线批准**；权威文件零改动，Gate 未变。
+
+
+
+
+## 12. 独立只读评审后的 A~F 整改（2026-12-11，**候选，非 Gate 结论**）
+
+> 本节 15/15、31/31、11/11、12/12 为第一轮加固后的**历史值**；第二轮复核及其 6 项新发现修复后的现行值见 §14。
+
+按 Owner「先登记，再修复」：发现已登记到根 `FAILURES.md` 的 `FAIL-2026-12-11-02`（A1~G1 共 16 条）与本 Loop `memory/INDEX_BASIS.md` 条目 44~49，然后只改现有文件完成 A~F。E 项写 Jena 测试代码前声明切换 `feature_pilot`，完成后切回 `tech_lead`；`loop-guard --loop`、`memory-check`、`evidence-check` 均 PASS，`LOOP.yaml` 未改。
+
+| 项 | 处置 |
+|---|---|
+| A 事实 | 30 条 SIM 已批准关系 + 10 未解析（8 待补 / 2 作废）写回 `PROVENANCE.json.inputFacts` 与具名拒绝；撤掉「40 处全隔离零实例」；`LOOP.yaml:136-141` 的 12 标为配置 v1.1.0 之前口径 |
+| B 撤标签 | 演练器把冻结 R1~R9 / 08 号矩阵 CQ4/5/6 / ACTIVE 五条件改为 `NOT_EVALUATED` / 未执行 / 0/5；自创编号改称沙箱内部检查与探针；传播到 README、报告、STATE、EVIDENCE、INDEX_BASIS |
+| C 偏差登记 | README §5 改为「口径方向与技术决策候选」；§5a 逐条对照 03 CSV（11 条，`segmentOf` 待裁定）；六必填按 D4 包改；撤「冻结为设计基线」；§11 标题加「候选，非 Gate 结论」 |
+| D 守卫 | C1~C15：C5 逐条回源 04 表、C9 逐行白名单+中文关键词+大小写不敏感键名+verdict PASS、C11 扩到 03 CSV 全部 36 条属性（见基线OWL 回基线取）、C12 SHACL 具名码/datatype/minLength/pattern、C13 具名类与属性名单、C14 inputFacts 实算与 40 处口径拦截、C15 测试资源同步；`--selftest` 31 组含 21 个语义破坏变异全拦下 + 合法六字段 `SourceIdentifier` 正例放行 |
+| E 真验证 | `adapters/semantic-jena/src/test/java/com/gien/gits/adapter/jena/Onto1SimShapeValidationTest.java`：Jena 6.2.0 `ShaclValidator` 8/8（形状哈希可追溯、目标节点数 > 0、1 正例 + 6 具名拒绝），首轮红测登记 `FAIL-2026-12-11-03` |
+| F 交接台账 | `NEXT_SESSION.md` 更正「只差签 14」不成立并写明 SIM 车道；`EVIDENCE.md:338` 停用 `SIM-OPEN-01~05`；`PROVENANCE.json` 六必填措辞改正；`STATE.json` 顶层 `index_freshness` 改 `INDEX_ABSENT` |
+
+**验证**：`onto_split_sim_check.py --gate` 15/15、`--selftest` 31/31；`wave_rehearsal.py --gate` 11/11、`--selftest` 12/12；`mvn -o -q -pl adapters/semantic-jena -am test` RC=0；`loop-guard --loop ONTO1-ontology-split` PASS；`make memory-check` / `make evidence-check` PASS；`make index-status` RC=0 WARN（`INDEX_ABSENT`）。
+
+**不得据此提升 Gate**：全部为 CANDIDATE 级自检；`specs/`·`generated/`·`docs/review/`·`CONTRACT_INDEX.yaml`·`LOOP.yaml`·`ROLE_BOARD.yaml` 门禁与评审规则零改动；`RETURN_TO_HLD`、Wave 0~3 + `owner_activated` BLOCKED、`semantic-consumption` NOT_MET、`INDEX_ABSENT` 未变；Baton 仍 `tech_lead`，未记 `QA_PASS` / `DESIGN_APPROVED` / `ARCHITECTURE_COMMITTEE_APPROVED`；未备签署材料，未把签 14 列为 Owner 动作。独立复核由 Owner 另行安排。
+
+## 13. 第二轮独立复核收尾清单（2026-12-12，**登记与复验，非 Gate 结论**）
+
+> 本节表格 15/15、31/31、11/11、12/12 为复核当时的**历史值**；复核后 6 项新发现修复的现行值见 §14。
+
+按 Owner「仍先登记 `FAILURES.md` 再改，只改现有文件」：收尾清单登记为 `FAIL-2026-12-11-04`（P1/U1/U2/S1~S4/G1~G6/O1，共 17 行）；终验发现的 T5 未拦下另登记 `FAIL-2026-12-11-05`。P1 采用 **(a)**：形状复制进模块测试资源并注明来源路径与 sha256，未用 `Assumptions` 跳过，该测试文件当时未 `git add`；Owner 2026-12-13 授权后已仅提交该测试文件与形状资源（提交 `b72b8bb…`），未 `git add .`。G5 收尾时 T5 只替换 `siml2:describesProduct` 宾语、不动 `@prefix` 声明，`expected=C7_ABOX_FIXTURES` 未降低、其他判据未放宽。
+
+| 复验项 | 结果 |
+|---|---|
+| `onto_split_sim_check.py --gate` / `--selftest` | PASS 15/15；PASS 31/31（T5 由 `got=[]` 变 `got=['C7_ABOX_FIXTURES']`） |
+| `wave_rehearsal.py --gate` / `--selftest` | PASS 11/11；PASS 12/12 |
+| `py_compile` 三脚本 / 确定性重建 | OK；PASS（42 文件，added/removed/changed 均空） |
+| `mvn -o -q -pl adapters/semantic-jena -am -Dtest=Onto1SimShapeValidationTest -Dsurefire.failIfNoSpecifiedTests=false test` | RC=0；8 run / 0 failures / 0 errors / 0 skipped |
+| `make memory-check` / `make evidence-check` / `loop_guard --loop` / `onto1_review_package_check.py --gate` | 均 PASS |
+| `make index-status` / `make check` | RC=0 WARN（`INDEX_ABSENT`）；RC=0，22/23 PASS + 1 INCONCLUSIVE（`gate-injection-tests`），`semantic-consumption` NOT_MET |
+
+`make check` 重写的 `evidence/gk-ke-chain-trace/trace.json` 已按 `FAILURES.md:604` 做法回退为 HEAD（sha256 `d54fa150…`）；`14-书面复审决议签署页.md` 哈希 `df2933d1…` 未变；JSON/YAML 六个受控文件均可解析。全部为候选级自检与证据登记，**不宣布通过、不记 `QA_PASS`、不提升 Gate**；独立复核由 Owner 另行安排。
+
+## 14. 独立复核 6 项新发现的定点修复（2026-12-13，**候选，非 Gate 结论**；原登记误写 12-12，据会话时间更正）
+
+Owner 授权「按建议修复、只改现有文件、N1 优先」；执行前声明切换 `feature_pilot`，完成后切回 `tech_lead`，Baton 与 Gate 未变。登记见 `FAILURES.md` 的 `FAIL-2026-12-12-01`（N1~N6）；当时 N2 因「上一轮老漏洞还剩 3 个」的证据位置本会话未持有而未修、未臆造；**独立顾问 2026-12-13 已补全证据位置并再次对抗复跑，后续修复见 §15**。
+
+| 项 | 修复 | 回归变异与结果 |
+|---|---|---|
+| N1 | `scan_claims()` 抽出 `check_str()`，JSON 数组内的字符串元素与对象字符串值同等检查禁用标签/生产命名空间/中文肯定式关键词；现有字符串经预扫无误杀 | T13 把「状态已生效」塞进 `notDone` 数组 ⇒ `C9_STATUS_DISCIPLINE` 拦下 |
+| N3 | `validate()` 回读 `wave-rehearsal-report.json` 磁盘副本，与内存 `report` 比对，并校验磁盘汇总字段（`authoritativeLanding`、`technicalShapesDelivered`、wave1/4/5 汇总）；排序后比较以免 `sort_keys=True` 造成的键序差异误判 | M12 只改磁盘 `authoritativeLanding=1`、内存保持合法 ⇒ `G10_SUMMARY_CONSISTENT` 拦下 |
+| N4-a | 新增 C16：要求 `notDone` 明示未记任何门禁结论（含 `DEV_SELF_CHECK_PASS`） | T14 删去该明示 ⇒ `C16_NOTDONE_EXPLICIT` 拦下 |
+| N4-b | 新增 G12：`MODELING-RULES.md` 须含 DRAFT R1~R9 原标题与「冻结判据未执行」标记；生成与校验共用 `DRAFT_R_TITLES` 常量，避免再次漂移 | M13 把 R7 改回自创标题 ⇒ `G12_MODELING_RULES_TRACEABLE` 拦下 |
+| N5 | `NEXT_SESSION.md:688-689,699` 的「现为 13 判据」「13/13 + 19/19」「7/7 仍成立」改为现行值；README / STATE / ROLE_BOARD / 本节同步为最终数字 | `grep` 复核无「现为 13」「7/7 仍成立」残留 |
+| N6 | 不改数值；在本节记录「写入→复验」时序，复核复跑为独立证据 | 复核人已独立复跑，最终数值属实 |
+
+**当轮值（已被 §15 的现行值取代）**：SIM `--gate` PASS 16/16、`--selftest` PASS 33/33；演练器 `--gate` PASS 12/12、`--selftest` PASS 14/14；`py_compile` OK；两脚本与 `build_sim_artifacts.py` 确定性重建 PASS。以上均为 CANDIDATE 级自检，**不构成 Gate 判定或设计基线批准**；`RETURN_TO_HLD`、Wave 0~3 + `owner_activated` BLOCKED、Baton `tech_lead`、`INDEX_ABSENT`、`semantic-consumption` NOT_MET 未变，未记 `QA_PASS` / `DESIGN_APPROVED` / `ARCHITECTURE_COMMITTEE_APPROVED`，`14` 号页哈希 `df2933d1…` 未变、两个 Jena 测试文件已于 Owner 授权后提交（`b72b8bb…`），未 `git add .`。独立复核由 Owner 另行安排。
+
+## 15. 独立顾问补充复核后的第三轮加固（2026-12-13，**候选，非 Gate 结论**）
+
+独立顾问给出 `FAIL-2026-12-12-01` 的 N2/N3/N4 具体漏点（19 个仍漏改动）与处置优先级；按「先登记（已写入 `FAILURES.md` 本节末）→ 只改现有文件 → 每类补具名回归变异 → 电池复验」执行。**不宣布通过、不记 `QA_PASS`、不提升 Gate**；登记前声明切换 `feature_pilot`，完成后切回 `tech_lead`。
+
+| 编号 | 处置 | 改动位置 | 回归变异 | 复跑 |
+|---|---|---|---|---|
+| N19/X01/X02~X05/X06~X10/X21 | 已修：标签改为词边界 + 大小写/分隔符无关；键名用词干（active/approve/frozen/activat/pass/conformance/effective）；`frozen:"true"` 按肯定式声明；中文补「生效/已冻结/定稿/启用/满足/执行并通过」词干；合法否定行按摘要白名单 | `onto_split_sim_check.py` `label_hits()`、`claim_key()`、`claim_value()`、`scan_claims()`、`NEGATION_JSON_WHITELIST`、`NEGATION_LINE_WHITELIST` | T15~T18、T20、T21 | C9 拦下 |
+| N20 | 已修：SIM 标签词边界拦后缀串；演练器 `gate()` 重生成**前**先校验磁盘现存报告 | `onto_split_sim_check.py:207`；`wave_rehearsal.py gate()` | 电池 N20 | 26/26 |
+| A03/X20 | 已修：C14 陈旧词扫描扩到 `README.md`（否定行按摘要放行）；G12 禁止肯定式执行结论 | `onto_split_sim_check.py` C14、`STALE_LINE_WHITELIST`；`wave_rehearsal.py` G12 | T19、M16 | C14 / G12 拦下 |
+| X13/R03 | 已修：G5 对 `frozenCQVerdict`/`frozenRulesVerdict` 精确值断言 | `wave_rehearsal.py` G5 | M15 | 20/20 |
+| X14/R12 | 已修：G5 对 R1~R9 补 `executed is False` | `wave_rehearsal.py` G5 | M14 | 20/20 |
+| 未声明不覆盖项 | battery5 held-out 同义改写不覆盖：`"phase": "approved"` 等固定词表漏检；`scan_claims()` 只扫 `.json/.md/.ttl`；演练器 `note`/`reason`/`executedCount`/契约库 `PROVENANCE.status` 未校验 | `docs/architecture/candidates/ONTO1-SIM-4LAYER-V0.1/README.md:59`；`FAILURES.md:724-743`（`FAIL-2026-12-14-01`） | — | — |
+| README:59 触发 C9 | 声明中的示例词首次复跑命中 C9（SIM 15/16、selftest 38/40）；按既有 `NEGATION_LINE_WHITELIST` 精确行摘要登记 `ad72737e59338e6d`（替换旧 `:59` 摘要），未改判据/词表 | `onto_split_sim_check.py:95-112`；`README.md:59` | 复跑 SIM 16/16 + 40/40、演练器 12/12 + 17/17 |
+
+**电池复验**：`MREPO=/home/szf/dev/gits-cbanking PYTHONDONTWRITEBYTECODE=1 .venv/bin/python /tmp/onto1_rc4/battery4.py` ⇒ N/A 组应拦 26 拦下 26、X 组应拦 26 拦下 26（守卫 22 + 仅演练器 4）、`validate()` 组应拦 20 拦下 20；**三组 escaped 均为空**。门禁下限：SIM `--gate` 16/16、`--selftest` 40/40；演练器 `--gate` 12/12、`--selftest` 17/17，均不低于顾问要求。以上仍为 CANDIDATE 级自检与证据登记，**不构成 Gate 判定或设计基线批准**；`RETURN_TO_HLD`、Wave 0~3 + `owner_activated` BLOCKED、Baton `tech_lead`、`INDEX_ABSENT`、`semantic-consumption` NOT_MET 未变，未记 `QA_PASS`。独立复核由 Owner 另行安排。
+
+## 16. Owner 裁定与复核回执落盘（2026-12-13，**候选，非 Gate 结论**）
+
+独立复核方回执确认 A2 属实、A1 口径一致；Owner 决定按 A3/A5/B 组「照办」。以下为**决定登记**，不构成通过或 Gate 提升：
+
+| 事项 | Owner 决定 / 复核回执 | 状态 |
+|---|---|---|
+| A1 判据口径 | `selftest` 行 `PASS expected=X got=[X]` 的 `PASS` = 用例符合预期；变异体自身的门禁判定为 `FAIL`。本轮未改判据、未降低期望值 | 已锁定；本仓不再讨论 |
+| A2 N2 证据位置 | 24 行表已补全并落盘 `FAILURES.md:686-722`，N2 的 12 个漏点逐条带「文件:行」；复核方本轮独立实跑确认 16/16、40/40、12/12、17/17 与电池三组 escaped 全空 | **已关闭** |
+| 第二件事（独立复核 / 独立 QA） | 按 A5 暂缓，不派独立 QA；`QA_PASS` 未记、不得由 TL/AI 代签 | 暂缓 |
+| A3 签署 | 维持 SIM 车道，不签 14、不重发包、不备签署材料；14 号页 `df2933d1…` 未变 | 持有 |
+| Jena 测试文件 | Owner 授权后仅提交两个 Jena 路径（提交 `b72b8bb2775237a3237346122cde28ebe790fbf7`）；仍禁 `git add .` | 已执行 |
+| B 组其余项 | 索引刷新、`wi_d2_relation_resolution` 重构、`_instance_baseline.json` 冲突追认、D1~D4 与四 Owner 分域激活准备：**暂不派工**，待 Owner 另行指示 | 持有 |
+| Owner 授权提交 | 提交说明含「候选级形状校验测试」与 `Loop: ONTO1-ontology-split`；只含 `Onto1SimShapeValidationTest.java` 与 `onto1-sim/shapes.sim.ttl`，未夹带其他改动 | 已执行 |
+
+**复核方本轮确认的未变事实（提交前口径，已按 Owner 授权同步）**：`RETURN_TO_HLD`、Wave 0~3 + `owner_activated` BLOCKED、Baton `tech_lead`、`INDEX_ABSENT`、`semantic-consumption` NOT_MET、`gate-injection-tests` INCONCLUSIVE 均未变；`trace.json` 回退 HEAD `d54fa150…`；两个 Jena 测试文件已提交于 `b72b8bb…`；**未记 `QA_PASS` / `DESIGN_APPROVED` / `ARCHITECTURE_COMMITTEE_APPROVED`**。独立复核方保持只读、不动作；TL 仅按 Owner 授权提交两个 Jena 路径。
+
+## §16 受理判定记账（2026-12-16，技术证据，非 Gate 结论）
+
+依 Owner 2026-12-16 点名授权（④ V1~V9 受理判定 + S0 角色名口径差处置），按《结论回收与门禁更新预案》V1.0 §1「受理即归档」完成记账：
+
+| 项 | 登记 |
+|---|---|
+| 归档件 | `docs/review/ARCH-ONTO-2026-001_委员会书面复审决议_V1.0-20261216.md`，sha256 `e37c8f3ede72f42beeca3fa84035baf401c81ec05f2ccd351095805ab1e6b9ca`（此后只读） |
+| 哈希记账 | `evidence/review-submission-verdict.json`（字段依 `ONTO1-W-1-送审操作清单-V1.0.md:142`）；`verdict_item1 = PASS_WITH_REQUIRED_CHANGES` |
+| 判定表 | `docs/dispatch/ONTO1-V1-V9受理判定表-V1.0-CANDIDATE.md`：V1/V2/V4/V6/V7/V8/V9 PASS，V3/V5 NOT_APPLICABLE，无 `INVALID_RETURN` ⇒ **`ACCEPTED`（受理判定）** |
+| S0 处置 | **方案 C**：`ROLE_BOARD.yaml:230` 角色名口径差认定为既有未决项，记 `OBSERVATION`、保留 `OWNER_REVIEW`；`onto1_signature_verify.py --verify` 的 `INCOMPLETE` 属 A-7 工具化形式口径，不进入 V1~V9 文本判据。未重发 V1.2 包、未改工具、未动冻结包 |
+| 冻结包 | 14 号 sha256 `df2933d1…` 未变；`onto1_review_package_check.py --gate` PASS |
+| 门禁 | **零动作**：`gate_state.current=RETURN_TO_HLD`、Wave 0~3 + `owner_activated` BLOCKED、Baton `tech_lead`、`INDEX_ABSENT`、未记 `QA_PASS` / `DEV_SELF_CHECK_PASS` / `DESIGN_APPROVED` / `ARCHITECTURE_COMMITTEE_APPROVED`；形态 A 的 24h 四载体更新属 `HUMAN_GATE`，待另行点名 |
+| 第二层归属 | `owner_activated`、独立 QA 具名人、L1 A-Box 权威归属归属 Leibniz-KERT 系统侧（Owner 第 4 点）；T-8 数据平台方 hard veto 与选项 C 非权威边界不变，本轮零动作 |
+
+**R2 覆盖（2026-12-16，同上为历史登记）**：Owner 强制要求 **L1 A-Box 权威迁入 KERT（选项 B）**，上表"选项 C 非权威边界不变"一句已被覆盖；现行目标态与 S1.5 生效前置见 `memory/OWNER-DECISIONS-2026-09-21-LANDING.md` §十七、`docs/dispatch/ONTO1-长程无人值守开发流程提示词-V1.0-CANDIDATE.md` R2。**本覆盖仍不改变门禁**：`RETURN_TO_HLD`、Wave 0~3 + `owner_activated` BLOCKED、未记任何 PASS；未取得 T-8 数据平台方书面同意前不得宣称权威已迁入。

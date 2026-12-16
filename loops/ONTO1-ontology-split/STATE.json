@@ -94,10 +94,247 @@
     }
   },
   "index_freshness": {
-    "gits": "INDEX_FRESH@71169042",
-    "kert": "INDEX_STALE(144)"
+    "gits": "INDEX_ABSENT",
+    "kert": "INDEX_STALE(144)",
+    "note": "2026-12-11 更正：.ua/knowledge-graph.json 缺失且 /usr/bin/ua 是 Ubuntu Pro CLI 而非索引生成器；make index-status RC=0 WARN F1/F2，STRICT=1 RC=2 FAIL。旧值 INDEX_FRESH@71169042 为陈旧快照，不得据此称 INDEX_FRESH"
   },
   "blocked": false,
   "blocking_reason": null,
-  "updated_at": "2026-09-20T15:20:00+00:00"
+  "updated_at": "2026-09-20T15:20:00+00:00",
+  "last_validation": {
+    "at": "2026-12-11",
+    "actor": "tech_lead",
+    "authorization": "Owner 2026-12-11「需要我决定的事项都授权」",
+    "scope": "门禁链验证与环境/权限/实例棘轮修复；不含 Gate 状态变更",
+    "result": {
+      "make_check": "RC=0（22/23 PASS + 1 INCONCLUSIVE，无完整性失败）",
+      "make_contract_verify": "RC=0 PASS（12 tests / 127 files）",
+      "onto1_wave0_precheck": "RC=0 PASS（使用 .venv 解释器）",
+      "make_index_status_STRICT": "RC=2 FAIL（INDEX_ABSENT）"
+    },
+    "index_freshness": "INDEX_ABSENT",
+    "unresolved": [
+      "semantic-consumption = NOT_MET（readiness 未达成，不计入完整性失败但必须声明）",
+      "gate-injection-tests = INCONCLUSIVE（≠ 通过）",
+      "INDEX_ABSENT：无本机索引生成器，须走 GOV-CFI-001 的 IDE 刷新流程",
+      "loops/_instance_baseline.json 新增 2 条冻结与 loop_guard.py:307 口径冲突，待 ADR 或专用 Loop 追认"
+    ],
+    "gate_state_unchanged": "RETURN_TO_HLD",
+    "qa_pass_recorded": false,
+    "evidence_json_unchanged": true,
+    "baton_unchanged": true
+  },
+  "wave0_preparation": {
+    "at": "2026-12-11",
+    "authorization": "Owner 选择路径 A（正规解锁）；TL 备齐 Wave 0 送审材料与差距矩阵，人类完成 C-1/C-3/D1~D4",
+    "deliverables": [
+      "docs/dispatch/ONTO1-Wave0输入锚点核对表-V1.0-CANDIDATE.md",
+      "docs/dispatch/ONTO1-理想设计与磁盘事实差距矩阵-V1.0-CANDIDATE.md"
+    ],
+    "deliverable_status": "CANDIDATE（Wave -1 只读产出；不入 evidence、不进 Gate 判定、不作 ADR 依据）",
+    "review_package": "PASS（R1 12/12、R2 两件、R3 14 件）；selftest PASS；zip --dryrun FAIL（本机无 zip 命令），Python zipfile 替代路径 --zip PASS",
+    "anchors": {
+      "ready": "A1~A9",
+      "not_ready": "A10 D3 命名空间 ADR 签署件（仅 DRAFT，Wave 2 硬前置）",
+      "blocking": "A11 委员会已签署 14（唯一能解 Wave 0）",
+      "pending": "A12 基线 v2 登记与 Wave 0 检查表"
+    },
+    "open_program_gaps": ["G1 无 zip 命令", "G2 16 项 vs members=15 口径", "G3 送审清单旧角色名", "G4 C-3 未入清单正文", "G5 14 在冻结包内"],
+    "gate_state_unchanged": "RETURN_TO_HLD",
+    "do_not_start_unchanged": true,
+    "qa_pass_recorded": false,
+    "baton_unchanged": true,
+    "index_freshness": "INDEX_ABSENT"
+  },
+  "owner_decision_20261211": {
+    "at": "2026-12-11",
+    "context": "单人开发场景；Owner 表示无法做出真正的技术决策",
+    "decisions": {
+      "c3a": "明确维持 OWNER_REVIEW（对应 OWNER-DECISIONS-2026-09-21-LANDING.md §9.4 路径 A）",
+      "c1a": "具名评审人 = 项目 Owner（邵钟飞），四席仍同一人；细节由 TL 建议实现方案",
+      "d1_d4": "并行推进",
+      "general": "按 TL 建议处理"
+    },
+    "governance_consequence": "V8 不通过 ⇒ Wave 0 仍 BLOCKED；no_premature_promotion 禁止以 Owner 发函提升门禁；解卡须 Owner 书面改写 wave_0 解锁条件（TL 不代改）",
+    "deliverables": [
+      "docs/dispatch/ONTO1-单人Owner最小操作方案-V1.0-CANDIDATE.md",
+      "docs/architecture/ONTO1-L1-八类术语-SIM演示数据暂定绑定-V1.0-CANDIDATE.md",
+      "loops/ONTO1-ontology-split/memory/OWNER-DECISIONS-2026-09-21-LANDING.md §十"
+    ],
+    "l1_binding_facts": "13 个产品实例 + 3 条客户主档可得；legal_entity / group_relationship 仅表结构零种子行；八类中 2 类 + SourceIdentifier 可到暂定夹具级，其余 5 类待 D4；authorizationBasis 缺",
+    "next_owner_actions": [
+      "签附录 A 的治理口径修订决议",
+      "在 14 号签署页手写勾选六项结论并填姓名日期（包不动）",
+      "把签署件交回 docs/review/ 并通知 TL"
+    ],
+    "gate_state_unchanged": "RETURN_TO_HLD",
+    "do_not_start_unchanged": true,
+    "qa_pass_recorded": false,
+    "baton_unchanged": true,
+    "index_freshness": "INDEX_ABSENT",
+    "appendix_a_signature": {
+      "at": "2026-12-11",
+      "decision_id": "ONTO1-OWNER-2026-12-11-01",
+      "signer": "项目 Owner（邵钟飞）",
+      "form": "会话内具名文字确认（非手写签名、非电子签章）",
+      "effective": false,
+      "effective_conditions": "附录 A 第 5 条：决议签署 + 有效签署页 14 回收 + V1~V9 判定 ACCEPTED",
+      "conditions_met": "1/3（仅决议签署）",
+      "owner_actions": "① 签决议 已完成；② 本人手写填 14 未完成；③ 交回签署件未完成",
+      "governance_files_unchanged": [
+        "LOOP.yaml.gate_state.wave_unlock.wave_0",
+        "结论回收与门禁更新预案 V1.0 的 V8 判据",
+        "ROLE_BOARD.yaml.review_panel.record_consequence.gate_effect"
+      ],
+      "artifact_14_hash_unchanged": "df2933d1e183b9d50e98d784ab7f1c342a589b7e558f5202780f71601eb826c8",
+      "record_kind": "OWNER_REVIEW（不得记 ARCHITECTURE_COMMITTEE_APPROVED）",
+      "gate_state_unchanged": "RETURN_TO_HLD",
+      "wave_0_unchanged": "BLOCKED",
+      "qa_pass_recorded": false,
+      "baton_unchanged": true,
+      "index_freshness": "INDEX_ABSENT"
+    }
+  },
+  "owner_authorization_20261211_fill_copy": {
+    "at": "2026-12-11",
+    "authorization": "Owner 会话授权「代替执行 ② 填写签署件：以 14-书面复审决议签署页.md 为蓝本另存一份」",
+    "executed": [
+      "另存一份空白副本 docs/dispatch/ONTO1-14签署页-填写副本-V1.0-CANDIDATE.md（秘书处机械动作）",
+      "副本加 CANDIDATE/NOT_SIGNED/NOT_EFFECTIVE 附注与 AI 候选填写指引附录"
+    ],
+    "declined": [
+      "代勾六项技术结论 / 知悉三项",
+      "代填姓名、签字、日期",
+      "代签或把候选副本登记为正式权威事实"
+    ],
+    "decline_basis": [
+      "LOOP.yaml:68-75 agent_must_not（代替 Owner 或委员会签署）",
+      "docs/dispatch/ONTO1-单人Owner最小操作方案-V1.0-CANDIDATE.md §6（不得由 AI 代填 13/14 签署栏、代勾六项技术结论）",
+      "附录 A 第 5 条（TL/AI 不得代签、不得据此提前提升门禁）",
+      "memory/handoffs/ONTO1-W-1-结论回收与门禁更新预案-V1.0.md:40 V8（预填/代勾 ⇒ 只能记 OWNER_REVIEW 并退回补正）",
+      "AI_GUIDE.md:19（AI 输出只能是候选 Claim/Proposal）"
+    ],
+    "verification": "副本正文与蓝本逐字一致；- [x] 0 处、- [ ] 16 处、签署表 5 行全空；冻结包 14 sha256 仍 df2933d1e183b9d50e…；review-package --gate PASS",
+    "owner_action_2_status": "未完成（勾选/签名/日期仍须 Owner 本人）",
+    "owner_action_3_status": "未完成",
+    "governance_files_unchanged": true,
+    "gate_state_unchanged": "RETURN_TO_HLD",
+    "wave_0_unchanged": "BLOCKED",
+    "qa_pass_recorded": false,
+    "baton_unchanged": true,
+    "index_freshness": "INDEX_ABSENT"
+  },
+  "sim_4layer_delivery_20261211": {
+    "at": "2026-12-11",
+    "authorization": "Owner 指令：基于演示数据设计、要有实际本体交付物、不耗在文档签署上",
+    "scope": "附录 A 第 4 条 / O-07 SIM 暂定路线；Wave -1 只读准备",
+    "path": "docs/architecture/candidates/ONTO1-SIM-4LAYER-V0.1/",
+    "status": "CANDIDATE / SIMULATION_ONLY / NOT_AUTHORITATIVE / NOT_EFFECTIVE",
+    "files": 20,
+    "artifacts": {
+      "l1": "tbox/l1-public-core.sim.ttl（8 类 / 4 对象属性）",
+      "l2": "tbox/l2-kert-metamodel.sim.ttl（12 类 / 13 属性 / imports L1）",
+      "l3": "tbox/l3-gits-operational.sim.ttl（19 类 / 19 属性 / imports L1）",
+      "l4": "tasktype-scheme.skos.ttl（1 ConceptScheme / 3 Concept）+ 5 Draft2020-12 Schema 对象",
+      "shacl": "tbox/shapes.sim.ttl（SourceIdentifier 六必填）",
+      "abox": "13 ProductOffering + 3 CustomerRole + 13 ProductKnowledgeCard + 13 describesProduct",
+      "mapping": "mapping.sim.json（32 = 19/10/3/0 + 13 净新增）"
+    },
+    "measured": {
+      "owlClasses": 39, "owlObjectProperties": 36, "owlDatatypeProperties": 0,
+      "skosConceptSchemes": 1, "schemaObjects": 5, "modelAssets": 45,
+      "owlImports": 2, "groupIndividuals": 0, "quarantinedRelationInstances": 0,
+      "sourceIdentifierIndividuals": 0
+    },
+    "grounding": "PROVENANCE.json 记录 5 个权威输入 sha256；守卫 C10 复核",
+    "verification": "历史值（独立评审前）：onto_split_sim_check.py --gate PASS (10/10)；--selftest PASS (9/9)；DETERMINISTIC_REBUILD PASS (17 files)。现行值见本文件 repair_20261211_independent_review",
+    "namedRejection": "MISSING_SOURCE_IDENTIFIER / MISSING_AUTHORIZATION_BASIS（fail_closed=true）",
+    "authoritative_changes": "none（specs/ generated/ CONTRACT_INDEX.yaml 冻结包 LOOP.yaml 治理规则均未动）",
+    "gate_state_unchanged": "RETURN_TO_HLD",
+    "wave_0_unchanged": "BLOCKED",
+    "semantic_consumption": "NOT_MET（SIM 示例不构成闭合证据）",
+    "qa_pass_recorded": false,
+    "baton_unchanged": true,
+    "index_freshness": "INDEX_ABSENT"
+  },
+  "wave_rehearsal_20261211": {
+    "at": "2026-12-11",
+    "authorization": "Owner 指令：继续按理想设计完成全部目标落地",
+    "path": "docs/architecture/candidates/ONTO1-SIM-4LAYER-V0.1/wave_rehearsal.py + rehearsal/",
+    "status": "CANDIDATE / SIMULATION_ONLY / NOT_AUTHORITATIVE / NOT_EFFECTIVE",
+    "wavesCovered": ["wave0", "wave1", "wave2", "wave3", "wave4", "wave5", "g6"],
+    "technicalShapesDelivered": 7,
+    "authoritativeLanding": 0,
+    "verification": "历史值（第二轮加固前）：wave_rehearsal.py --gate PASS 7/7；--selftest PASS 7/7。现行值见 repair_20261211_independent_review",
+    "sandboxChecks": "7/7（沙箱内部形态检查，非冻结 R1~R9 判定）",
+    "frozenModelingRulesR1R9": "NOT_EVALUATED (0/9 未执行)",
+    "cq": "冻结 08 号矩阵 CQ4/CQ5/CQ6 NOT_EVALUATED（未执行）；6 项沙箱 SPARQL 探针仅报测量值；negativeFixture=0；mutationCaught=true",
+    "activeFiveConditions": "0/5（未执行核验）⇒ NOT_MET",
+    "g6": "NOT_ATTAINED（IMPLEMENTED / QA_PASS / OWNER_ACTIVATED 三跃迁均未达成）",
+    "authoritativeFilesUntouched": true,
+    "definitionallyBlocked": [
+      "DESIGN_APPROVED / Wave 0 需有效签署页 14 + V1~V9 ACCEPTED",
+      "QA_PASS 需独立 QA（LOOP.yaml:68-75 禁止 TL/AI 充当）",
+      "OWNER_ACTIVATED 需四 Owner 分域激活签署",
+      "拆分权威本体 / 切换消费入口 / 正式重钉 / 标 ACTIVE 属 forbidden_now（:23-33）"
+    ],
+    "gate_state_unchanged": "RETURN_TO_HLD",
+    "wave_0_unchanged": "BLOCKED",
+    "qa_pass_recorded": false,
+    "baton_unchanged": true,
+    "index_freshness": "INDEX_ABSENT"
+  },
+  "technical_decisions_20261211": {
+    "at": "2026-12-11",
+    "authorization": "Owner 授权 TL 基于演示数据与需求自行建议和决策，减少形式主义",
+    "decided": 6,
+    "authority": "PROVENANCE.json.decisions（候选目录）",
+    "externalDependenciesLeft": ["D3 正式根域 / D2 产品分类 / D4 A-Box 会签", "独立 QA 与四 Owner 分域激活"],
+    "verification": "历史值（独立评审前）：SIM --gate 10/10、--selftest 9/9；wave --gate 7/7、--selftest 7/7。现行值见 repair_20261211_independent_review",
+    "gate_state_unchanged": "RETURN_TO_HLD",
+    "wave_0_unchanged": "BLOCKED",
+    "qa_pass_recorded": false,
+    "baton_unchanged": true,
+    "index_freshness": "INDEX_ABSENT"
+  },
+  "repair_20261211_independent_review": {
+    "at": "2026-12-11",
+    "actor": "tech_lead（E 项代码测试时声明切换 feature_pilot，完成后切回）",
+    "authorization": "Owner「先登记，再修复」A~F + ONTO1 留 SIM 车道",
+    "mirrorOf": "memory/ROLE_BOARD.yaml.repair_20261211_independent_review",
+    "registration": "FAILURES.md FAIL-2026-12-11-02（A1~G1 共 16 条）；INDEX_BASIS.md 条目 44~49；Jena 首轮红测 FAIL-2026-12-11-03",
+    "scope": "只改现有文件；不新增候选文档；不备签署材料；不列签 14 为 Owner 动作",
+    "verification": "onto_split_sim_check.py --gate PASS 16/16；--selftest PASS 40/40；wave_rehearsal.py --gate PASS 12/12；--selftest PASS 17/17；独立顾问 72 项对抗电池三组 escaped 均为空；mvn -o -pl adapters/semantic-jena -am test RC=0（Onto1SimShapeValidationTest 8/8）；DETERMINISTIC_REBUILD PASS (39 files)；loop-guard --loop PASS；memory-check PASS；evidence-check PASS；onto1_review_package_check.py --gate PASS",
+    "decisions_unchanged": "D2/D5 NOT_CONFIRMED；D1 pySHACL/Kuzu 未验证；D3/D4/D6 方向保留",
+    "gate_state_unchanged": "RETURN_TO_HLD",
+    "wave_0_unchanged": "BLOCKED",
+    "qa_pass_recorded": false,
+    "baton_unchanged": true,
+    "roles_unchanged": true,
+    "review_rules_unchanged": true,
+    "index_freshness": "INDEX_ABSENT"
+  },
+  "owner_authorized_commit_20261214": {
+    "at": "2026-12-14",
+    "authorization": "Owner 2026-12-13 回复第 1 条：授权提交当前已暂存的两个 Jena 测试文件；只提交这两个路径，不 git add .，不夹带其他改动",
+    "commit": "b72b8bb2775237a3237346122cde28ebe790fbf7",
+    "previous_head": "fc4b2e74b1d6058c367a83a714293cc78c75c410",
+    "commit_message_required": [
+      "候选级形状校验测试",
+      "Loop: ONTO1-ontology-split"
+    ],
+    "paths": [
+      "adapters/semantic-jena/src/test/java/com/gien/gits/adapter/jena/Onto1SimShapeValidationTest.java",
+      "adapters/semantic-jena/src/test/resources/onto1-sim/shapes.sim.ttl"
+    ],
+    "evidence": "FAILURES.md FAIL-2026-12-14-01/02；EVIDENCE.md §15/§16",
+    "gate_state_unchanged": "RETURN_TO_HLD",
+    "wave_0_unchanged": "BLOCKED",
+    "qa_pass_recorded": false,
+    "dev_self_check_pass_recorded": false,
+    "design_approved_recorded": false,
+    "architecture_committee_approved_recorded": false,
+    "baton_unchanged": true,
+    "index_freshness": "INDEX_ABSENT"
+  }
 }

@@ -1,0 +1,89 @@
+{
+  "$id": "https://gientech.com/gits/kno/ontology/l1-abox-projection.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "选项 B 消费侧候选合同：GITS 侧只持授权投影，不得自定 L1 A-Box 权威。投影锚定 CTR-ONTO1-ABOX-001 权威定义；身份与承载仓分列；versionIRI + contentHash 构成双侧钉值；knowledgeState 九态 fail-safe；status 仅复用既有 CANDIDATE 词汇。本文件为候选 Proposal，非生效声明；投影合同生效登记属 S4 的 HUMAN_GATE，未在本文件宣告。",
+  "properties": {
+    "asOf": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "authorityEntity": {
+      "const": "Leibniz-KERT L1 A-Box Authority",
+      "description": "权威责任实体；与 hostingRepo 分列且不得混同",
+      "type": "string"
+    },
+    "consumerBinding": {
+      "description": "消费方绑定；回源 l1-abox-authority.schema.json 的 projection.consumerBinding",
+      "minLength": 1,
+      "type": "string"
+    },
+    "contentHash": {
+      "description": "被投影层制品 sha256；与 versionIRI 共同构成双侧钉值",
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "endpointBinding": {
+      "description": "端点绑定；回源 l1-abox-authority.schema.json 的 projection.endpointBinding",
+      "minLength": 1,
+      "type": "string"
+    },
+    "hostingRepo": {
+      "description": "GITS 侧只持授权投影；选项 B 下权威由 Leibniz-KERT 承载",
+      "enum": [
+        "gits-cbanking"
+      ],
+      "type": "string"
+    },
+    "knowledgeState": {
+      "description": "九态复用；UNKNOWN/CONFLICT/STALE 强制中和为非 ELIGIBLE",
+      "enum": [
+        "UNKNOWN",
+        "SUPPORTED",
+        "CONFLICT",
+        "STALE",
+        "NOT_APPLICABLE",
+        "UNBOUND",
+        "INELIGIBLE",
+        "NEUTRALIZED",
+        "SUPERSEDED"
+      ],
+      "type": "string"
+    },
+    "projectionId": {
+      "pattern": "^PROJ-ONTO1-[0-9]{3}$",
+      "type": "string"
+    },
+    "projectionOf": {
+      "const": "CTR-ONTO1-ABOX-001",
+      "description": "投影只能锚定已注册的 L1 A-Box 权威定义合同，不得指向自造权威"
+    },
+    "status": {
+      "description": "复用既有词汇；不引入新状态词汇",
+      "enum": [
+        "CANDIDATE"
+      ],
+      "type": "string"
+    },
+    "versionIRI": {
+      "description": "不可变版本 IRI；latest 不得作生产钉值",
+      "format": "uri",
+      "type": "string"
+    }
+  },
+  "required": [
+    "projectionId",
+    "projectionOf",
+    "authorityEntity",
+    "hostingRepo",
+    "consumerBinding",
+    "endpointBinding",
+    "versionIRI",
+    "contentHash",
+    "asOf",
+    "knowledgeState",
+    "status"
+  ],
+  "title": "L1 A-Box Authorized Projection (Option B, Candidate)",
+  "type": "object"
+}

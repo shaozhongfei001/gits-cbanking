@@ -16,6 +16,12 @@ Owner 最终决议 2026-09-21 第 4、6 条的可复算化：
 `ARCHITECTURE_COMMITTEE_ELIGIBLE` 只表示"4 个**非空且互异的姓名字符串** + 已签字已署期"，
 **不**验证这四人是真实独立自然人，**不得**作为"独立性成立"的证据。
 本仪器**不签署、不裁决、不代填**；`ELIGIBLE ≠ 已批准`（仍须 V1~V9 全过 + 人类签署）。
+
+**V8 组织形式口径改写（2026-12-15，Owner 点名授权 `ONTO1-OWNER-2026-12-15-02` 第 2 条）**：
+单人开发场景四席同一自然人且已签字署期 ⇒ `v8_verdict = OWNER_REVIEW_RECORDED`（如实登记
+`OWNER_REVIEW`，**不作为 `FAIL`**）；仍**禁记** `ARCHITECTURE_COMMITTEE_APPROVED`，
+`verdict` 仍为 `OWNER_REVIEW_ONLY`，`gate_effect` 改为 `wave_0` 的 `BLOCKED → CONDITIONAL` 条件。
+本改写只调整评审组织形式口径，**不放宽 V1~V7 / V9**，不等于 `wave_0` 解锁或 Gate 提升。
 """
 from __future__ import annotations
 
@@ -72,6 +78,8 @@ def verify(md: str, owner_prefilled_date: str | None = None) -> dict:
         verdict = "ARCHITECTURE_COMMITTEE_ELIGIBLE"
 
     record_kind = "ARCHITECTURE_COMMITTEE_APPROVED" if verdict == "ARCHITECTURE_COMMITTEE_ELIGIBLE" else "OWNER_REVIEW"
+    single_owner_signed = seats_filled and signed and len(distinct) == 1 and distinct[0] == OWNER_NAME
+    independent_review = seats_filled and len(distinct) == len(REQUIRED_SEATS)
     return {
         "verdict": verdict,
         "record_kind_allowed": record_kind,
@@ -80,10 +88,13 @@ def verify(md: str, owner_prefilled_date: str | None = None) -> dict:
         "distinct_named_reviewers": len(distinct), "distinct_names": distinct,
         "all_rows_signed": signed,
         "independent_review_formed": seats_filled and len(distinct) == len(REQUIRED_SEATS),
-        "gate_effect": ("**不构成委员会批准** ⇒ Wave 0 条件（『委员会有效签署页 14 返回并通过 V1~V9』）不成立，维持 `BLOCKED`"
+        "gate_effect": ("**不构成委员会批准**（禁记 `ARCHITECTURE_COMMITTEE_APPROVED`）⇒ "
+                        "`wave_0` 条件 `BLOCKED → CONDITIONAL`：OWNER_REVIEW 有效签署页 14 返回 + "
+                        "V1~V7 / V9 全过 + V8 记录为 `OWNER_REVIEW`（不作为 FAIL）；条件未满足 ⇒ 维持 `BLOCKED`"
                         if record_kind == "OWNER_REVIEW" else
                         "签署形式合规 ⇒ 仍须 **V1~V9 全过**方可解阻（本仪器不判 V1~V7）"),
-        "v8_verdict": "PASS" if (seats_filled and len(distinct) == len(REQUIRED_SEATS)) else "FAIL",
+        "v8_verdict": ("PASS" if independent_review else
+                       "OWNER_REVIEW_RECORDED" if single_owner_signed else "FAIL"),
         "capability_boundary": ("形式校验：仅验『姓名非空且互异 + 已签字已署期』；"
                                "**不**验证四人为真实独立自然人 ⇒ 本判定**不得**作为独立性成立的证据"),
         "v9_note": "提升门禁的理由只能是『有效签署页 + V1~V9 全过』；自检通过 / refalign exit=0 / Owner 发函 **均不构成**理由",
@@ -151,12 +162,14 @@ def cmd_selftest() -> int:
         ok = r["verdict"] == EXPECT[label]
         fails += 0 if ok else 1
         print(f"{'PASS' if ok else 'FAIL'} [{label}] = {r['verdict']}（期望 {EXPECT[label]}）")
-    # 反例：单一自然人 ⇒ 必须**禁止**记委员会批准
+    # 反例：单一自然人 ⇒ 必须**禁止**记委员会批准；V8 按 2026-12-15 改写口径记为 OWNER_REVIEW_RECORDED（非 FAIL）
     total += 1
     r = verify(FIXTURES["F2 四席同一自然人（Owner）"])
-    ok = "ARCHITECTURE_COMMITTEE_APPROVED" in r["record_kind_forbidden"] and r["v8_verdict"] == "FAIL"
+    ok = ("ARCHITECTURE_COMMITTEE_APPROVED" in r["record_kind_forbidden"]
+          and r["v8_verdict"] == "OWNER_REVIEW_RECORDED"
+          and r["verdict"] == "OWNER_REVIEW_ONLY")
     fails += 0 if ok else 1
-    print(f"{'PASS' if ok else 'FAIL'} [M5 单签禁记委员会批准] forbidden={r['record_kind_forbidden']} V8={r['v8_verdict']}")
+    print(f"{'PASS' if ok else 'FAIL'} [M5 单签禁记委员会批准 + V8 记录口径] forbidden={r['record_kind_forbidden']} V8={r['v8_verdict']}")
     # M6 缺件：不存在的路径 ⇒ 必须具名拒绝（INPUT_MISSING / 退出码 2），不得抛异常
     total += 1
     _missing = pathlib.Path("/tmp/__no_such_signature_page__.md")

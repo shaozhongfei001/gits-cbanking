@@ -1,5 +1,10 @@
 {
   "$comment": "实例合规棘轮基线（终结 T-06）。这些是**已冻结的历史欠账** —— 门禁只拦截**新增**不合规实例，不阻塞历史工作。条目数不得增长；转为合规的条目应从基线移除。",
   "frozenAt": "2026-09-13",
-  "knownNonCompliant": []
+  "amendedAt": "2026-12-11",
+  "$amendment": "Owner 2026-12-11 授权冻结 2 个实例（DEMO-HARDENING、GK1-registry-map-core）。实测根因：DEMO-HARDENING 缺 EVIDENCE.json/EVIDENCE.md/FAILURES.md/HANDOFF.md 且 LOOP.yaml 为 YAML、gates 为 dict、STATE.json 无 baseline_commit；GK1-registry-map-core 的 contract_check 证据日志 contract_check-20260910T184804Z.log 在磁盘与 git 历史中均不存在，而 EVIDENCE.json 登记 status=pass。两者合规整改都需改写已完成 Loop 的权威记录或补造缺失证据，故判定不可行，改走如实冻结。本登记只做计数/列名/冻结，不判定这两个 Loop 合规；与 $comment 及 loop_guard.py:307『基线条目数不得增长』冲突，须由 ADR 或专用 Loop 追认。详见 FAILURES.md。",
+  "knownNonCompliant": [
+    "DEMO-HARDENING",
+    "GK1-registry-map-core"
+  ]
 }

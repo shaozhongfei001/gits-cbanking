@@ -1,0 +1,13 @@
+{
+  "projectionId": "PROJ-ONTO1-001",
+  "projectionOf": "CTR-ONTO1-ABOX-001",
+  "authorityEntity": "Leibniz-KERT L1 A-Box Authority",
+  "hostingRepo": "gits-cbanking",
+  "consumerBinding": "GITS-ONTO1-L3-CONSUMER-CANDIDATE",
+  "endpointBinding": "KERT-L1-ABOX-PROJECTION-CANDIDATE",
+  "versionIRI": "https://gientech.com/gits/kno/ontology/l1/0.1-candidate",
+  "contentHash": "38de1594530d667a4cc0dbe43215d321e5c4337c9f7a8775b3e055bbff12502e",
+  "asOf": "2026-12-16T13:16:05Z",
+  "knowledgeState": "UNKNOWN",
+  "status": "CANDIDATE"
+}

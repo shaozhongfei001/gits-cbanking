@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gientech.com/gits/kno/ontology/l1-abox-authority.schema.json",
+  "title": "L1 A-Box Authority Definition (Option B)",
+  "description": "选项 B：L1 A-Box 权威迁入 Leibniz-KERT 的受控权威定义。状态为候选 Proposal，非生效声明；权威实体与承载仓分列且不得混同；UNKNOWN 禁止伪造值，CONFLICT 必须引用冲突案，值变更走 supersedes 链不覆盖。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractId",
+    "authorityEntity",
+    "hostingRepo",
+    "sourceIdentifier",
+    "knowledgeState",
+    "evidenceRef",
+    "status"
+  ],
+  "properties": {
+    "contractId": {
+      "type": "string",
+      "pattern": "^CTR-ONTO1-ABOX-[0-9]{3}$"
+    },
+    "authorityEntity": {
+      "type": "string",
+      "description": "L1 A-Box 权威责任实体；与 hostingRepo 分列且非同一值",
+      "minLength": 1
+    },
+    "hostingRepo": {
+      "type": "string",
+      "description": "承载仓；选项 B 下为 Leibniz-KERT",
+      "minLength": 1
+    },
+    "sourceIdentifier": {
+      "type": "object",
+      "description": "来源标识六必填；effectiveFrom/effectiveTo 不得塞入本对象",
+      "additionalProperties": false,
+      "required": [
+        "sourceSystemId",
+        "sourceObjectType",
+        "sourceRecordId",
+        "sourceVersion",
+        "observedAt",
+        "authorizationBasis"
+      ],
+      "properties": {
+        "sourceSystemId": {"type": "string", "minLength": 1},
+        "sourceObjectType": {"type": "string", "minLength": 1},
+        "sourceRecordId": {"type": "string", "minLength": 1},
+        "sourceVersion": {"type": "string", "minLength": 1},
+        "observedAt": {"type": "string", "format": "date-time"},
+        "authorizationBasis": {"type": "string", "minLength": 1}
+      }
+    },
+    "knowledgeState": {
+      "type": "string",
+      "description": "九态；UNKNOWN/CONFLICT/STALE 强制中和为非 ELIGIBLE",
+      "enum": [
+        "UNKNOWN",
+        "SUPPORTED",
+        "CONFLICT",
+        "STALE",
+        "NOT_APPLICABLE",
+        "UNBOUND",
+        "INELIGIBLE",
+        "NEUTRALIZED",
+        "SUPERSEDED"
+      ]
+    },
+    "evidenceRef": {
+      "type": "object",
+      "description": "证据回链；quote/usage/authorityLevel 必填",
+      "additionalProperties": false,
+      "required": ["evidenceId", "quote", "usage", "authorityLevel"],
+      "properties": {
+        "evidenceId": {"type": "string", "minLength": 1},
+        "quote": {"type": "string", "minLength": 1},
+        "usage": {"type": "string", "minLength": 1},
+        "authorityLevel": {"type": "string", "enum": ["PUBLIC", "INTERNAL", "SENSITIVE", "RESTRICTED"]}
+      }
+    },
+    "status": {
+      "type": "string",
+      "description": "复用既有词汇；不引入新状态词汇",
+      "enum": ["CANDIDATE"]
+    },
+    "projection": {
+      "type": "object",
+      "description": "授权投影；GITS 侧只持授权投影，不得自定权威",
+      "additionalProperties": false,
+      "required": ["consumerBinding", "endpointBinding", "asOf"],
+      "properties": {
+        "consumerBinding": {"type": "string", "minLength": 1},
+        "endpointBinding": {"type": "string", "minLength": 1},
+        "asOf": {"type": "string", "format": "date-time"}
+      }
+    }
+  }
+}

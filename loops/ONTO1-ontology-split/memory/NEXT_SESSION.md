@@ -616,3 +616,245 @@ AST 提取全部 `(名称, 条件, 说明)` 三元组，标五类薄弱模式：
 - 重记：14 门禁，**统一走 `onto1_gate_log.py`**（自证行 20/84；位置=STDOUT 段首行，非文件首行）
 - 板面：**84 = 81 pass / 2 fail / 1 inconclusive**；2 fail = `wi_d2_relation_resolution`(+st) 待重构
 
+---
+
+## 2026-12-11 收工｜授权验证与修复（holder 仍为 `tech_lead`）
+
+- **Baton 未交接**：下一 holder 仍 `tech_lead`；本会话未派发新工作包、未认领他人包、未改 Gate 状态、未记 `QA_PASS`。
+- 授权：Owner「需要我决定的事项都授权」＝环境依赖修复、`generated/` 只读权限、两个 Loop 实例处置、失败留痕、探针副作用回退。全部已执行，明细见根 `FAILURES.md` 的 `FAIL-2026-12-11-01` 与本 Loop `EVIDENCE.md` §6。
+- 结果：`make check` RC=0（22/23 PASS + 1 INCONCLUSIVE）· `make contract-verify` RC=0 PASS · `--precheck`（venv）RC=0 PASS · `make index-status STRICT=1` **RC=2 FAIL**。
+- **索引新鲜度：`INDEX_ABSENT`**。`.ua/` 目录不存在，`/usr/bin/ua` 为 Ubuntu Pro CLI 而非生成器；刷新须走 `docs/governance/CODE-FACT-INDEX-PROCESS.md` 的 IDE `/understand` 流程。不得伪造 DERIVED 索引产物，不得声称已掌握全局设计。
+- 接手待办（按优先级）：① 走 GOV-CFI-001 刷新索引后复跑 `make index-status STRICT=1`；② `semantic-consumption` NOT_MET 需真实语义消费证据，判定由独立执行者作出（TL 不代判）；③ 为 `loops/_instance_baseline.json` 新增 2 条冻结补 ADR 或开专用 Loop 重建证据（与 `loop_guard.py:307` 冲突）；④ C-3 AU-5 口径四选一、`wi_d2_relation_resolution` 重构、D1~D4 外部依赖等旧待办**全部不变**。
+- 环境提示：本仓门禁链继承 `.venv` 解释器（`Makefile:7` + `scripts/run_gates.py:33`）；`.venv` 已本机复用 jsonschema/pyarrow/numpy，未走 pip 网络。Maven 验证需 `-Ddependency-check.skip=true`，否则卡在 NVD 下载。
+- 红线复述：`make check` 命令通过 **≠** Gate 解锁；`RETURN_TO_HLD`、Wave 0 BLOCKED、`independent_qa.status=pending` 均不变；`loop-instances` PASS **≠** 两个 Loop 合规。
+
+---
+
+## 2026-12-11 路径 A 收工｜Wave 0 送审材料备齐（holder 仍为 `tech_lead`）
+
+- **Baton 未交接**；下一 holder 仍 `tech_lead`。本会话未派发工作包、未改 Gate 状态、未记 `QA_PASS`。
+- 背景：Owner 要求「按理想设计完成开发交付所有本体论内容」，因 `LOOP.yaml:19-33` 的 `forbidden_now` 与 Wave 0~3 全 BLOCKED 而拒绝执行；Owner 选择 **A = 走正规解锁**，TL 只做 Wave -1 允许的只读准备。
+- 新增候选交付物：`docs/dispatch/ONTO1-Wave0输入锚点核对表-V1.0-CANDIDATE.md`、`docs/dispatch/ONTO1-理想设计与磁盘事实差距矩阵-V1.0-CANDIDATE.md`。性质 `CANDIDATE`，不入 `evidence/`、不进 Gate 判定、不作 ADR 依据。
+- 送审包现状：`--gate` PASS（R1 12/12、R2 两件、R3 14 件）、`--selftest` PASS、01~14 哈希与 MANIFEST 逐字一致。**唯一能解 Wave 0 的仍是人类收回已签署 `14` 并过 V1~V9**。
+- **接手第一件事（环境）**：本机没有 `zip` 命令，操作卡第 3 步与 `--dryrun` 都会失败；已验证替代路径（Python `zipfile` 造包 + `--zip` 校验 PASS），命令在锚点表 §4。请 Owner 裁定是否升版操作卡 V1.1 替换第 3 步。
+- 其余程序缺口 G2~G5 见锚点表 §3，均**只登记、未改写历史文书**：16 项 vs `members=15` 口径、《送审操作清单》V1.0 旧角色名、C-3 未入该清单正文、`14` 在冻结包内填名即改哈希。
+- 锚点状态：A1~A9 READY；A10 D3 签署件 NOT_READY（Wave 2 硬前置）；**A11 已签署 `14` BLOCKING**；A12 基线 v2 登记 PENDING。任一失败条件（IRI 差异 / 计数不符 / 扫描缺漏）命中 ⇒ STOP 写 `BLOCKED`。
+- 人类动作优先级：① C-1-a~e（指定具名评审人 → 批准发出 13 → 交付包 → 催办 → 收回已签署 14）；② C-3-a~c（评审独立性 V8 / 填名方式 / 四角色名统一）；③ A-1/A-2 正式任命；④ D3 双联签、D2 逐条分类、D4 会签、D1 标准文本、O-D4-2 出口。全部在 `memory/OWNER_REQUESTS.md`。
+- 旧待办**全部不变**：GOV-CFI-001 刷新索引（`INDEX_ABSENT`）、`semantic-consumption` NOT_MET、基线新增 2 条冻结待 ADR 追认、C-3 AU-5 口径、`wi_d2_relation_resolution` 重构。
+- 红线：`RETURN_TO_HLD` / Wave 0 BLOCKED / `independent_qa.status=pending` / `do_not_start` 清单均不变；不得代签、代勾六项技术结论、不得据候选材料提升门禁。
+
+---
+
+## 2026-12-11 Owner 四项决策收工（holder 仍为 `tech_lead`）
+
+- **Baton 未交接**；未派发工作包、未改 Gate、未记 `QA_PASS`。
+- Owner 决定：C-3-a **维持 `OWNER_REVIEW`** · C-1-a 具名评审人 = 项目 Owner（四席仍同一人）· 并行推进 D1~D4 · 按 TL 建议处理。理由：单人开发、无法做真正技术决策。落盘 `memory/OWNER-DECISIONS-2026-09-21-LANDING.md §十`。
+- **接手第一件事：先确认治理后果**。该选择 = 台账 §9.4 **路径 A**，`ROLE_BOARD.yaml:224` 已判 V8 不通过 ⇒ **Wave 0 仍 BLOCKED**，`LOOP.yaml:75` 禁止以 Owner 发函提前提升门禁。**解卡唯一合法路径**：Owner 以自身权限书面改写 `wave_0` 解锁条件 + 同步修订 V8 判据与 `gate_effect`；**TL 不代改**。待签草案在 `docs/dispatch/ONTO1-单人Owner最小操作方案-V1.0-CANDIDATE.md` 附录 A。
+- **给 Owner 的 3 个动作（已压缩到最简）**：① 签附录 A 决议（内含 3 个口径：治理改写 / 姓名手写填入包不动 / 秘书处汇总人栏由 Owner 一并填）；② 按最小方案 §3 的 AI 建议稿在 `14` 上**本人**手写勾选六项与填姓名日期；③ 把签署件交回 `docs/review/` 并通知 TL。**顺序不能反**：先签决议再交回签署页，否则 V8 会判 `INVALID_RETURN`。
+- 我方已备：`14` 六项结论建议稿（不代勾）、D1~D4 最小处置回执、打包/校验/归档/`review-submission-verdict.json` 命令、V1~V9 判定表、24h 四载体更新程序。
+- 新增候选交付物：`docs/dispatch/ONTO1-单人Owner最小操作方案-V1.0-CANDIDATE.md`、`docs/architecture/ONTO1-L1-八类术语-SIM演示数据暂定绑定-V1.0-CANDIDATE.md`。后者结论：13 产品 + 3 客户可得，`legal_entity`/`group_relationship` 零种子行 ⇒ 八类仅 2 类 + `SourceIdentifier` 到暂定夹具级，其余 5 类待 D4；`authorizationBasis` 缺 ⇒ `MISSING_SOURCE_IDENTIFIER`；CQ1~CQ3 仍 `NOT_EVALUATED`。
+- 旧待办**全部不变**：索引刷新（`INDEX_ABSENT`）、`semantic-consumption` NOT_MET、基线 2 条冻结待 ADR 追认、C-3 AU-5 口径、`wi_d2_relation_resolution` 重构、D1~D4 未决期间禁止动作。
+- 红线复述：未改 `LOOP.yaml` / `ROLE_BOARD.yaml` 治理规则、未改 `14`（哈希 `df2933d1…`）、未代签代勾、`OWNER_REVIEW` 不得声称委员会批准。
+
+---
+
+## 2026-12-11 附录 A 签署登记收工（holder 仍为 `tech_lead`）
+
+- **Baton 未交接**；未派发工作包、未改 Gate、未记 `QA_PASS`。
+- Owner 具名文字确认「我（邵钟飞）确认签附录 A 那份决议」⇒ **动作 ① 已完成并落盘**（`memory/OWNER-DECISIONS-2026-09-21-LANDING.md` §10.1、`EVIDENCE.md` §8、`STATE.json.owner_decision_20261211.appendix_a_signature`、`ROLE_BOARD.yaml.appendix_a_signature_20261211`、最小方案 `:11`）。性质为**会话内文字确认，非手写/非电子签章**。
+- **决议未生效**：附录 A 第 5 条三项条件（决议签署 + 有效签署页 `14` 回收 + V1~V9 判定 `ACCEPTED`）仅满足 1 项。`wave_0` 解锁条件、V8 判据、`gate_effect` **三项均未改**；`RETURN_TO_HLD` / Wave 0 BLOCKED / `OWNER_REVIEW` / `14` 哈希 `df2933d1…` 全部不变。
+- **接手第一件事（人类动作，TL 不得代办）**：② 按最小方案 §3 在 `14` 的**纸质/另存签署件**上手写勾选六项结论与填姓名日期（**不改冻结包内文件**，否则哈希漂移）；③ 把签署件放进 `docs/review/` 并通知 TL。顺序不可反，理由见 §3 的 V8 预判。
+- 交回后 TL 侧已备命令：最小方案 §5 附录 B 三条 + 归档命名/`review-submission-verdict.json` 字段见《结论回收与门禁更新预案》`:46-49`；**只有在有效签署件 + V1~V9 `ACCEPTED` 之后**，才由 Owner 书面改写三项治理判据，TL 仍不代改。
+- 本轮复核：`make memory-check` / `make evidence-check` / `onto1_review_package_check.py --gate` 均 RC=0；`make index-status` RC=0 但带 WARN（`INDEX_ABSENT`）。
+- 旧待办**全部不变**：GOV-CFI-001 刷新索引、`semantic-consumption` NOT_MET、基线 2 条冻结待 ADR 追认、C-3 AU-5 口径、`wi_d2_relation_resolution` 重构、D1~D4 未决期间禁止动作。
+
+---
+
+## 2026-12-11 「授权代执行 ②」收工（holder 仍为 `tech_lead`）
+
+- **Baton 未交接**；未派发工作包、未改 Gate、未记 `QA_PASS`。
+- Owner 授权「代替执行 ② 填写签署件：以 `14-书面复审决议签署页.md` 为蓝本另存一份」。**执行部分**：另存空白副本 `docs/dispatch/ONTO1-14签署页-填写副本-V1.0-CANDIDATE.md`，加 `CANDIDATE/NOT_SIGNED/NOT_EFFECTIVE` 附注与 AI 候选填写指引附录（§3 建议稿汇总，不构成勾选/签署）。
+- **拒绝部分（已如实登记，非失败）**：不代勾六项技术结论/知悉三项、不代填姓名/签字/日期、不代签。依据 `LOOP.yaml:68-75` `agent_must_not`、最小方案 §6、附录 A 第 5 条、预案 `:40` V8、`AI_GUIDE.md:19`；V8 明确「预填/代勾 ⇒ 只能记 `OWNER_REVIEW` 并退回补正」，AI 代勾会让签署件**无效**，反而卡住 ③ 与 V1~V9。
+- 校验：副本正文与蓝本逐字一致；`- [x]` 0 / `- [ ]` 16 / 签署表 5 行全空；冻结包 `14` 哈希仍 `df2933d1…`；`make memory-check` / `make evidence-check` / 送审包 `--gate` 均 RC=0；`make index-status` RC=0 + WARN（`INDEX_ABSENT`）。
+- **接手第一件事**：Owner 本人在该副本（打印或另存）上按文末填写指引手写勾选 + 填姓名/签字/日期 ⇒ 完成 ②；再按 ③ 把签署件放进 `docs/review/` 并通知 TL。若确需 AI 代填，须由 Owner 以自身权限**书面改写** V8 / 签署有效性判据与 `agent_must_not`（属治理改写，与附录 A 第 2 条及第 5 条三项生效条件一并处理），TL 不代改。
+- 红线：`RETURN_TO_HLD` / Wave 0 BLOCKED / `OWNER_REVIEW` / `independent_qa.status=pending` 均不变；候选副本不进 `evidence/`、不进 Gate 判定、不作 ADR 依据、不得误认作已交回签署件。
+
+---
+
+## 2026-12-11 L1~L4 SIM 四层制品收工（holder 仍为 `tech_lead`）
+
+- **Baton 未交接**；未派发工作包、未改 Gate、未记 `QA_PASS`。
+- Owner 指令「基于演示数据设计、要有实际本体交付物、不耗在文档签署上」⇒ 按附录 A 第 4 条 / O-07 SIM 路线产出**实际可解析制品**：`docs/architecture/candidates/ONTO1-SIM-4LAYER-V0.1/`（20 文件）。性质 `SIMULATION_ONLY / NOT_AUTHORITATIVE / NOT_EFFECTIVE`，**不是权威四层拆分**，差距矩阵 §1 在权威层面仍为零关闭。
+- 交付（历史值，见本文件 :705、:719）：L1/L2/L3 三份 TTL（8/12/19 类，4/13/19 属性，L2/L3 `owl:imports` L1）、SHACL 六必填、L4 SKOS 词表（3 concepts）+ 5 个 JSON Schema（含 examples）、3 份 SIM A-Box、`mapping.sim.json`（32→45 映射）、`PROVENANCE.json`/`namespaces.json`/`VERSION`、可复现构建器 + **当时 10 判据守卫（现为 16 判据）**。合计 39 OWL 类 + 1 SKOS + 5 Schema = **45 模型资产**。
+- 实测（历史值，已被独立评审加固取代）：当时 `--gate` PASS 10/10、`--selftest` PASS 9/9、二次构建 17 产物哈希不变；**现为 16/16 + 40/40、42 文件哈希不变**。`git status` 对 `specs/`·`generated/`·`docs/review/`·`LOOP.yaml` 为空、`14` 哈希未变（现仍成立）。
+- **接手第一件事（历史表述，已被 Owner 决定取代）**：以下「若要升格为权威交付，仍需 Owner 完成 ② ③ → 有效签署页 `14` + V1~V9 `ACCEPTED` → …」不再适用 —— Owner 已决定 ONTO1 留 SIM（演示）车道、不追求 `DESIGN_APPROVED`；在另行通知前不列签 14 为 Owner 动作、不备签署材料。**SIM 制品不得直接复制进 `specs/` 或 `generated/`**（合同先行纪律 + `generated/` 只读，此红线仍有效）。
+- 未闭合（本行已按独立评审更正）：CQ1/CQ2/CQ3 `NOT_EVALUATED`（`authorizationBasis` 缺、集团族零种子行、**产品关系磁盘为 30 条 SIM 已批准关系 + 10 条未解析引用（`OWNER-DECISION-2026-09-22-D2` 后现行事实为 10；`LOOP.yaml:136-141` 的 12 为旧快照，不是待裁定事项）**）、IRI 仍 `PENDING:{NS-L1}#X`、`semantic-consumption` NOT_MET、`INDEX_ABSENT`、基线 2 条冻结待 ADR 追认、C-3 AU-5 口径、`wi_d2_relation_resolution` 重构、D1~D4 未决期间禁止动作。
+
+---
+
+## 2026-12-11 全波次演练收工（holder 仍为 `tech_lead`；**已于独立评审后更正，见 :705、:719**）
+
+- **Baton 未交接**；未派发工作包、未改 Gate、未记 `QA_PASS`。
+- Owner「继续按理想设计完成全部目标落地」⇒ 追加 `wave_rehearsal.py` + `rehearsal/`（21 文件），把 Wave 0~G6 **技术形态在沙箱演练**：基线 v2/锚点、契约库七件骨架 + ACTIVE 五条件、`CTR-SEM-003/004/005` 草案 + 32/32 覆盖 + 3 场景 Shape、四层哈希 `planHash` + 原子窗口、沙箱内部形态检查 + 6 项 SPARQL 探针/变异、G6 三跃迁。**旧稿「R1~R9 + 六 CQ 的 SPARQL 正负例」为自创编号，已撤回**。
+- 结果（**旧标签逐条撤回**）：`--gate` 7/7、`--selftest` 7/7 当时的历史值（现行 `--gate` 12/12、`--selftest` 17/17）；「R1~R9 8/9（R7 钉值无正式根域）」**已撤回** ⇒ 冻结 R1~R9 `NOT_EVALUATED (0/9 未执行)`，沙箱内部形态检查 7/7；「CQ4~CQ6 PASS」**已撤回** ⇒ 冻结 08 号矩阵 CQ4/5/6 `NOT_EVALUATED`；「ACTIVE 1/5」**已撤回** ⇒ 0/5（未执行核验）；CQ1~CQ3 `NOT_EVALUATED`、G6 `NOT_ATTAINED`、7 个权威文件演练前后哈希一致、`authoritativeLanding=0` 仍成立。详见 `EVIDENCE.md:345`、`STATE.json:269-272`、`INDEX_BASIS.md:232,244`。
+- **接手第一件事（「签 14」相关表述已被 Owner 决定取代）**：原「四类人类动作 ① 有效签署页 `14` + V1~V9 `ACCEPTED`；② Owner 书面改写 `wave_0`/V8 判据/`gate_effect`；③ D3 双 Owner 联签真实根域、D2/D4 会签；④ 独立 QA 记 `QA_PASS`、四 Owner 分域激活签署」中，① ② 不再列为待 Owner 动作：Owner 决定留 SIM 车道、不签 14、不追求 `DESIGN_APPROVED`；③④ 仍属定义性阻塞（独立 QA 不得由 TL/AI 代做，`LOOP.yaml:68-75`），但在 Owner 另行通知前不列为当前待办。另：附录 A 第 5 条令 V8 改写依赖 V1~V9 `ACCEPTED`，而改写前 V8 必然不通过 ⇒ 不存在「只差签 14」的直通路径（见本文件 :709）。
+- 红线复述：`RETURN_TO_HLD`、Wave 0~3 + `owner_activated` BLOCKED、`semantic-consumption` NOT_MET、`INDEX_ABSENT` 未变；`specs/`·`generated/`·`CONTRACT_INDEX.yaml`·冻结包·`LOOP.yaml` 零改动；演练沙箱不进 `evidence/`、不进 Gate 判定、不作 ADR 依据。
+
+---
+
+## 2026-12-11 技术口径代决策（holder 仍为 `tech_lead`；本段已于独立评审后更正）
+
+Owner 曾授权「形式主义太多，按演示数据和需求建议/决策」，TL 提出 6 项代决策写入 `PROVENANCE.json.decisions`；**独立只读评审后 Owner 对 D2、D5 不予确认**，其余四项方向保留，D1 的 pySHACL / Kuzu 标「未验证」。决策段不再是「TL 定稿 6 项、不再逐项请示」：`SIM-OPEN-01~05` 编号已停用，收敛为 2 类外部依赖（D3 根域 / D2-D4 会签、独立 QA 与分域激活）。
+
+**旧表述「唯一需 Owner 本人动作是签 14 并交回，之后 TL 自动执行全套门禁更新」不成立**：附录 A 第 5 条令 V8 判据改写以 V1~V9 全部 `ACCEPTED` 为生效条件，而 V8 改写前必然不通过（同一自然人四席 ⇒ 无独立评审角色），不存在「只差签 14」的直通路径（`ONTO1-单人Owner最小操作方案-V1.0-CANDIDATE.md:59,94`；`OWNER-DECISIONS-2026-09-21-LANDING.md:236-238`；本文件 `:667,:700`）。
+
+**Owner 最新决定**：ONTO1 暂时留在 SIM（演示）车道，不追求 `DESIGN_APPROVED`；在 Owner 另行通知前，不把「签 14 号签署页」列为待 Owner 做的动作，也不准备签署材料。接手第一件事是按 `FAILURES.md` 的 `FAIL-2026-12-11-02` 与 `memory/INDEX_BASIS.md` 条目 44~49 的口径继续 SIM 车道技术整改；本轮 A~F 已改现有文件，不新增候选文档。Baton 未交接，Gate 未变，未记 `QA_PASS`。
+
+
+
+
+
+---
+
+## 2026-12-11 收工｜独立只读评审 A~F 整改（tech_lead）
+
+**索引新鲜度声明：`INDEX_ABSENT`**（`make index-status` RC=0，WARN F1 索引产物缺失 / F2 kertCommit 未记录；`STRICT=1` 仍 FAIL）。收工前 `make memory-check LOOP=ONTO1-ontology-split` 与 `make evidence-check LOOP=ONTO1-ontology-split` 均为 PASS。
+
+- **已落盘**：登记 `FAILURES.md` 的 `FAIL-2026-12-11-02`（16 条）与 `INDEX_BASIS.md` 条目 44~49；本轮产物见 `EVIDENCE.md` §12、`STATE.json`、`ROLE_BOARD.yaml.repair_20261211_independent_review`。
+- **整改**：A 事实 / B 撤标签 / C 登记偏差 / D 守卫（13 判据 + 19 组变异）/ E Jena 真验证（8/8）/ F 交接台账，均只改现有文件，未新增候选文档。
+- **Baton → `tech_lead`**（未交接）；Gate 仍 `RETURN_TO_HLD`；Wave 0~3 + `owner_activated` BLOCKED；`qa_pass_recorded=false`；`review_rules_unchanged=true`。
+- **下一 holder 第一件事**：按 Owner 决定继续留在 SIM（演示）车道，不追求 `DESIGN_APPROVED`；在 Owner 另行通知前不列签 14 为 Owner 动作、不备签署材料。可复核本轮 A~F 与 `FAIL-2026-12-11-02` 逐条对照。
+
+---
+
+## 2026-12-12 收工｜第二轮独立复核收尾清单（holder 仍 `tech_lead`）
+
+**索引新鲜度声明：`INDEX_ABSENT`**（`make index-status` RC=0，WARN F1/F2；`STRICT=1` 仍 FAIL）。收工前 `make memory-check` / `make evidence-check` / `loop_guard --loop` 均 PASS。
+
+- **已落盘**：`FAIL-2026-12-11-04`（17 行收尾清单）与 `FAIL-2026-12-11-05`（T5 变异未拦下，先登记后修）；产物见 `EVIDENCE.md` §13、`STATE.json.repair_20261211_independent_review`、`ROLE_BOARD.yaml.repair_20261211_independent_review`。P1 选 (a) 形状入测试资源；该测试文件当时未 `git add`，Owner 2026-12-13 授权后已仅提交两个 Jena 路径（提交 `b72b8bb…`），未 `git add .`。
+- **复验**：SIM 守卫 16/16 + 40/40；波次 12/12 + 17/17；Jena 8/8；确定性重建 PASS；`make check` RC=0（22/23 PASS + 1 INCONCLUSIVE，`semantic-consumption` NOT_MET）；`trace.json` 已回退 HEAD，14 号页哈希未变。
+- **Baton → `tech_lead`**（未交接）；Gate 仍 `RETURN_TO_HLD`；Wave 0~3 + `owner_activated` BLOCKED；`qa_pass_recorded=false`；`review_rules_unchanged=true`；`LOOP.yaml` 零改动。
+- **下一 holder 第一件事**：等待 Owner 安排的独立复核，对照 `FAIL-2026-12-11-04` 的 17 行与 `EVIDENCE.md` §13 逐条核验；不得据此自行宣布通过，不得提升 Gate、不得记 `QA_PASS` / `DESIGN_APPROVED` / `ARCHITECTURE_COMMITTEE_APPROVED`。
+
+---
+
+## 2026-12-13 收工｜独立复核 6 项新发现的定点修复（holder 仍 `tech_lead`；原登记误写 12-12，据会话时间更正）
+
+**索引新鲜度声明：`INDEX_ABSENT`**（`make index-status` RC=0 WARN F1/F2）。Owner 授权「按建议修复，只改现有文件，N1 优先」；执行前声明切换 `feature_pilot`，完成后切回 `tech_lead`。Baton 未交接，Gate 仍 `RETURN_TO_HLD`。
+
+- **已落盘**：`FAILURES.md` 的 `FAIL-2026-12-12-01`（N1~N6 登记，先登记后修；本节末追加独立顾问 19 个漏点）与 `EVIDENCE.md` §14、§15（逐项修复、变异与现行值）。当时 N2 的 3 项证据位置本会话未持有而未修、未臆造；**独立顾问 2026-12-13 已补全并完成第三轮加固，见 §15**。
+- **修复**：N1 JSON 数组字符串纳入 `scan_claims`；N3 演练器回读磁盘报告并拦内存/磁盘分叉；N4 新增 C16（notDone 明示）与 G12（R 标题可追溯）及 T13/T14/M12/M13 四组回归变异；N5 清除 `:688-689,699` 的「现为 13」「7/7 仍成立」并同步全链数字；N6 仅记时序。
+- **现行复验**：SIM `--gate` 16/16、`--selftest` 40/40；演练器 `--gate` 12/12、`--selftest` 17/17；独立顾问 72 项对抗电池三组 escaped 均为空；`py_compile` OK；确定性重建 PASS；Jena 8/8；`loop_guard` / `memory-check` / `evidence-check` PASS。
+- **下一 holder 第一件事**：等待 Owner 安排独立复核，重点复跑 T15~T21、M14~M16 与顾问电池三组是否真被拦下，并核对 `EVIDENCE.md` §15 的处置表。不得据此自行宣布通过，不得提升 Gate、不得记 `QA_PASS`。
+
+---
+
+## 2026-12-15 收工｜Excel 生效修复 + 第一层解锁候选 Proposal（holder 仍 `tech_lead`）
+
+**索引新鲜度声明：`INDEX_ABSENT`**（`make index-status` RC=0 + WARN F1/F2；`STRICT=1` FAIL）。本批次未用索引定位，全部回源 `文件:行`，新增条目 53~56 见 `memory/INDEX_BASIS.md`。
+
+- **Excel 生效问题已闭环**：`docs/demo-data-knowledge-by-scenario.xlsx` 此前追加 12 行标注时漏同步 OOXML 计数（`cellXfs 7/8`、`fonts 25/26`、`fills 35/36`、`uniqueCount 145/169` + `ns1:Ignorable="xr9"` 前缀未声明）⇒ Excel/WPS 按声明计数截断读取，`s="7"` 与新字符串越界，用户看不到变更。已修正并复验「按声明计数截断读取」模型：C5/C16 = `FFFF7F50` + 加粗 + `【引用数据实体本体】`，C18/C37 仍黄 `FFFFFF00`；`zip_test OK`、8 个计数属性声明=实际、全部索引在范围内。补登根 `FAILURES.md` 的 `FAIL-2026-12-15-01`（**补登**，非 Gate 失败）。
+- **本会话授权（最小授权档）**：复用附录 A 决议 `ONTO1-OWNER-2026-12-11-01`、沿用 §2 三默认口径、L1 A-Box 取选项 C（KERT SIM 暂定 `NOT_AUTHORITATIVE / NOT_EFFECTIVE`）、先生成候选 Proposal 草案供签署；不代签、不改 `LOOP.yaml`/`ROLE_BOARD.yaml` 门禁、不记 `QA_PASS`、不提升 Gate；`owner_activated` 解锁另行点名。
+- **已交付**：`docs/dispatch/ONTO1-第一层解锁候选Proposal-V1.0-CANDIDATE.md`（`CANDIDATE / NOT_SIGNED / NOT_EFFECTIVE`；含第一层通路与不可反顺序、三个默认口径、选项 C 边界、回源表、空白签署区）。
+- **两个只有 Owner 能回答的问题（AI 只摆选项，不替你选）**：① **问题 1「V8 这条规则什么时候算改掉」**：附录 A 第 5 条令 V8 判据改写以 V1~V9 `ACCEPTED` 为生效条件，而改写前 V8 必然不通过（四席同一自然人）⇒ 不存在「只差签 14」的直通路径；② **问题 2「12-15 决议算不算解除」**：同日 `Leibniz-KERT/specs/onto1-owner-decision-2026-12-15.yaml:47-86` 的 D2「不签 14 / 不备签署材料」、`DEFER` 正式解锁、`non_decisions`「不修改 GITS 仓库」与本会话授权存在张力 ⇒ 启动 ② ③ 前须 Owner 具名明示择一。**2026-12-15 措辞澄清**：草案 §2/§4/§7 及本段已改写为白话 + A/B/C 可勾选选项，结论与门禁未变。
+- **Baton → `tech_lead`（未交接）**；Gate 仍 `RETURN_TO_HLD`；Wave 0~3 + `owner_activated` BLOCKED；`qa_pass_recorded=false`；`LOOP.yaml` / `ROLE_BOARD.yaml` / `STATE.json` / `EVIDENCE.md` 本批次**零改动**；冻结包 `14` 哈希 `df2933d1…` 未变；未生成/填写签署页 14、未落任何 KERT 文件。
+- **下一 holder 第一件事（已于 2026-12-15 收到答复，见下节）**：原为等 Owner 对 §7 签署区与上述两项裁定作出具名答复；在答复到达前，②③ 与治理改写**零动作**，不得据候选 Proposal 提升门禁或宣布通过。
+
+---
+
+## 2026-12-15 收工（二）｜Owner 已裁定 A/A，待签文书已备
+
+**索引新鲜度声明：`INDEX_ABSENT`**（`make index-status` RC=0 + WARN F1/F2）。索引未覆盖，本批次全部回源 `文件:行`，新增条目 57 见 `memory/INDEX_BASIS.md`。
+
+- **Owner 裁定已落盘**：问题 1 **选 A**（V8 改写自签署之日起生效，解除附录 A 第 5 条死循环）、问题 2 **选 A**（以本会话授权为准，解除 12-15 KERT 决议 D2 / `non_decisions` 对 ②③ 及草案落 GITS 的限制）。登记见 `memory/OWNER-DECISIONS-2026-09-21-LANDING.md` §十一（**状态登记，非生效声明**；会话内具名文字确认，非手写签名/非电子签章）。
+- **已备待签文书**：`docs/dispatch/ONTO1-附录A第5条生效时点补充决议-V1.0-CANDIDATE.md`（建议编号 `ONTO1-OWNER-2026-12-15-02`，`CANDIDATE / NOT_SIGNED / NOT_EFFECTIVE`）：第 1 条解生效时点、第 2 条沿用附录 A 第 2 条三处改写措辞、第 3 条限定执行主体为 Owner 本人、第 4 条界定 12-15 决议解除范围、第 5 条未生效声明。
+- **解除范围边界**：仅 D2 + `non_decisions` 对 ②③ 与本草案；**D3 `DEFER` 全部事项仍须另行点名**；「不构成 Gate 提升 / `QA_PASS` / `DESIGN_APPROVED`、不授权正式解锁」继续有效。`scripts/onto1_signature_verify.py` 的 V8 / `gate_effect` 分支属实现层，同步修改须另行点名（**该点名授权已于 2026-12-15 收到并执行，见下节**）。
+- **顺序不可反**：先签补充决议 → Owner 手写填 `14` 副本（②）→ 交回 `docs/review/`（③）→ 才进 V1~V9 受理判定（`ONTO1-14签署页-填写副本-V1.0-CANDIDATE.md:123`）。
+- **Baton → `tech_lead`（未交接）**；Gate 仍 `RETURN_TO_HLD`；Wave 0~3 + `owner_activated` BLOCKED；`qa_pass_recorded=false`。本批次未改 `LOOP.yaml` / `ROLE_BOARD.yaml` / 预案 V8 / 校验脚本 / `STATE.json` / `EVIDENCE.md`；未生成或填写 14、未代勾、未代签、未记 `QA_PASS`、未提升 Gate；冻结包 `14` 哈希 `df2933d1…` 未变。
+- **下一 holder 第一件事**：等 Owner 签补充决议并完成 ②③；在此之前零动作。收到交回通知后才可复跑包自洽门禁、生成 V1~V9 判定表与归档字段准备。
+
+---
+
+## 2026-12-15 收工（三）｜Owner 点名授权：三处治理判据 + 校验脚本已改写
+
+**索引新鲜度声明：`INDEX_ABSENT`**（`make index-status` RC=0 + WARN F1/F2）。索引未覆盖，全部回源 `文件:行`；新增条目 58 见 `memory/INDEX_BASIS.md`。授权登记见 `memory/OWNER-DECISIONS-2026-09-21-LANDING.md` §十二。
+
+**改写内容（四处，均为判据文本 / 工具化分支，非状态位）**：
+
+| # | 文件 | 改写 |
+|---|---|---|
+| 1 | `loops/ONTO1-ontology-split/LOOP.yaml:55` | `wave_unlock.wave_0`：`BLOCKED（当前状态，条件未满足）→ CONDITIONAL`，条件 = OWNER_REVIEW 有效签署页 14 返回 + V1~V7 / V9 全过 + V8 记 `OWNER_REVIEW`（不作为 FAIL），注明决议依据与禁记委员会批准 |
+| 2 | `memory/handoffs/ONTO1-W-1-结论回收与门禁更新预案-V1.0.md` | 新增 V8 组织形式口径改写说明；`:40` 判据行改为单人场景四席同一自然人且已签字署期 ⇒ `OWNER_REVIEW_RECORDED`，不作为 `FAIL` / 不因此 `INVALID_RETURN`；未签或席位未满仍 `FAIL` / `INCOMPLETE`；V1~V7、V9 不变 |
+| 3 | `memory/ROLE_BOARD.yaml:224` | `gate_effect` 同步为上述 CONDITIONAL 条件；当前条件未满足 ⇒ Wave 0 仍 `BLOCKED`、不构成 Gate 提升 |
+| 4 | `scripts/onto1_signature_verify.py` | 文档串登记改写；新增 `single_owner_signed` / `independent_review`；`gate_effect` 文本同步；`v8_verdict` 在单人已签场景输出 `OWNER_REVIEW_RECORDED`；M5 自检改断言「禁记委员会批准 + V8 记录口径」，其余夹具期望不变 |
+
+**复核（全部实际运行）**：`onto1_signature_verify.py --gate` PASS 5/5、`--selftest` PASS 6/6（M5 `V8=OWNER_REVIEW_RECORDED`、冻结 14 空席位仍 `V8=FAIL`）；`make memory-check` / `make evidence-check` 均 `loop-guard: PASS`；`onto1_review_package_check.py --gate` PASS；`make check` RC=0（末尾声明 `gate-injection-tests` **无法判定，不计为通过**）；`make index-status` RC=0 + WARN F1/F2。
+
+**状态位未动**：`gate_state.current=RETURN_TO_HLD`；`STATE.json.status=in_progress`，各登记处 `qa_pass_recorded=false`、`qa_actor=null`、`completed_gates=[]`；`owner_activated` 与 Wave 0~3 仍 `BLOCKED`；Baton `tech_lead`；冻结包 `14` 哈希 `df2933d1e183b9d50e…`；`STATE.json` / `EVIDENCE.md` 本批次零改动（D3 `DEFER` 账本提交未获授权）。未代签 / 代勾、未记 `QA_PASS`、未提升 Gate、未改冻结包、未动 D3 暂缓事项。
+
+**下一 holder 第一件事**：仍为等 Owner 本人手写填 14（②）→ 交回 `docs/review/`（③）；收到交回通知后才跑 V1~V9 受理判定。改写判据**不等于**解锁，条件未满足前零动作。
+
+---
+
+## 2026-12-15 收工（四）｜Owner 具名声明「授权解锁」已登记，未执行
+
+**索引新鲜度声明：`INDEX_ABSENT`**（`make index-status` RC=0 + WARN F1/F2）。索引未覆盖，全部回源 `文件:行`；新增条目 59 见 `memory/INDEX_BASIS.md`。
+
+- **Owner 声明**：「我在编辑器上无法勾选，在此声明作为 Owner 以具名『邵钟飞』签署」+「那我就授权解锁」。已登记为**会话内具名文字确认（非手写签名、非电子签章）+ Owner 意图**，见 `memory/OWNER-DECISIONS-2026-09-21-LANDING.md` §十三；**不构成有效签署页 14，不构成解锁**。
+- **未执行原因（现行判据）**：V6 主席 + 汇总人签字与日期（预案 `:40`）、V8 本人手写勾选不得代勾（`:42`）、**V9 明确 Owner 发函不构成提升理由**（`:43`）、`LOOP.yaml:75` `no_premature_promotion`、附录 A 第 3 条不放宽技术内容、KERT D4 `PRECONDITION_UNCHANGED`（四席独立具名 + 有效签署页 14 + V1~V9 `ACCEPTED` + 未决处置，才重新讨论解锁）。「编辑器上无法勾选」登记为**操作障碍**，不是治理豁免。
+- **两条合法路径（AI 不自行选）**：① Owner 本人在 `docs/dispatch/ONTO1-14签署页-填写副本-V1.0-CANDIDATE.md` 把 `- [ ]` 改为 `- [x]`、在签署表填姓名/签字/日期，另存交回 `docs/review/`（仍属本人填写，AI 不代勾）；② Owner 以自身权限**点名书面改写 V9 / `no_premature_promotion` / V6 / D4 前置条件**，明确会话内文字确认的等效口径与 V1~V9 判定路径——此项与附录 A 第 3 条「不放宽任何技术内容」冲突，须显式点名覆盖。
+- **Owner 明确留到第二层**：`owner_activated` 解锁、独立 QA、L1 A-Box 权威归属，本轮**零动作**，后续另行点名。
+- **状态位未动**：`gate_state.current=RETURN_TO_HLD`；Wave 0~3 与 `owner_activated` BLOCKED；`STATE.json.status=in_progress`、`qa_pass_recorded=false`、`qa_actor=null`、`completed_gates=[]`；Baton `tech_lead`；冻结包 14 哈希 `df2933d1…`；`STATE.json` / `EVIDENCE.md` 零改动。未记 `ACCEPTED` / `DESIGN_APPROVED` / `QA_PASS`、未跑 V1~V9 判定、未记 `FAILURES.md` 程序性记录（受理尚未发生）。
+- **下一 holder 第一件事**：等 Owner 就上述两条路径作出选择；在此之前门禁与受理判定零动作。
+
+---
+
+## 2026-12-16 收工（五）｜Owner 逐项结论已誊写为候选件，签署表待本人填
+
+**索引新鲜度声明：`INDEX_ABSENT`**（`make index-status` RC=0 + WARN F1/F2）。索引未覆盖，全部回源 `文件:行`；新增条目 60 见 `memory/INDEX_BASIS.md`。
+
+- **Owner 已逐项给出**：六项决议、1a、未关闭项 5 项、D1~D4 四格、知悉三项、签署表姓名口径「邵钟飞」及同一日期。**结论值全部由 Owner 本人指定，AI 未自选**。登记见 `memory/OWNER-DECISIONS-2026-09-21-LANDING.md` §十四。
+- **已交付**：`docs/dispatch/ONTO1-14签署页-Owner指定值誊写件-V1.0-CANDIDATE.md`（`CANDIDATE / NOT_SIGNED / NOT_EFFECTIVE`，正文逐字取自空白副本）：9 处 `- [x]`、7 处留空、D1~D4 四格 `☑`、未关闭项 5 行、1a 已填；**签署表 5 行仍全空**（日期值未给出，AI 不代填）。文末附誊写映射表与剩余缺口。
+- **未做**：未代签、未代填姓名/签字/日期、未交回 `docs/review/`（③）、未跑 V1~V9 判定、未记 `ACCEPTED` / `DESIGN_APPROVED` / `QA_PASS`、未提升 Gate；冻结包 `14` 哈希 `df2933d1…` 与空白副本均未变；`STATE.json` / `EVIDENCE.md` / `LOOP.yaml` / `ROLE_BOARD.yaml` 本批次零改动。
+- **补登**：`/tmp/transcribe_14.py` 两次断言预期值算错（36 个全角下划线、正文 9 勾/7 空）已补登根 `FAILURES.md` 的 `FAIL-2026-12-16-01`（秘书处候选制品，非 Gate 失败）。
+- **下一 holder 第一件事**：等 Owner 给出**日期值**并点名授权「代填签署表五行 + 归档到 `docs/review/`（③）」，或本人自行填写后交回；收到交回通知前，V1~V9 受理判定与门禁零动作。`owner_activated` 解锁、独立 QA、L1 A-Box 权威归属仍属第二层，须后续另行点名。**该授权已于 2026-12-16 收到并执行，见下节。**
+
+---
+
+## 2026-12-16 收工（六）｜③ 交回完成，④ 受理未启动
+
+**索引新鲜度声明：`INDEX_ABSENT`**（`make index-status` RC=0 + WARN F1/F2）。索引未覆盖，全部回源 `文件:行`；新增条目 61 见 `memory/INDEX_BASIS.md`。授权登记见 `memory/OWNER-DECISIONS-2026-09-21-LANDING.md` §十五。
+
+- **Owner 点名授权**：按具名「邵钟飞」及日期 2026-12-16 代填誊写件签署表五行，并把签署件归档到 `docs/review/` 作为 ③ 交回；仍不得记 `QA_PASS`、不得提升 Gate。
+- **已完成**：签署表 5 行填「邵钟飞 / 邵钟飞 / 2026-12-16」；归档件 `docs/review/ARCH-ONTO-2026-001_委员会书面复审决议_V1.0-20261216.md`（sha256 `e37c8f3ede72f42beeca3fa84035baf401c81ec05f2ccd351095805ab1e6b9ca`，此后只读）；源文件 sha256 `2e6f4b9a2ada9df5f467414088b9885101195245e33e2c1d678fb11c82a38f08`。头部附注声明 `OWNER_REVIEW`、非委员会批准、非受理判定、文件名不等于记录类型。
+- **复核发现（既存口径差，④ 前须处置）**：`onto1_signature_verify.py --verify <归档件>` 得 `INCOMPLETE` / `seats_filled=1` / `v8_verdict=FAIL` —— 工具 `REQUIRED_SEATS` 用新版四席名，14 号签署表用旧版角色名（`ROLE_BOARD.yaml:230` 已登记未决项，统一需重发 V1.2 包）。V6 与改写后 V8 的**文本判据**满足；未擅自改工具/签署页/重发包。处置方式由 Owner 决定。
+- **未执行**：V1~V9 受理判定、`evidence/review-submission-verdict.json`、`EVIDENCE.md` 追加、Gate 提升、`QA_PASS` / `DESIGN_APPROVED` / `ARCHITECTURE_COMMITTEE_APPROVED`；冻结包 `14` sha256 `df2933d1…` 未变；`STATE.json` / `EVIDENCE.md` / `LOOP.yaml` / `ROLE_BOARD.yaml` 本批次零改动。
+- **补登**：`/tmp/finalize_and_archive.py` 两次断言/幂等问题已补登根 `FAILURES.md` 的 `FAIL-2026-12-16-01` 第 3、4 行（秘书处候选制品，非 Gate 失败）。
+- **下一 holder 第一件事**：等 Owner 就上述角色名口径差给出处置，并点名是否启动 ④ V1~V9 受理判定；在此之前门禁零动作。`owner_activated` 解锁、独立 QA、L1 A-Box 权威归属仍属第二层，须后续另行点名。**该授权已于 2026-12-16 收到并执行，见下节。**
+
+---
+
+## 2026-12-16 收工（七）｜Owner 四点答复已执行
+
+**索引新鲜度声明：`INDEX_ABSENT`**（`make index-status` RC=0 + WARN F1/F2）。索引未覆盖，全部回源 `文件:行`；新增条目 62 见 `memory/INDEX_BASIS.md`。授权登记见 `memory/OWNER-DECISIONS-2026-09-21-LANDING.md` §十六。
+
+- **① 模型路由**：`HIGH_MODEL=hy4std`、`LOW_MODEL=hy4flash`；提示词 §6/§11 已同步（不再列 `hy4flash-free` 二选一）。
+- **② 专用 Loop 启用**：`loops/ONTO1-unattended-longhaul/`（`make new-loop` 模板物化）；`status=in_progress`、`mode=longhaul`、Baton `tech_lead`、`parallel_allowed` 13 角色（7 个 `pilot-*` + 6 个协作角色）、`dispatch_record` 指向 `docs/dispatch/ONTO1-长程无人值守开发流程提示词-V1.0-CANDIDATE.md`；`make memory-check` / `evidence-check LOOP=ONTO1-unattended-longhaul` PASS。主 Loop 的 Baton / Gate 未改。
+- **③ S0 + ④ 判定**：处置取**方案 C**（既有未决项 `ROLE_BOARD.yaml:230`，记 `OBSERVATION`、保留 `OWNER_REVIEW`；不重发包、不改工具、不动冻结包）。V1~V9 判定 `ACCEPTED`（V3/V5 N/A，无 `INVALID_RETURN`）：`docs/dispatch/ONTO1-V1-V9受理判定表-V1.0-CANDIDATE.md`；记账 `evidence/review-submission-verdict.json`（`verdict_item1=PASS_WITH_REQUIRED_CHANGES`）；`EVIDENCE.md` §16 追加。
+- **④ 第二层归属**：`owner_activated`、独立 QA 具名人、L1 A-Box 权威归属归 Leibniz-KERT 系统侧，本轮零动作；T-8 数据平台方 hard veto 与选项 C 非权威边界不变，未写任何 KERT 文件。
+- **门禁零动作**：`gate_state.current=RETURN_TO_HLD`、Wave 0~3 与 `owner_activated` BLOCKED、`qa_pass_recorded=false`、`qa_actor=null`、`completed_gates=[]`、Baton `tech_lead`、冻结包 14 哈希 `df2933d1…`；未记 `QA_PASS` / `DEV_SELF_CHECK_PASS` / `DESIGN_APPROVED` / `ARCHITECTURE_COMMITTEE_APPROVED`；`LOOP.yaml` / `ROLE_BOARD.yaml` / `STATE.json` 本批次零改动。
+- **无人值守阻塞登记**：`loops/ONTO1-unattended-longhaul/memory/BLOCKED.md` 列出 4 项 `HUMAN_GATE`（24h 四载体更新与门禁提升、`QA_PASS` 独立自然人具名、L1 A-Box 在 KERT 落盘路径、方案 A/B 切换）。
+- **下一 holder 第一件事**：等 Owner 点名 `HUMAN_GATE` 处置或授权启动 S1；在此之前停在合法状态，门禁与开发零动作。
+
+---
+
+## 2026-12-16 收工（八）｜R2 目标态：L1 A-Box 权威迁入 KERT（**约定更新，非生效**）
+
+**索引新鲜度声明：`INDEX_ABSENT`**（`make index-status` RC=0 + WARN F1/F2）。索引未覆盖，全部回源 `文件:行`；新增条目 63 见 `memory/INDEX_BASIS.md`。授权登记见 `memory/OWNER-DECISIONS-2026-09-21-LANDING.md` §十七。
+
+- **Owner 强制要求**：L1 A-Box 权威正式迁入 KERT（**选项 B**），取代选项 C 非权威暂定路线与 `PROVENANCE.md:66` 的独立受保护语义契约库旧目标形态。
+- **已更新约定**：`docs/dispatch/ONTO1-长程无人值守开发流程提示词-V1.0-CANDIDATE.md` R2 版（18 处替换）——§0 目标态强制要求、流程图新增 `AUTH`/`HG8`/`G4B` 节点与 FAIL 迭代边、阶段表新增 **S1.5 权威迁移 Gate**、S4 改为 L1 A-Box 权威实例落 KERT、`ontology-steward` 职责、§6 路由表、§7 调度循环、§9 禁止声明、§11 确认项与"新会话交付"用法；`ONTO1-第一层解锁候选Proposal-V1.0-CANDIDATE.md` §3、`EVIDENCE.md` §16、`loops/ONTO1-unattended-longhaul/memory/BLOCKED.md` 同步标注被 R2 覆盖。
+- **S1.5 合法生效前置**：ADR（目标形态变更）+ 三方评审 **T-8 数据平台方书面同意回执** + `CONTRACT_INDEX.yaml` 合同源变更 + `make generate`/`check` + 专用 Loop / 数据所有者授权；`ONTO1-三方评审召集规则-DRAFT.md` 的 hard veto 条目**不删除**，只以书面同意满足。
+- **未改**：`AI_GUIDE.md:19`、`LOOP.yaml:68-75`、合同 SSOT、`generated/` 只读、`no_premature_promotion`、V9、冻结包 14 哈希 `df2933d1…`；`gate_state.current=RETURN_TO_HLD`、Wave 0~3 与 `owner_activated` BLOCKED、`qa_pass_recorded=false`、`qa_actor=null`、Baton `tech_lead`；未记任何 PASS、未代签、未提升 Gate、未写任何 KERT 文件。
+- **交付**：R2 提示词供 **Owner 新开会话**执行（复制 `---` 以下全文）；新会话开场按 §0 纪律读 `AI_GUIDE.md`/两份 INDEX/当前 Loop 状态/`BLOCKED.md`。
+- **下一 holder 第一件事**：在新会话按提示词启动；S1.5 未取得 T-8 书面同意回执必须写 `BLOCKED.md` 并停，不得宣称权威已迁入、不得伪造同意、不得提升门禁。

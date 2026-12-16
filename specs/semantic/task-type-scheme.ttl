@@ -1,0 +1,35 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix gits: <https://gientech.com/gits/kno/> .
+
+# ONTO1 候选 SKOS 词表：TaskType 由 owl:Class 转为 skos:ConceptScheme 的概念化表达。
+# CANDIDATE / NOT_EFFECTIVE；不发布新中立 IRI，沿用 PROVISIONAL_SIM_LEGACY_NAMESPACE 旧域；
+# 旧 IRI 退役与替代映射属 T-4/T-9，未在本文宣告完成。
+
+gits:TaskTypeScheme a skos:ConceptScheme ;
+    skos:prefLabel "GITS Task Type Scheme"@en ;
+    dct:description "候选任务类型词表；概念退役为 major 变更，须替代映射（T-9）"@zh ;
+    skos:hasTopConcept gits:TaskTypeCustomerVisit ,
+        gits:TaskTypeProductInterpretation ,
+        gits:TaskTypeRecommendation ,
+        gits:TaskTypeKnowledgeMaintenance .
+
+gits:TaskTypeCustomerVisit a skos:Concept ;
+    skos:inScheme gits:TaskTypeScheme ;
+    skos:prefLabel "客户拜访"@zh ;
+    skos:prefLabel "Customer Visit"@en .
+
+gits:TaskTypeProductInterpretation a skos:Concept ;
+    skos:inScheme gits:TaskTypeScheme ;
+    skos:prefLabel "产品解读"@zh ;
+    skos:prefLabel "Product Interpretation"@en .
+
+gits:TaskTypeRecommendation a skos:Concept ;
+    skos:inScheme gits:TaskTypeScheme ;
+    skos:prefLabel "产品推荐"@zh ;
+    skos:prefLabel "Product Recommendation"@en .
+
+gits:TaskTypeKnowledgeMaintenance a skos:Concept ;
+    skos:inScheme gits:TaskTypeScheme ;
+    skos:prefLabel "知识维护"@zh ;
+    skos:prefLabel "Knowledge Maintenance"@en .

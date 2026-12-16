@@ -113,7 +113,7 @@
       "owner": "data_mapping_owner"
     },
     {
-      "authority_source": "specs/data/src-edwcrm-cust-base.v0.1.json",
+      "authority_source": "../Leibniz-KERT/specs/ontology/gits-cbanking/specs/data/src-edwcrm-cust-base.v0.1.json",
       "compatibility": "versioned_mapping",
       "consumers": [
         "oracle_mapping_spike",
@@ -157,7 +157,7 @@
       "owner": "evaluation_owner"
     },
     {
-      "authority_source": "specs/data/customer-source-mapping.r2rml.ttl",
+      "authority_source": "../Leibniz-KERT/specs/ontology/gits-cbanking/specs/data/customer-source-mapping.r2rml.ttl",
       "compatibility": "versioned_mapping",
       "consumers": [
         "oracle_mapping_spike",
@@ -169,7 +169,7 @@
       "owner": "data_mapping_owner"
     },
     {
-      "authority_source": "specs/data/src-oracle-metric-ontology.v0.1.json",
+      "authority_source": "../Leibniz-KERT/specs/ontology/gits-cbanking/specs/data/src-oracle-metric-ontology.v0.1.json",
       "compatibility": "versioned_mapping",
       "consumers": [
         "oracle_mapping_spike",
@@ -184,7 +184,7 @@
       "owner": "data_mapping_owner"
     },
     {
-      "authority_source": "specs/data/oracle-seed-claims.v0.1.json",
+      "authority_source": "../Leibniz-KERT/specs/ontology/gits-cbanking/specs/data/oracle-seed-claims.v0.1.json",
       "compatibility": "versioned_mapping",
       "consumers": [
         "operational_ontology",
@@ -908,6 +908,78 @@
       "id": "CTR-PKC-DOM-001",
       "kind": "json_schema",
       "owner": "integration_contract_owner"
+    },
+    {
+      "authority_source": "specs/ontology/l1-abox-authority.schema.json",
+      "compatibility": "explicit_migration",
+      "consumers": [
+        "operational_ontology",
+        "semantic_runtime",
+        "kert_release_consumer"
+      ],
+      "generated": [
+        "generated/ontology/l1-abox-authority.schema.json"
+      ],
+      "id": "CTR-ONTO1-ABOX-001",
+      "kind": "json_schema",
+      "owner": "knowledge_architecture_owner"
+    },
+    {
+      "authority_source": "specs/ontology/layer-publication.schema.json",
+      "compatibility": "explicit_migration",
+      "consumers": [
+        "operational_ontology",
+        "semantic_runtime",
+        "kert_release_consumer",
+        "api_app"
+      ],
+      "generated": [
+        "generated/ontology/layer-publication.schema.json"
+      ],
+      "id": "CTR-ONTO1-LAYERS-001",
+      "kind": "json_schema",
+      "owner": "knowledge_architecture_owner"
+    },
+    {
+      "authority_source": "specs/semantic/task-type-scheme.ttl",
+      "compatibility": "explicit_migration",
+      "consumers": [
+        "semantic_runtime",
+        "operational_ontology"
+      ],
+      "generated": [],
+      "id": "CTR-ONTO1-SKOS-001",
+      "kind": "turtle",
+      "owner": "knowledge_architecture_owner"
+    },
+    {
+      "authority_source": "specs/ontology/shapes/l1-abox-authority.shacl.ttl",
+      "compatibility": "explicit_migration",
+      "consumers": [
+        "operational_ontology",
+        "semantic_runtime",
+        "kert_release_consumer"
+      ],
+      "generated": [],
+      "id": "CTR-ONTO1-SHACL-001",
+      "kind": "turtle",
+      "owner": "knowledge_architecture_owner"
+    },
+    {
+      "authority_source": "specs/ontology/l1-abox-projection.schema.json",
+      "compatibility": "explicit_migration",
+      "consumers": [
+        "operational_ontology",
+        "semantic_runtime",
+        "gits_interpretation_consumer",
+        "api_app"
+      ],
+      "generated": [
+        "generated/ontology/l1-abox-projection.schema.json"
+      ],
+      "id": "CTR-ONTO1-PROJECTION-001",
+      "kind": "json_schema",
+      "owner": "knowledge_architecture_owner"
     }
   ],
   "registry_id": "GITS-KNO-CONTRACT-INDEX-V0.1"

@@ -1,0 +1,26 @@
+{
+  "contractId": "CTR-ONTO1-ABOX-001",
+  "authorityEntity": "Leibniz-KERT L1 A-Box Authority",
+  "hostingRepo": "Leibniz-KERT",
+  "sourceIdentifier": {
+    "sourceSystemId": "Leibniz-KERT",
+    "sourceObjectType": "L1_ABOX_AUTHORITY_DEFINITION",
+    "sourceRecordId": "L1-ABOX-AUTHORITY",
+    "sourceVersion": "0.1-candidate",
+    "observedAt": "2026-12-16T13:16:05Z",
+    "authorizationBasis": "OWNER_OVERRIDE_20261216 + OWNER_CONTINUE_20261216 (Owner 邵钟飞点名决议)"
+  },
+  "knowledgeState": "UNKNOWN",
+  "evidenceRef": {
+    "evidenceId": "EVID-ONTO1-T8-001",
+    "quote": "A-Box 权威不可由 GITS/KERT 自定",
+    "usage": "T-8 触发条件与数据平台方 hard veto 归属回链",
+    "authorityLevel": "INTERNAL"
+  },
+  "status": "CANDIDATE",
+  "projection": {
+    "consumerBinding": "GITS-ONTO1-L3-CONSUMER-CANDIDATE",
+    "endpointBinding": "KERT-L1-ABOX-PROJECTION-CANDIDATE",
+    "asOf": "2026-12-16T13:16:05Z"
+  }
+}

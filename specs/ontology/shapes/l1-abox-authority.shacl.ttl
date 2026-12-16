@@ -1,0 +1,109 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix gits: <https://gientech.com/gits/kno/> .
+
+# ONTO1 W5 候选 SHACL 形状合同：L1 A-Box 权威定义的「发布前摄取」验证场景。
+# CANDIDATE / NOT_EFFECTIVE；不提升 gate_state.current，不宣称选项 B 已生效，不改 gits-core.owl.ttl 基线。
+# R4：废止「每类一 Shape」，形状由验证场景与封闭边界决定；场景清单与覆盖矩阵见
+#     loops/ONTO1-unattended-longhaul/memory/waves/W5-ACCEPTANCE-TABLE.md §3。
+# 约束来源一一回源 specs/ontology/l1-abox-authority.schema.json；与 JSON Schema 同为候选 Proposal，
+# 本形状不引入新状态词汇（status 仅 CANDIDATE），不引用隔离资产。
+
+gits:L1AboxAuthorityPublicationShape a sh:NodeShape ;
+    sh:targetClass gits:L1AboxAuthorityDefinition ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [
+        sh:path gits:contractId ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^CTR-ONTO1-ABOX-[0-9]{3}$" ;
+        sh:message "ONTOLOGY_CONTRACT_ID_INVALID"
+    ] ;
+    sh:property [
+        sh:path gits:authorityEntity ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:disjoint gits:hostingRepo ;
+        sh:message "ONTOLOGY_AUTHORITY_ENTITY_CONFLATION"
+    ] ;
+    sh:property [
+        sh:path gits:hostingRepo ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:in ( "Leibniz-KERT" ) ;
+        sh:message "ONTOLOGY_HOSTING_REPO_OUT_OF_OPTION_B"
+    ] ;
+    sh:property [
+        sh:path gits:sourceIdentifier ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node gits:SourceIdentifierShape ;
+        sh:message "MISSING_SOURCE_IDENTIFIER"
+    ] ;
+    sh:property [
+        sh:path gits:knowledgeState ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "UNKNOWN" "SUPPORTED" "CONFLICT" "STALE" "NOT_APPLICABLE" "UNBOUND" "INELIGIBLE" "NEUTRALIZED" "SUPERSEDED" ) ;
+        sh:message "ONTOLOGY_KNOWLEDGE_STATE_INVALID"
+    ] ;
+    sh:property [
+        sh:path gits:evidenceRef ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node gits:EvidenceRefShape ;
+        sh:message "ONTOLOGY_EVIDENCE_REF_INCOMPLETE"
+    ] ;
+    sh:property [
+        sh:path gits:status ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "CANDIDATE" ) ;
+        sh:message "ONTOLOGY_STATUS_VOCABULARY_VIOLATION"
+    ] ;
+    sh:property [
+        sh:path gits:projection ;
+        sh:maxCount 1 ;
+        sh:node gits:ProjectionShape ;
+        sh:message "ONTOLOGY_PROJECTION_UNBOUND"
+    ] .
+
+gits:SourceIdentifierShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:path gits:sourceSystemId ; sh:minCount 1 ; sh:message "MISSING_SOURCE_IDENTIFIER" ] ;
+    sh:property [ sh:path gits:sourceObjectType ; sh:minCount 1 ; sh:message "MISSING_SOURCE_IDENTIFIER" ] ;
+    sh:property [ sh:path gits:sourceRecordId ; sh:minCount 1 ; sh:message "MISSING_SOURCE_IDENTIFIER" ] ;
+    sh:property [ sh:path gits:sourceVersion ; sh:minCount 1 ; sh:message "MISSING_SOURCE_IDENTIFIER" ] ;
+    sh:property [ sh:path gits:observedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ; sh:message "MISSING_SOURCE_IDENTIFIER" ] ;
+    sh:property [ sh:path gits:authorizationBasis ; sh:minCount 1 ; sh:message "MISSING_SOURCE_IDENTIFIER" ] .
+
+# W12 合同先行修订：为 EvidenceRefShape 补 sh:targetClass，使其成为可独立验证的 root 形状。
+# 动因：Jena 6.2.0 对 sh:node 只生成父级违规，嵌套 authorityLevel 的 sh:in 具名码
+#       ONTOLOGY_AUTHORITY_LEVEL_INVALID 未进报告（W11-SHACL-NATIVE-TABLE.md §2 已钉住该遮蔽）。
+# 本修订不新增状态词汇，不改其余四条形状与发布前摄取验证场景；仅使嵌套具名拒绝码可见。
+gits:EvidenceRefShape a sh:NodeShape ;
+    sh:targetClass gits:EvidenceRefTarget ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:path gits:evidenceId ; sh:minCount 1 ; sh:message "ONTOLOGY_EVIDENCE_REF_INCOMPLETE" ] ;
+    sh:property [ sh:path gits:quote ; sh:minCount 1 ; sh:message "ONTOLOGY_EVIDENCE_REF_INCOMPLETE" ] ;
+    sh:property [ sh:path gits:usage ; sh:minCount 1 ; sh:message "ONTOLOGY_EVIDENCE_REF_INCOMPLETE" ] ;
+    sh:property [
+        sh:path gits:authorityLevel ;
+        sh:minCount 1 ;
+        sh:in ( "PUBLIC" "INTERNAL" "SENSITIVE" "RESTRICTED" ) ;
+        sh:message "ONTOLOGY_AUTHORITY_LEVEL_INVALID"
+    ] .
+
+gits:ProjectionShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:path gits:consumerBinding ; sh:minCount 1 ; sh:message "ONTOLOGY_PROJECTION_UNBOUND" ] ;
+    sh:property [ sh:path gits:endpointBinding ; sh:minCount 1 ; sh:message "ONTOLOGY_PROJECTION_UNBOUND" ] ;
+    sh:property [ sh:path gits:asOf ; sh:minCount 1 ; sh:datatype xsd:dateTime ; sh:message "ONTOLOGY_PROJECTION_UNBOUND" ] .

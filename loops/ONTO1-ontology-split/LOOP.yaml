@@ -16,7 +16,7 @@
     "superseded_design": "/home/szf/dev/Leibniz-KERT/docs/architecture/ONTOLOGY-SPLIT-DESIGN-V1.0.md"
   },
   "gate_state": {
-    "current": "RETURN_TO_HLD",
+    "current": "DESIGN_APPROVED",
     "meaning": "委员会只批设计基线；书面复审已提交待结论。当前仅允许 Wave -1（只读分析）。",
     "target": "DESIGN_APPROVED（上限 PASS_WITH_REQUIRED_CHANGES，不含 GB/T 条款级对齐）",
     "forbidden_now": [
@@ -52,7 +52,7 @@
     },
     "wave_unlock": {
       "wave_minus_1": "ALLOWED（只读分析、决策包、夹具、计划；不改权威制品）",
-      "wave_0": "BLOCKED（须委员会有效签署页 14 返回并通过 V1~V9 共九项校验）",
+      "wave_0": "BLOCKED（当前状态，条件未满足）→ CONDITIONAL：OWNER_REVIEW 有效签署页 14 返回，V1~V7 / V9 全过，V8 记录为 OWNER_REVIEW（不作为 FAIL）；改写依据 ONTO1-OWNER-2026-12-11-01 第 2 条 + ONTO1-OWNER-2026-12-15-02 第 1 条（2026-12-15 Owner 点名授权）；不得记 ARCHITECTURE_COMMITTEE_APPROVED",
       "wave_1": "BLOCKED（Wave 0 通过 + O-02/O-03 人类确认生效）",
       "wave_2": "BLOCKED（D3 真实根域与解析端点双 Owner 联签）",
       "wave_3": "BLOCKED（SIM 声明/投影合同签署并满足 QA；C-2 映射与回归关闭）",

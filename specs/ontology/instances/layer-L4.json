@@ -1,0 +1,9 @@
+{
+  "layer": "L4",
+  "releaseId": "ONTO1-L4-REGISTRY-V0.1-CANDIDATE",
+  "versionIRI": "https://gientech.com/gits/kno/ontology/l4/0.1-candidate",
+  "contentHash": "9e47bb1a1c17f0a655efb12377510805e81886cfcf7252a953314665822fda6b",
+  "authorityEntity": "Integration Contract Owner",
+  "hostingRepo": "gits-cbanking",
+  "status": "CANDIDATE"
+}

@@ -207,3 +207,142 @@ wi_a2_obligation_triage --gate: PASS
 | **C（只你签你那份 + 其余另定）** | 先只签你实际担任的角色，其余席位待定 | 结论不完整 ⇒ **门禁零动作**，等待补齐 | 与决议第 6 条完全一致 |
 
 > 三路径共同点：**六项技术结论仍须评审后分别确认**（不得发函前预填）；**板面、门禁、`independent_qa`、C-2 状态均不变**。
+
+---
+
+## 十、Owner 决议 2026-12-11（单人开发场景，四项）
+
+**指令来源**：Owner 本轮会话原话（「目前开发的人只有我一个，我无法做出真正的技术决策」）。本节为**状态登记，不改写上文原登记**。
+
+| # | Owner 决定 | 落盘状态 | 后果 |
+|---|---|---|---|
+| 1 | **C-3-a 明确维持 `OWNER_REVIEW`** | 已登记；与 §9.4 **路径 A** 完全一致 | 不构成委员会批准 ⇒ **Wave 0 仍 BLOCKED**；不得记 `ARCHITECTURE_COMMITTEE_APPROVED` |
+| 2 | **C-1-a 具名评审人 = 项目 Owner（邵钟飞）**，四席仍同一人；细节由 TL 建议实现方案 | 已登记；§9.1 四席具名不变 | `14` 六项技术结论**仍须评审后分别确认**，不得预填/代勾；TL 只备建议稿 |
+| 3 | **并行推进 D1~D4** | 已登记 | 不改变各自「未决期间禁止动作」；SIM 声明与投影合同仍 `NOT_EFFECTIVE` |
+| 4 | **按 TL 建议处理** | 已登记 | TL 只做 Wave -1 只读准备；不提升门禁、不代签、不代改治理口径 |
+
+**TL 必须点明的技术后果（非拒绝登记，与 §9.2 / §9.4 同口径）**：`LOOP.yaml:55` 的 `wave_unlock.wave_0` 要求「委员会有效签署页 14 返回并通过 V1~V9」；`ROLE_BOARD.yaml:224` 已判定本组合下 **V8 不通过 ⇒ Wave 0 仍 BLOCKED**；`LOOP.yaml:75` `no_premature_promotion` 禁止以 Owner 发函提前提升门禁。⇒ **本决定本身不能开启 Wave 0**。
+
+**唯一合法解卡路径**（§9.4 路径 A 原文）：由 **Owner 以自身权限书面改写 `wave_0` 解锁条件**，并同步修订《结论回收与门禁更新预案》V8 判据与 `ROLE_BOARD.yaml.review_panel.record_consequence.gate_effect`。**TL 不代改**。待签草案见 `docs/dispatch/ONTO1-单人Owner最小操作方案-V1.0-CANDIDATE.md` 附录 A。
+
+**本轮 TL 未做**：未改 `LOOP.yaml` / `ROLE_BOARD.yaml` 的门禁与评审规则；未改 `14` 号签署页（哈希仍 `df2933d1e183b9d50e…`）；未预填/代勾六项技术结论；未替任何人签署；未记 `QA_PASS` / `DEV_SELF_CHECK_PASS`；未启动 Wave 0。
+
+### 10.1 附录 A 决议签署状态登记（2026-12-11，**状态登记，非生效声明**）
+
+| 项 | 登记 |
+|---|---|
+| 决议 | `ONTO1-OWNER-2026-12-11-01`《Owner 决议 + 治理口径修订》（`docs/dispatch/ONTO1-单人Owner最小操作方案-V1.0-CANDIDATE.md` 附录 A） |
+| 签署事实 | 项目 Owner 邵钟飞本会话具名文字确认「我（邵钟飞）确认签附录 A 那份决议」；性质为**会话内文字确认，非手写签名、非电子签章** |
+| 生效判定 | **决议未生效**。附录 A 第 5 条三项生效条件 = 决议签署 + 有效签署页 `14` 回收 + V1~V9 判定 `ACCEPTED`；当前**仅第 1 项满足** |
+| 三动作进度 | **① 已完成**；**② 填 `14` 未完成**；**③ 交回签署件未完成**（均为 Owner 本人动作，TL 不代签、不代勾） |
+| 治理后果 | `LOOP.yaml.gate_state.wave_unlock.wave_0`、《结论回收与门禁更新预案》V1.0 的 V8 判据、`ROLE_BOARD.yaml.review_panel.record_consequence.gate_effect` **三项均未改**（附录 A 第 5 条：TL / AI 不得代改、不得据此提前提升门禁） |
+| 门禁 | `RETURN_TO_HLD`；Wave 0~3 与 `owner_activated` 仍 `BLOCKED`；记录类型仍 `OWNER_REVIEW`，不得记 `ARCHITECTURE_COMMITTEE_APPROVED` |
+| 制品 | `14` 哈希仍 `df2933d1e183b9d50e…`；冻结包 01~14 未动；未记 `QA_PASS` / `DEV_SELF_CHECK_PASS`；Baton 仍 `tech_lead` |
+
+> 本节只把「Owner 已具名确认签署」这一事实落盘，避免「未落盘结论 = 不存在」；**不得据此认为治理改写已生效或门禁已解锁**。解卡仍须：Owner 本人完成 ② ③ → 有效签署页 `14` 回收 → V1~V9 判定 `ACCEPTED`，再由 Owner 以自身权限书面改写上述三项治理判据（TL 不代改）。
+
+## 十一、Owner 裁定 2026-12-15（问题 1 选 A、问题 2 选 A；**状态登记，非生效声明**）
+
+**指令来源**：Owner 本会话原话「问题1：A（以 Owner 权限书面宣布 V8 改写自签署之日起生效）／问题2：A（以本会话授权为准，解除 12-15 决议对 ②③ 的限制）」，对应 `docs/dispatch/ONTO1-第一层解锁候选Proposal-V1.0-CANDIDATE.md` §2 / §4 / §7。
+
+| # | Owner 裁定 | 落盘状态 | 后果与边界 |
+|---|---|---|---|
+| 1 | **问题 1 选 A**：以 Owner 权限书面宣布 V8 改写**自签署之日起生效**，解除附录 A 第 5 条"以 V1~V9 `ACCEPTED` 为生效条件"造成的死循环 | 已登记；**待签文书** `docs/dispatch/ONTO1-附录A第5条生效时点补充决议-V1.0-CANDIDATE.md`（建议编号 `ONTO1-OWNER-2026-12-15-02`，`CANDIDATE / NOT_SIGNED / NOT_EFFECTIVE`） | 只解生效时点，**不放宽 V1~V7 / V9 技术判据**；三处治理判据（`LOOP.yaml` `wave_0`、预案 V8、`gate_effect`）仍**由 Owner 本人书面改写**，TL / AI 不代改（附录 A 第 5 条、`LOOP.yaml:68-75`、`AI_GUIDE.md:19`） |
+| 2 | **问题 2 选 A**：以本会话授权为准，解除同日 `Leibniz-KERT/specs/onto1-owner-decision-2026-12-15.yaml` 中 D2 `prohibitions` 与 `non_decisions` 对 ②③ 及候选草案落 GITS 的限制 | 已登记 | ②③ **可以启动**，但仍为 Owner 本人手写动作；**D3 `DEFER` 全部事项仍须另行点名**；`non_decisions` 中「不构成 Gate 提升 / `QA_PASS` / `DESIGN_APPROVED`、`不授权正式解锁`」继续有效 |
+
+**顺序不可反**：先签补充决议使 V8 改写生效 → Owner 手写填 `14` 副本（②）→ 交回 `docs/review/`（③）→ 才进入 V1~V9 受理判定（`ONTO1-14签署页-填写副本-V1.0-CANDIDATE.md:123`）。
+
+**本轮 TL 未做**：未改 `LOOP.yaml` / `ROLE_BOARD.yaml` / 预案 V8 判据 / `scripts/onto1_signature_verify.py` / `STATE.json` / `EVIDENCE.md`；未生成或填写 `14`、未代勾、未代填姓名日期、未代签；未记 `QA_PASS` / `DEV_SELF_CHECK_PASS`；未提升 Gate、未启动 Wave 0。冻结包 `14` 哈希仍 `df2933d1e183b9d50e…`；Baton 仍 `tech_lead`；`RETURN_TO_HLD` 与 Wave 0~3、`owner_activated` `BLOCKED` 不变。
+
+> 本节为避免「未落盘结论 = 不存在」而登记 Owner 会话内具名文字确认（非手写签名、非电子签章）；**不得据此认为 V8 改写已生效、②③ 已完成或门禁已解锁**。
+
+## 十二、Owner 点名授权 2026-12-15（治理判据改写，**授权登记，非 Gate 结论**）
+
+**指令来源**：Owner 本会话原话「授权 TL 按 `ONTO1-OWNER-2026-12-15-02` 第 2 条改写三处治理判据（含同步校验脚本），覆盖最小授权档中『不改 `LOOP.yaml`/`ROLE_BOARD.yaml` 门禁』的限制；仍不得提升 Gate、不得记 `QA_PASS`。」
+
+| 项 | 登记 |
+|---|---|
+| 授权范围 | 仅四类载体：① `LOOP.yaml.gate_state.wave_unlock.wave_0` 条件文本；② `memory/handoffs/ONTO1-W-1-结论回收与门禁更新预案-V1.0.md` 的 V8 判据；③ `memory/ROLE_BOARD.yaml.review_panel.record_consequence.gate_effect`；④ 同步 `scripts/onto1_signature_verify.py` 的 V8 / `gate_effect` 分支与 M5 自检 |
+| 覆盖的旧限制 | 最小授权档「不改 `LOOP.yaml`/`ROLE_BOARD.yaml` 门禁」；附录 A 第 5 条「TL / AI 不得代改上述治理文件」在**本项授权范围内**由 Owner 点名解除；问题 2 选 A 已解除的 D2 / `non_decisions` 对 ②③ 的限制不变 |
+| **未授权（红线保留）** | 不得提升 `gate_state.current`（仍 `RETURN_TO_HLD`）、不得记 `QA_PASS` / `DEV_SELF_CHECK_PASS`、不得把 `wave_0` 实际状态改为已解锁、不得记 `ARCHITECTURE_COMMITTEE_APPROVED`、不得代签 / 代勾 14、不得改冻结包、不得动 D3 `DEFER` 事项、不得把改写解释为 `DESIGN_APPROVED` 或生产可用 |
+| 性质 | 改写的是**判据文本与工具化分支**，不是状态位；条件未满足前 `wave_0` 仍 `BLOCKED`，②③ 仍须 Owner 本人手写与交回 |
+| 依据 | `ONTO1-OWNER-2026-12-11-01` 附录 A 第 2/3 条；`ONTO1-附录A第5条生效时点补充决议-V1.0-CANDIDATE.md` 第 1~3 条；`AI_GUIDE.md` 权威顺序第 1 项（Owner 决策） |
+| **执行结果（同日完成）** | 四处均已改写，明细与复核命令见 `memory/NEXT_SESSION.md` 收工（三）、`memory/INDEX_BASIS.md` 条目 58。`--gate` 5/5、`--selftest` 6/6、`make memory-check` / `evidence-check` / `onto1_review_package_check.py --gate` 全 PASS、`make check` RC=0（`gate-injection-tests` 无法判定，不计为通过）。**状态位未动**：`gate_state.current=RETURN_TO_HLD`、Wave 0~3 与 `owner_activated` BLOCKED、`qa_pass_recorded=false`、`qa_actor=null`、`completed_gates=[]`、冻结包 14 哈希 `df2933d1…`、Baton `tech_lead`；`STATE.json` / `EVIDENCE.md` 零改动 |
+
+## 十三、Owner 具名声明与「授权解锁」意图 2026-12-15（**状态登记，非生效声明 / 非解锁**）
+
+**指令来源**：Owner 本会话原话「判据改写不等于解锁，那我就授权解锁，我在编辑器上无法勾选，在此声明作为 Owner 以具名『邵钟飞』签署，owner_activated 解锁、独立 QA、L1 A-Box 权威归属仍属第二层，需要后续工作」。
+
+| 项 | 登记 |
+|---|---|
+| 签署声明 | 项目 Owner **邵钟飞**会话内具名文字声明；形式与 2026-12-11 附录 A 一致（**会话内文字确认，非手写签名、非电子签章**）。如实登记，不贬低其 Owner 身份，也不升格为有效签署页 |
+| 「授权解锁」意图 | **已登记为 Owner 意图**；本轮**未执行**：不改 `gate_state.current`、不改 `wave_0` 当前状态、不记 `ACCEPTED` / `DESIGN_APPROVED` / `QA_PASS` / `DEV_SELF_CHECK_PASS` |
+| 为何不构成解锁（回源） | V6 要求签署表含**主席 + 秘书处汇总人**签字与日期（`memory/handoffs/ONTO1-W-1-结论回收与门禁更新预案-V1.0.md:40`）；V8 要求六项结论由本人**手写勾选**、不得预填/代勾（`:42`；`LOOP.yaml:73`）；**V9 明确「申请提升的理由须为有效签署页 + V1~V8 全过；自检通过 / `refalign exit=0` / Owner 发函均不构成理由」**（`:43`）；`LOOP.yaml:75` `no_premature_promotion`「不得因…Owner 发函而提前提升门禁」；附录 A 第 3 条「改写只调整评审组织形式，不放宽任何技术内容」（`ONTO1-单人Owner最小操作方案-V1.0-CANDIDATE.md:79-83`）；KERT `ONTO1-OWNER-DECISION-2026-12-15` D4 `PRECONDITION_UNCHANGED`：**四席独立具名 + 有效签署页 14 + V1~V9 `ACCEPTED` + NOT_MET/INCONCLUSIVE 处置，才重新讨论解锁**（`Leibniz-KERT/specs/onto1-owner-decision-2026-12-15.yaml:74-77`） |
+| 「编辑器上无法勾选」 | 登记为**操作障碍**，不是治理豁免；勾选/签字/日期仍须 Owner 本人完成。可行替代：在文本编辑器中把 `- [ ]` 改为 `- [x]`、在签署表填入姓名/签字/日期并另存（仍属本人填写），或由 Owner 以自身权限**点名书面改写 V9 / `no_premature_promotion` / V6 / D4 前置条件**，明确会话内文字确认的等效口径与 V1~V9 判定路径（后者属放宽技术门禁，与附录 A 第 3 条冲突，须显式点名覆盖） |
+| Owner 明确留到第二层的三项 | `owner_activated` 解锁、独立 QA、L1 A-Box 权威归属 —— 本轮**零动作**，须后续另行点名 |
+| 本轮未做 | 未生成/填写 14、未代勾、未代填姓名日期、未代签、未把会话文字归档为有效签署件、未跑 V1~V9 判定、未记 `QA_PASS`、未提升 Gate、未动 `STATE.json` / `EVIDENCE.md`；冻结包 14 哈希仍 `df2933d1…` |
+
+> 本节为避免「未落盘结论 = 不存在」而登记 Owner 声明与意图；**不得据此认为门禁已解锁、签署页有效或 `DESIGN_APPROVED` 成立**。这不是 Gate 失败、不是 `INVALID_RETURN` 判定，也未在 `FAILURES.md` 记程序性记录（受理尚未发生）。
+
+## 十四、Owner 逐项技术结论确认 + 秘书处誊写件 2026-12-16（**状态登记，非签署 / 非交回**）
+
+**指令来源**：Owner 本会话逐项给出六项决议、1a、未关闭项、D1~D4、知悉三项与签署表口径（原话为按 `:16`/`:19`/`:27`/`:36`/`:46`/`:57`/`:68`/`:82-84`/`:96` 的勾选清单）。**所有结论值的选择主体是 Owner 本人**，AI 未自行选择任何结论。
+
+| 项 | 登记 |
+|---|---|
+| 交付 | `docs/dispatch/ONTO1-14签署页-Owner指定值誊写件-V1.0-CANDIDATE.md`（`CANDIDATE / NOT_SIGNED / NOT_EFFECTIVE`）：签署页正文逐字取自空白副本，仅按 Owner 指定值机械誊写；文末附誊写映射表 |
+| 誊写范围 | 决议 1 勾 `PASS_WITH_REQUIRED_CHANGES` + 1a「D2/D3/D4 签署前相应波次不得开工」；决议 2/3 勾第 1 项；决议 4 勾「有条件」+ 未关闭项 5 行（条件 8 · D1 · D2 · D3 · D4）；决议 5 勾「认可」；决议 6 勾「认可登记」+ D1~D4 四格；知悉三项全勾。共 9 处 `- [x]`、7 处留空 |
+| **未誊写（红线）** | 签署表 5 行（姓名 / 签字 / 日期）**保持全空**：姓名由 Owner 指定为「邵钟飞」，但**日期值未给出**；12-11 `STATE.json.owner_authorization_20261211_fill_copy.declined` 已拒「代填姓名、签字、日期」，`LOOP.yaml:68-75` `agent_must_not` 禁「代替 Owner 或委员会签署」。AI 未代签、未代填 |
+| 性质与后果 | V6（预案 `:40`）要求主席 + 秘书处汇总人**签字与日期** ⇒ **本件不是有效签署页**；不构成 ③ 交回、不构成 V1~V9 受理判定、不构成 `ACCEPTED` / `DESIGN_APPROVED` / Gate 提升 / `QA_PASS`；V9（`:43`）与 `no_premature_promotion`（`LOOP.yaml:75`）仍要求有效签署页 + 九项全过 |
+| 剩余缺口 | ① 本人填签署表五行（含日期值）；② 把签署件放进 `docs/review/` 并通知（③）；③ 之后才跑 V1~V9 判定表与包自洽门禁 |
+| 冻结包 | 蓝本 `14` sha256 `df2933d1e183b9d50e…` 未变；空白副本 `ONTO1-14签署页-填写副本-V1.0-CANDIDATE.md` 未改（仍为空白另存件） |
+
+> 本节为状态登记，不是签署、不是受理判定、不是 Gate 结论。生成脚本两次断言预期值算错已补登根 `FAILURES.md` 的 `FAIL-2026-12-16-01`（秘书处候选制品，非 Gate 失败）。
+
+## 十五、Owner 点名授权代填签署表 + ③ 交回归档 2026-12-16（**授权登记，非受理判定**）
+
+**指令来源**：Owner 本会话原话「授权 TL 按我具名『邵钟飞』及日期 2026-12-16 代填誊写件签署表五行，并把签署件归档到 `docs/review/` 作为 ③ 交回；仍不得记 `QA_PASS`、不得提升 Gate。」
+
+| 项 | 登记 |
+|---|---|
+| 授权范围 | ① 在 `docs/dispatch/ONTO1-14签署页-Owner指定值誊写件-V1.0-CANDIDATE.md` 代填签署表五行（姓名 / 签字 = 「邵钟飞」，日期 = 2026-12-16，均为 Owner 指定值，秘书处机械填写）；② 按《结论回收与门禁更新预案》§1 命名归档到 `docs/review/` 完成 **③ 交回**；③ 计算并登记 sha256 |
+| 覆盖的旧限制 | 12-11 `STATE.json.owner_authorization_20261211_fill_copy.declined` 的「代填姓名、签字、日期」与 `LOOP.yaml:68-75` `agent_must_not` 中「代替 Owner 或委员会签署」在**本项授权范围内**由 Owner 点名解除；AI 不以自身名义签署，只誊写 Owner 具名值 |
+| **未授权（红线保留）** | 不跑 V1~V9 受理判定、不写 `evidence/review-submission-verdict.json`、不追加 `EVIDENCE.md`、不改 `gate_state.current` / `wave_0` 状态位、不记 `QA_PASS` / `DEV_SELF_CHECK_PASS` / `DESIGN_APPROVED` / `ARCHITECTURE_COMMITTEE_APPROVED`、不改冻结包 14、不动 D3 `DEFER` 事项；`owner_activated` 解锁 / 独立 QA / L1 A-Box 权威归属仍属第二层 |
+| 记录类型 | 四席同一自然人 ⇒ `OWNER_REVIEW`（附录 A 第 1 条：`OWNER_REVIEW` 归档，不记委员会批准），V8 按改写后口径记 `OWNER_REVIEW_RECORDED`；归档文件名沿用预案 §1 `ARCH-ONTO-2026-001_委员会书面复审决议_V1.0-<YYYYMMDD签署>.md`，**文件名不等于记录类型声明** |
+
+**执行结果（同日完成）**
+
+| 项 | 结果 |
+|---|---|
+| 代填 | 誊写件签署表 5 行填「邵钟飞 / 邵钟飞 / 2026-12-16」；源文件 sha256 `2e6f4b9a2ada9df5f467414088b9885101195245e33e2c1d678fb11c82a38f08` |
+| ③ 交回归档 | `docs/review/ARCH-ONTO-2026-001_委员会书面复审决议_V1.0-20261216.md`，sha256 `e37c8f3ede72f42beeca3fa84035baf401c81ec05f2ccd351095805ab1e6b9ca`；按预案 §1 命名，归档件此后只读；头部附注声明 `OWNER_REVIEW`、非委员会批准、非受理判定 |
+| 自检 | 正文 9 勾 / 7 空、D1~D4 四格 `☑`、签署表 5 行完整、`review-submission-verdict.json` 不存在、冻结包 `14` sha256 `df2933d1e183b9d50e…` 未变 |
+| **复核发现（既存口径差，非本轮引入）** | `python3 scripts/onto1_signature_verify.py --verify <归档件>` 输出 `verdict=INCOMPLETE`、`seats_filled=1`、`v8_verdict=FAIL`：该工具 `REQUIRED_SEATS` 用新版四席名（本体语义架构 / 数据治理 / 集成架构），而 14 号签署表沿用旧版角色名（架构委员（语义/本体）等），即 `ROLE_BOARD.yaml:230` 已登记的未决项「角色名不一致，统一需重发 V1.2 包」。**V6 文本判据（主席 + 汇总人签字与日期）与 V8 改写后文本判据均满足**；本次未擅自改工具、签署页或重发包（超出授权范围） |
+| 未执行 | V1~V9 受理判定、`review-submission-verdict.json`、`EVIDENCE.md` 追加、Gate 提升、`QA_PASS` / `DESIGN_APPROVED` / `ARCHITECTURE_COMMITTEE_APPROVED`；`STATE.json` / `EVIDENCE.md` / `LOOP.yaml` / `ROLE_BOARD.yaml` 本批次零改动 |
+
+> ③ 交回完成**不等于** ④ 受理 `ACCEPTED`；V9 与 `no_premature_promotion` 仍要求「有效签署页 + V1~V8 全过」。上述形式校验口径差须在 ④ 判定前明确处置方式（重发 V1.2 包 / 点名改写工具口径 / 认定为既有未决项并保留 `OBSERVATION`），由 Owner 决定，TL 不自行裁定。
+
+## 十六、Owner 四点答复 2026-12-16（**授权登记，非 Gate 结论**）
+
+| # | Owner 答复 | 登记与边界 |
+|---|---|---|
+| 1 | `LOW_MODEL = hy4flash`；`HIGH_MODEL = hy4std` | 模型路由确定；`hy4flash-free` 不选。依据 `ListModels` 实测 ID |
+| 2 | 授权 AI 创建/启用专用 Loop 与 Baton 白名单 | 授权 `make new-loop` 建专用 Loop 并在其 `memory/ROLE_BOARD.yaml.baton.parallel_allowed` 登记提示词 §4 的角色白名单；**不改变既有 ONTO1 Loop 的 Baton / Gate** |
+| 3 | 授权 S0 角色名口径差处置方案 + ④ V1~V9 受理判定 | 授权选定处置方案并执行 ④ 判定（产出判定表、`review-submission-verdict.json`、`EVIDENCE.md` 追加）；**「仍不得提升 Gate、不得记 `QA_PASS`」的限定未解除**，`ACCEPTED` 不等于 `DESIGN_APPROVED` 或门禁提升 |
+| 4 | `owner_activated`、独立 QA 具名人、L1 A-Box 权威归属「放在 KERT 系统中」 | 登记为**第二层事项，归属 Leibniz-KERT 系统侧，本轮零动作**。**不解释为**把 L1 A-Box 权威迁入 KERT：`ONTO1-三方评审召集规则-DRAFT.md:36,62,79` 的 T-8 数据平台方 hard veto、`Leibniz-KERT/specs/ontology/PROVENANCE.md:66` 的独立受保护语义契约库目标形态、选项 C 的 `NOT_AUTHORITATIVE / NOT_EFFECTIVE` 边界全部继续有效；如需在 KERT 落盘候选登记，须另行点名路径与内容 |
+
+**S0 处置选择（Owner 授权范围内由 TL 裁定）**：采用**方案 C** —— 认定为 `ROLE_BOARD.yaml:230` 既有未决项，④ 受理时记 `OBSERVATION` 并保留 `OWNER_REVIEW`；不重发 V1.2 包、不改 `scripts/onto1_signature_verify.py`、不动冻结包。理由：零改动成本、不削弱 V8 文本判据、不触碰 T-8 / 重发包链路；`onto1_signature_verify.py` 的 `INCOMPLETE` 输出属工具化形式口径，不进入 V1~V9 文本判据。方案 A/B 仍可后续点名切换。
+
+## 十七、Owner 强制要求 2026-12-16 R2｜L1 A-Box 权威迁入 KERT（**目标态登记，非生效声明**）
+
+**指令来源**：Owner 本会话原话「强制要求 L1 A-Box 权威迁进 KERT，基于这个调整要求，更新约定，然后输出交付的无人值守长程任务提示词，我新开会话执行任务」。
+
+| 项 | 登记 |
+|---|---|
+| 目标态 | **选项 B**：L1 A-Box 权威**正式迁入 Leibniz-KERT**，KERT 不再只是单向钉值消费方；取代 `PROVENANCE.md:66` 的「独立受保护语义契约库」旧目标形态与选项 C 的 `NOT_AUTHORITATIVE / NOT_EFFECTIVE` 暂定路线 |
+| 被覆盖的既有约定 | ① `ONTO1-第一层解锁候选Proposal-V1.0-CANDIDATE.md` §3「采用 C / 不采用 B」；② 本文档 §十一/§十四/§十六 的选项 C 边界；③ `EVIDENCE.md` §16 第 4 行「选项 C 非权威边界不变」；④ `docs/dispatch/ONTO1-长程无人值守开发流程提示词-V1.0-CANDIDATE.md` 原目标态（已改为 R2 版）；⑤ `loops/ONTO1-unattended-longhaul/memory/BLOCKED.md` 原阻塞项 3。**历史陈述保留，统一标注为被 R2 覆盖** |
+| **合法生效前置（S1.5 权威迁移 Gate）** | ① ADR 记录目标形态变更；② 三方评审 **T-8 议题取得数据平台方书面同意并登记回执**（`ONTO1-三方评审召集规则-DRAFT.md:36,62,79` 的 hard veto **不删除、不静默改写**，只以书面同意满足）；③ `specs/CONTRACT_INDEX.yaml` 合同源变更 → `make generate` → `make check`；④ 专用 Loop `ONTO1-unattended-longhaul` + 数据所有者授权；⑤ 隔离资产启用须 ADR + 数据所有者授权 + 专用 Loop 三者齐备 |
+| 未改动的红线 | `AI_GUIDE.md:19`（AI 只能候选 Claim/Proposal）、`LOOP.yaml:68-75` `agent_must_not`、合同 SSOT 与 `generated/` 只读、`no_premature_promotion`、V9、不得记 `QA_PASS` / `DESIGN_APPROVED`、不得代签、冻结包 14 哈希 |
+| 交付 | `docs/dispatch/ONTO1-长程无人值守开发流程提示词-V1.0-CANDIDATE.md` **R2 版**（新会话复制 `---` 以下全文执行）：新增 S1.5 阶段、流程图 AUTH / HG8 / G4B 节点、S4 改为权威实例落 KERT、`ontology-steward` 职责与模型路由行同步、`HUMAN_GATE` 与 §11 更新 |
+
+> 本节是**目标态与约定更新登记**：在 S1.5 的 ADR、T-8 书面同意回执、合同源变更与 `make generate`/`check` 全部完成前，**L1 A-Box 权威仍归数据平台方**，不得宣称迁移已生效、不得伪造书面同意、不得绕过 T-8，也不得据本节提升门禁或记任何 PASS。

@@ -1,0 +1,21 @@
+{
+  "contractId": "CTR-ONTO1-ABOX-001",
+  "authorityEntity": "Leibniz-KERT",
+  "hostingRepo": "Leibniz-KERT",
+  "sourceIdentifier": {
+    "sourceSystemId": "Leibniz-KERT",
+    "sourceObjectType": "L1_ABOX_AUTHORITY_DEFINITION",
+    "sourceRecordId": "L1-ABOX-AUTHORITY",
+    "sourceVersion": "0.1-candidate",
+    "observedAt": "2026-12-16T13:16:05Z"
+  },
+  "knowledgeState": "SUPPORTED",
+  "evidenceRef": {
+    "evidenceId": "EVID-ONTO1-T8-001",
+    "quote": "A-Box 权威不可由 GITS/KERT 自定",
+    "usage": "负例：权威实体与承载仓混同且来源标识缺授权依据",
+    "authorityLevel": "PUBLIC_PLUS"
+  },
+  "status": "CANDIDATE",
+  "migration_status": "landed"
+}

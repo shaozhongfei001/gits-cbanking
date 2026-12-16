@@ -1,0 +1,9 @@
+{
+  "layer": "L3",
+  "releaseId": "ONTO1-L3-GITS-RUNTIME-V0.1-CANDIDATE",
+  "versionIRI": "https://gientech.com/gits/kno/ontology/l3/0.1-candidate",
+  "contentHash": "aa80e3abc96f86a3a1ad15f6445a3113380ccda8d40610b141c089a60751a009",
+  "authorityEntity": "GITS Business Process Owner",
+  "hostingRepo": "gits-cbanking",
+  "status": "CANDIDATE"
+}

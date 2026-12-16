@@ -1,0 +1,9 @@
+{
+  "layer": "L1",
+  "releaseId": "ONTO1-L1-ABOX-V0.1-CANDIDATE",
+  "versionIRI": "https://gientech.com/gits/kno/ontology/l1/0.1-candidate",
+  "contentHash": "38de1594530d667a4cc0dbe43215d321e5c4337c9f7a8775b3e055bbff12502e",
+  "authorityEntity": "Leibniz-KERT L1 A-Box Authority",
+  "hostingRepo": "Leibniz-KERT",
+  "status": "CANDIDATE"
+}

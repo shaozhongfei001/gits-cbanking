@@ -1,0 +1,34 @@
+# 来源: specs/ontology/examples/l1-abox-positive.json
+# sha256: 64d65f21797ca7fecbe2e0cc0fff6279ad1a4b05f781207ae717ee1329315566
+# 开发侧测试数据图：逐字段对应权威夹具；形状源见 specs/ontology/shapes/l1-abox-authority.shacl.ttl。
+@prefix gits: <https://gientech.com/gits/kno/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+gits:l1AboxAuthorityPositive a gits:L1AboxAuthorityDefinition ;
+    gits:contractId "CTR-ONTO1-ABOX-001" ;
+    gits:authorityEntity "Leibniz-KERT L1 A-Box Authority" ;
+    gits:hostingRepo "Leibniz-KERT" ;
+    gits:sourceIdentifier gits:sourceIdentifierPositive ;
+    gits:knowledgeState "UNKNOWN" ;
+    gits:evidenceRef gits:evidenceRefPositive ;
+    gits:status "CANDIDATE" ;
+    gits:projection gits:projectionPositive .
+
+gits:sourceIdentifierPositive
+    gits:sourceSystemId "Leibniz-KERT" ;
+    gits:sourceObjectType "L1_ABOX_AUTHORITY_DEFINITION" ;
+    gits:sourceRecordId "L1-ABOX-AUTHORITY" ;
+    gits:sourceVersion "0.1-candidate" ;
+    gits:authorizationBasis "OWNER_OVERRIDE_20261216 + OWNER_CONTINUE_20261216 (Owner 邵钟飞点名决议)" ;
+    gits:observedAt "2026-12-16T13:16:05Z"^^xsd:dateTime .
+
+gits:evidenceRefPositive a gits:EvidenceRefTarget ;
+    gits:evidenceId "EVID-ONTO1-T8-001" ;
+    gits:quote "A-Box 权威不可由 GITS/KERT 自定" ;
+    gits:usage "T-8 触发条件与数据平台方 hard veto 归属回链" ;
+    gits:authorityLevel "INTERNAL" .
+
+gits:projectionPositive
+    gits:consumerBinding "GITS-ONTO1-L3-CONSUMER-CANDIDATE" ;
+    gits:endpointBinding "KERT-L1-ABOX-PROJECTION-CANDIDATE" ;
+    gits:asOf "2026-12-16T13:16:05Z"^^xsd:dateTime .
