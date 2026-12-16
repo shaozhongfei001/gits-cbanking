@@ -1,0 +1,16 @@
+{
+  "iriCollisions": [],
+  "kept": 19,
+  "mappingCoverage": "32/32",
+  "owlClasses": 39,
+  "remodeled": 10,
+  "remodeledEquivalentClassForbidden": true,
+  "retired": 0,
+  "scenarioShapes": {
+    "ingest": 6,
+    "publish": 6,
+    "runtime": 6
+  },
+  "status": "SIMULATION_ONLY / NOT_AUTHORITATIVE / SIM_REHEARSAL / NOT_EFFECTIVE",
+  "transformed": 3
+}

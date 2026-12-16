@@ -1,0 +1,36 @@
+{
+  "$id": "https://onto1.sim.invalid/l4/schema/ContractVersion.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "SIMULATION_ONLY / NOT_AUTHORITATIVE / SIM_DESIGN_ONLY / NOT_EFFECTIVE",
+  "examples": [
+    {
+      "artifact": "l4-registry",
+      "compat": "EXPLICIT_MIGRATION",
+      "simStatus": "SIMULATION_ONLY",
+      "version": "0.1.0-SIM"
+    }
+  ],
+  "properties": {
+    "artifact": {
+      "type": "string"
+    },
+    "compat": {
+      "type": "string"
+    },
+    "simStatus": {
+      "const": "SIMULATION_ONLY"
+    },
+    "version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "version",
+    "compat",
+    "artifact",
+    "simStatus"
+  ],
+  "title": "ContractVersion",
+  "type": "object"
+}

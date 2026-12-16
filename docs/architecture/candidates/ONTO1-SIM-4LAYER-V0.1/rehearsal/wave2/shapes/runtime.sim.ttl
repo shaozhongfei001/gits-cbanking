@@ -1,0 +1,9 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix siml1: <https://onto1.sim.invalid/l1#> .
+# scenario=runtime ; SIMULATION_ONLY / NOT_AUTHORITATIVE / SIM_REHEARSAL / NOT_EFFECTIVE
+<https://onto1.sim.invalid/shape/runtime/0> a sh:NodeShape ; sh:targetClass <https://onto1.sim.invalid/l1#CustomerRole> ; sh:property [ sh:path <https://onto1.sim.invalid/fields/scenario> ; sh:minCount 1 ] .
+<https://onto1.sim.invalid/shape/runtime/1> a sh:NodeShape ; sh:targetClass <https://onto1.sim.invalid/l1#EnterpriseGroup> ; sh:property [ sh:path <https://onto1.sim.invalid/fields/scenario> ; sh:minCount 1 ] .
+<https://onto1.sim.invalid/shape/runtime/2> a sh:NodeShape ; sh:targetClass <https://onto1.sim.invalid/l1#GroupMembership> ; sh:property [ sh:path <https://onto1.sim.invalid/fields/scenario> ; sh:minCount 1 ] .
+<https://onto1.sim.invalid/shape/runtime/3> a sh:NodeShape ; sh:targetClass <https://onto1.sim.invalid/l1#LegalEntity> ; sh:property [ sh:path <https://onto1.sim.invalid/fields/scenario> ; sh:minCount 1 ] .
+<https://onto1.sim.invalid/shape/runtime/4> a sh:NodeShape ; sh:targetClass <https://onto1.sim.invalid/l1#Organization> ; sh:property [ sh:path <https://onto1.sim.invalid/fields/scenario> ; sh:minCount 1 ] .
+<https://onto1.sim.invalid/shape/runtime/5> a sh:NodeShape ; sh:targetClass <https://onto1.sim.invalid/l1#Party> ; sh:property [ sh:path <https://onto1.sim.invalid/fields/scenario> ; sh:minCount 1 ] .

@@ -1,0 +1,49 @@
+[PASS] W7 PLAN 已落盘  <- W7-PLAN.md
+[PASS] 演练脚本存在  <- /home/szf/dev/gits-cbanking/loops/ONTO1-unattended-longhaul/memory/waves/W7-rollback-rehearsal.py
+[PASS] 演练声明 SIMULATION_ONLY  <- W7-rollback-rehearsal.py
+[PASS] 演练只读 L1/投影实例  <- W7-rollback-rehearsal.py
+[PASS] 演练含漂移注入与回滚步骤  <- W7-rollback-rehearsal.py
+[PASS] S4 演练对照表存在  <- /home/szf/dev/gits-cbanking/loops/ONTO1-unattended-longhaul/memory/waves/W7-S4-REHEARSAL-TABLE.md
+[PASS] 对照表含回滚预案  <- W7-S4-REHEARSAL-TABLE.md
+[PASS] 对照表声明候选未生效  <- W7-S4-REHEARSAL-TABLE.md
+[PASS] 对照表披露 HUMAN_GATE  <- W7-S4-REHEARSAL-TABLE.md
+[PASS] 对照表披露语义消费独立判定  <- W7-S4-REHEARSAL-TABLE.md
+[PASS] 对照表声明 owner_activated 仍 BLOCKED  <- W7-S4-REHEARSAL-TABLE.md
+[PASS] 对照表声明不得当通过  <- W7-S4-REHEARSAL-TABLE.md
+[PASS] 对照表声明 INCONCLUSIVE 口径  <- W7-S4-REHEARSAL-TABLE.md
+[PASS] 对照表无证据项一律 NOT_EVALUATED  <- W7-S4-REHEARSAL-TABLE.md
+[PASS] 对照表无 QA_PASS 签署  <- W7-S4-REHEARSAL-TABLE.md
+[PASS] 对照表不改独立判定  <- W7-S4-REHEARSAL-TABLE.md
+[PASS] 演练留证存在  <- evidence/W7-rollback-rehearsal-*.log
+[PASS] 演练 PASS 且 exit=0  <- W7-rollback-rehearsal-20261216T134533Z.log
+[PASS] 留证含 SIMULATION_ONLY  <- W7-rollback-rehearsal-20261216T134533Z.log
+[PASS] 留证含 DRIFT_DETECTED  <- W7-rollback-rehearsal-20261216T134533Z.log
+[PASS] 留证含 ROLLBACK_CONSISTENT  <- W7-rollback-rehearsal-20261216T134533Z.log
+[PASS] 留证含 REPLAY_DETERMINISTIC  <- W7-rollback-rehearsal-20261216T134533Z.log
+[PASS] 留证含 BEFORE_PIN_HASH  <- W7-rollback-rehearsal-20261216T134533Z.log
+[PASS] 留证含 TRACE_SHA256  <- W7-rollback-rehearsal-20261216T134533Z.log
+[PASS] TRACE_SHA256 可独立重算（非空转）  <- W7-rollback-rehearsal.py.digest(trace())
+[PASS] W7 make check 证据（exit=0）  <- evidence/W7-check-*.log
+[PASS] W7 ITER 红测留证（exit=2）  <- evidence/W7-ITER-red-s4-*.log
+[PASS] W7 红测先登记 FAILURES.md  <- FAILURES.md
+[PASS] 合同仍在册 CTR-ONTO1-ABOX-001  <- CONTRACT_INDEX.yaml
+[PASS] 合同仍在册 CTR-ONTO1-LAYERS-001  <- CONTRACT_INDEX.yaml
+[PASS] 合同仍在册 CTR-ONTO1-SKOS-001  <- CONTRACT_INDEX.yaml
+[PASS] 合同仍在册 CTR-ONTO1-SHACL-001  <- CONTRACT_INDEX.yaml
+[PASS] 合同仍在册 CTR-ONTO1-PROJECTION-001  <- CONTRACT_INDEX.yaml
+[PASS] W6 制品哈希仍一致  <- manifest.generated_hashes
+[PASS] qa_actor 为空或经授权的独立智能体  <- STATE.json.qa_actor
+[PASS] Loop 状态合法且未阻塞  <- STATE.json
+[PASS] QA_PASS 仅由独立智能体记录  <- EVIDENCE.json
+[PASS] 未伪造签名  <- authorization-receipt.signedBy
+[PASS] gate_state.current 为历史态或 A-09 上限  <- ontology-split/LOOP.yaml:19
+[PASS] 基线本体哈希未漂移  <- gits-core.owl.ttl
+[PASS] 四条 migration_status 未改  <- CONTRACT_INDEX.yaml
+[PASS] LOOP scope 为历史态或 W8 授权扩展态  <- LOOP.yaml.scope.include
+[PASS] W5 判定表仍在  <- W5-ACCEPTANCE-TABLE.md
+[PASS] W6 处置表仍在  <- W6-S4-CONSUMPTION-TABLE.md
+[PASS] hard veto 第 36 行原文保留  <- 三方评审:36
+[PASS] hard veto 第 62 行原文保留  <- 三方评审:62
+[PASS] hard veto 第 79 行原文保留  <- 三方评审:79
+W7-s4-test: PASS (47/47)
+EXIT_CODE=0

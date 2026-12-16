@@ -1,0 +1,2 @@
+contract-generate: PASS
+EXIT_CODE=0

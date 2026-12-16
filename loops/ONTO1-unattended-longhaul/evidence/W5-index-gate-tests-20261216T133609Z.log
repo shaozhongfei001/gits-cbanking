@@ -1,0 +1,25 @@
+test_baseline_passes (__main__.IndexGateFixture.test_baseline_passes) ... ok
+test_m10_process_doc_redline_rewritten_fails (__main__.IndexGateFixture.test_m10_process_doc_redline_rewritten_fails) ... ok
+test_m11_rule_file_deleted_fails (__main__.IndexGateFixture.test_m11_rule_file_deleted_fails) ... ok
+test_m12_credentials_file_deleted_fails (__main__.IndexGateFixture.test_m12_credentials_file_deleted_fails) ... ok
+test_m13_stale_index_advisory_but_blocks_in_require_mode (__main__.IndexGateFixture.test_m13_stale_index_advisory_but_blocks_in_require_mode) ... ok
+test_m14_missing_index_blocks_in_require_mode (__main__.IndexGateFixture.test_m14_missing_index_blocks_in_require_mode) ... ok
+test_m15_stale_by_age_blocks_in_require_mode (__main__.IndexGateFixture.test_m15_stale_by_age_blocks_in_require_mode) ... ok
+test_m1_credential_pattern_commented_out_fails (__main__.IndexGateFixture.test_m1_credential_pattern_commented_out_fails) ... ok
+test_m2_credential_pattern_deleted_fails (__main__.IndexGateFixture.test_m2_credential_pattern_deleted_fails) ... ok
+test_m3_self_recursion_pattern_removed_fails (__main__.IndexGateFixture.test_m3_self_recursion_pattern_removed_fails) ... ok
+test_m4_artifact_not_ignored_fails (__main__.IndexGateFixture.test_m4_artifact_not_ignored_fails) ... ok
+test_m5_artifact_tracked_fails (__main__.IndexGateFixture.test_m5_artifact_tracked_fails) ... ok
+test_m6_authority_marker_stripped_fails (__main__.IndexGateFixture.test_m6_authority_marker_stripped_fails) ... ok
+test_m7_graph_corrupted_fails (__main__.IndexGateFixture.test_m7_graph_corrupted_fails) ... ok
+test_m8_graph_empty_fails (__main__.IndexGateFixture.test_m8_graph_empty_fails) ... ok
+test_m9_process_doc_deleted_fails (__main__.IndexGateFixture.test_m9_process_doc_deleted_fails) ... ok
+test_real_repo_baseline_passes (__main__.IndexGateFixture.test_real_repo_baseline_passes) ... ok
+test_restore_after_mutations_passes (__main__.IndexGateFixture.test_restore_after_mutations_passes)
+恢复即 PASS：证明上面的 FAIL 由注入引起，而非门禁恒失败。 ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 8.926s
+
+OK
+EXIT_CODE=0

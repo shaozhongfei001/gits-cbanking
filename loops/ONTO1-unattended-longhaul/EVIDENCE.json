@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0",
+  "loop_id": "ONTO1-unattended-longhaul",
+  "gates": {
+    "contract_generate": {
+      "status": "pass",
+      "command": "make generate",
+      "exit_code": 0,
+      "actor": "tech_lead",
+      "actor_role": "implementation",
+      "executed_at": "2026-12-16T02:07:35.286339+00:00",
+      "evidence_file": "loops/ONTO1-unattended-longhaul/evidence/contract_generate-20261216T020735Z.log",
+      "output_sha256": "048ab7c55cfbb3c6707b7212288bd84d678861d4abb19a7eca16fbb7a71803b8"
+    },
+    "contract_check": {
+      "status": "pass",
+      "command": "make check",
+      "exit_code": 0,
+      "actor": "tech_lead",
+      "actor_role": "implementation",
+      "executed_at": "2026-12-16T02:07:36.527504+00:00",
+      "evidence_file": "loops/ONTO1-unattended-longhaul/evidence/contract_check-20261216T020736Z.log",
+      "output_sha256": "7af6d399dce63caa9e6f18bf35ddae995600dae9e7bec516a09016070bd498bf"
+    },
+    "security_check": {
+      "status": "pass",
+      "command": "make security-check",
+      "exit_code": 0,
+      "actor": "tech_lead",
+      "actor_role": "implementation",
+      "executed_at": "2026-12-16T02:07:57.160899+00:00",
+      "evidence_file": "loops/ONTO1-unattended-longhaul/evidence/security_check-20261216T020757Z.log",
+      "output_sha256": "b4979239cffb0aefc8199d3156ed4cee22751bb77494dccde8b09c83cc82d099"
+    }
+  },
+  "independent_qa": {
+    "status": "pass",
+    "actor": "independent-qa-agent",
+    "session": "W10-INDEPENDENT-AGENT-SESSION-20261216",
+    "attested_at": "2026-12-16T14:01:39.563062+00:00",
+    "evidence_file": "loops/ONTO1-unattended-longhaul/evidence/INDEPENDENT-QA-AGENT-REPORT.md",
+    "evidence_sha256": "87b3fcd01a99f46b3fa59dfbad2fafea7f1894eba13af9d92c4717405c07a7bf"
+  }
+}

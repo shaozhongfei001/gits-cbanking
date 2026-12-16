@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>本体模型的作用与分层｜基于经营旅程的架构图</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --ink: #162033;
+      --muted: #5b6b82;
+      --line: #c7d2e2;
+      --blue: #2f6fd0;
+      --green: #147d64;
+      --amber: #b47612;
+      --purple: #6b4fbb;
+      --red: #b4232b;
+      --gray: #7b8797;
+      --shadow: 0 8px 24px rgba(15, 23, 42, .08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    }
+    header, figure, .notes, table { max-width: 1600px; margin-left: auto; margin-right: auto; }
+    header { margin-bottom: 14px; }
+    h1 { margin: 0 0 8px; font-size: 24px; letter-spacing: .01em; }
+    .sub { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .badge {
+      font-size: 12px; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+    }
+    .badge.warn { border-color: #e3c27b; color: #8a5a08; background: #fff8e8; }
+    .badge.stop { border-color: #e6a5aa; color: #9c1f28; background: #fff1f2; }
+    figure {
+      margin-top: 0; margin-bottom: 18px; background: var(--panel);
+      border: 1px solid var(--line); border-radius: 14px;
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    svg { display: block; width: 100%; height: auto; }
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 18px; margin-top: 12px;
+      color: var(--muted); font-size: 12px;
+    }
+    .legend i { display: inline-block; width: 34px; margin-right: 6px; vertical-align: middle; }
+    .l-blue { border-top: 3px solid var(--blue); }
+    .l-green { border-top: 3px solid var(--green); }
+    .l-amber { border-top: 3px dashed var(--amber); }
+    .l-red { border-top: 3px dotted var(--red); }
+    .l-gray { border-top: 2px solid var(--gray); }
+    .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow);
+    }
+    .card h2 { margin: 0 0 10px; font-size: 16px; }
+    .card p, .card li { font-size: 13px; line-height: 1.7; color: var(--muted); }
+    .card ul { margin: 8px 0 0; padding-left: 20px; }
+    .wide { grid-column: 1 / -1; }
+    table {
+      width: 100%; border-collapse: collapse; background: var(--panel);
+      border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+      box-shadow: var(--shadow); font-size: 13px;
+    }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: #eef2f8; color: var(--ink); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: var(--ink); }
+    .edge-label { font-size: 12px; fill: var(--muted); paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    .stage-title { font-size: 15px; font-weight: 700; fill: #162033; }
+    .stage-sub { font-size: 12px; fill: #5b6b82; }
+    .layer-title { font-size: 15px; font-weight: 700; }
+    .layer-desc { font-size: 12px; }
+    .chip-text { font-size: 12px; font-weight: 600; }
+    .box-title { font-size: 14px; font-weight: 700; fill: #162033; }
+    .box-sub { font-size: 12px; fill: #5b6b82; }
+    .section-label { font-size: 14px; font-weight: 700; fill: #162033; }
+    @media (max-width: 980px) { .notes { grid-template-columns: 1fr; } }
+    @media print { body { background: #fff; padding: 0; } figure, .card, table { box-shadow: none; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>本体模型的作用与分层｜基于经营旅程的架构图</h1>
+  <p class="sub">
+    唯一问题：本体模型如何在对公客户经营旅程中提供<strong>统一语义、事实纪律、路由门禁和版本授权</strong>？
+    本图为候选可视化，不进入 Gate 判定、不作 ADR 依据、不改任何权威制品。
+  </p>
+  <div class="badges">
+    <span class="badge">Loop: ONTO1-ontology-split</span>
+    <span class="badge warn">RETURN_TO_HLD · Wave -1 只读 · SIM</span>
+    <span class="badge stop">非 DESIGN_APPROVED · 非 OWNER_ACTIVATED · 非 QA_PASS</span>
+    <span class="badge">INDEX_ABSENT（make index-status WARN F1/F2）</span>
+    <span class="badge">GITS HEAD b72b8bb</span>
+  </div>
+  <div class="legend" aria-label="图例">
+    <span><i class="l-blue"></i>旅程事件 / 控制流</span>
+    <span><i class="l-green"></i>当前可运行链路（KERT 路由 → Skill）</span>
+    <span><i class="l-amber"></i>治理约束 / 版本与端点绑定（L4）</span>
+    <span><i class="l-red"></i>人工门 / 受控写回（禁止自动）</span>
+    <span><i class="l-gray"></i>证据 / 事实回流</span>
+  </div>
+</header>
+
+<figure>
+  <svg viewBox="0 0 1600 980" role="img" aria-labelledby="svg-title svg-desc">
+    <title id="svg-title">经营旅程与本体四层架构图</title>
+    <desc id="svg-desc">上方为六段经营旅程，中间为 L1 公共语义层、L2 KERT 控制面层、L3 GITS 运营本体层、L4 登记治理层，下方为入口、执行、知识、人工门与证据层。</desc>
+    <defs>
+      <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#2f6fd0" />
+      </marker>
+      <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#147d64" />
+      </marker>
+      <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#b47612" />
+      </marker>
+      <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#b4232b" />
+      </marker>
+      <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#7b8797" />
+      </marker>
+    </defs>
+
+    <text x="40" y="30" class="section-label">A · 经营旅程（业务触发 → 受控闭环）</text>
+
+    <!-- Journey stages -->
+    <g>
+      <rect x="40"   y="48" width="230" height="94" rx="12" fill="#eaf2ff" stroke="#2f6fd0" />
+      <text x="56"   y="73" class="stage-title">S1 感知与洞察</text>
+      <text x="56"   y="96" class="stage-sub">市场慧眼 · 客户洞察</text>
+      <text x="56"   y="118" class="stage-sub">KYC Gap · 经营信号</text>
+
+      <rect x="290"  y="48" width="230" height="94" rx="12" fill="#eaf2ff" stroke="#2f6fd0" />
+      <text x="306"  y="73" class="stage-title">S2 访前准备</text>
+      <text x="306"  y="96" class="stage-sub">外联 / 会面 / 访前</text>
+      <text x="306"  y="118" class="stage-sub">供应链图谱分析</text>
+
+      <rect x="540"  y="48" width="230" height="94" rx="12" fill="#eaf2ff" stroke="#2f6fd0" />
+      <text x="556"  y="73" class="stage-title">S3 产品决策</text>
+      <text x="556"  y="96" class="stage-sub">产品适配与综合方案</text>
+      <text x="556"  y="118" class="stage-sub">HG-D01 人工确认</text>
+
+      <rect x="790"  y="48" width="230" height="94" rx="12" fill="#eaf2ff" stroke="#2f6fd0" />
+      <text x="806"  y="73" class="stage-title">S4 方案与触达</text>
+      <text x="806"  y="96" class="stage-sub">SP-20 服务建议书</text>
+      <text x="806"  y="118" class="stage-sub">会中 Interaction</text>
+
+      <rect x="1040" y="48" width="230" height="94" rx="12" fill="#eaf2ff" stroke="#2f6fd0" />
+      <text x="1056" y="73" class="stage-title">S5 对账与沉淀</text>
+      <text x="1056" y="96" class="stage-sub">Fact Reconciliation</text>
+      <text x="1056" y="118" class="stage-sub">访后 · SP-21 记忆抽取</text>
+
+      <rect x="1290" y="48" width="230" height="94" rx="12" fill="#eaf2ff" stroke="#2f6fd0" />
+      <text x="1306" y="73" class="stage-title">S6 回写与复盘</text>
+      <text x="1306" y="96" class="stage-sub">CRM 受控回写</text>
+      <text x="1306" y="118" class="stage-sub">新 Evidence · R7/R8</text>
+
+      <line x1="270" y1="95" x2="290" y2="95" stroke="#2f6fd0" stroke-width="2" marker-end="url(#arrow-blue)" />
+      <line x1="520" y1="95" x2="540" y2="95" stroke="#2f6fd0" stroke-width="2" marker-end="url(#arrow-blue)" />
+      <line x1="770" y1="95" x2="790" y2="95" stroke="#2f6fd0" stroke-width="2" marker-end="url(#arrow-blue)" />
+      <line x1="1020" y1="95" x2="1040" y2="95" stroke="#2f6fd0" stroke-width="2" marker-end="url(#arrow-blue)" />
+      <line x1="1270" y1="95" x2="1290" y2="95" stroke="#2f6fd0" stroke-width="2" marker-end="url(#arrow-blue)" />
+    </g>
+
+    <text x="40" y="180" class="section-label">B · 本体模型四层（定义 → 路由 → 事实 → 治理）</text>
+
+    <!-- L1 -->
+    <g>
+      <rect x="40" y="198" width="1480" height="84" rx="12" fill="#eef7f2" stroke="#147d64" stroke-width="1.5" />
+      <text x="60" y="224" class="layer-title" fill="#147d64">L1 公共语义层</text>
+      <text x="60" y="250" class="layer-desc">统一术语 · 建模规则 R1~R9 · 命名空间草案 · OWL / SHACL / SKOS 候选 · 事实标签口径</text>
+      <rect x="1230" y="213" width="270" height="52" rx="26" fill="#ffffff" stroke="#147d64" />
+      <text x="1365" y="244" text-anchor="middle" class="chip-text" fill="#147d64">作用：统一语言 · 约束边界</text>
+    </g>
+
+    <!-- L2 -->
+    <g>
+      <rect x="40" y="298" width="1480" height="84" rx="12" fill="#e8f1ff" stroke="#2f6fd0" stroke-width="1.5" />
+      <text x="60" y="324" class="layer-title" fill="#2f6fd0">L2 KERT 控制面层</text>
+      <text x="60" y="350" class="layer-desc">RoutePolicy · KnowledgeMap · ActivationContract · OntologyReference · planHash</text>
+      <rect x="1230" y="313" width="270" height="52" rx="26" fill="#ffffff" stroke="#2f6fd0" />
+      <text x="1365" y="344" text-anchor="middle" class="chip-text" fill="#2f6fd0">作用：taskType → map → Skill</text>
+    </g>
+
+    <!-- L3 -->
+    <g>
+      <rect x="40" y="398" width="1480" height="84" rx="12" fill="#fff5e6" stroke="#b47612" stroke-width="1.5" />
+      <text x="60" y="424" class="layer-title" fill="#b47612">L3 GITS 运营本体层</text>
+      <text x="60" y="450" class="layer-desc">Claim · OperatingCase · Interaction · OpportunitySignal · Task · Evidence · Commitment</text>
+      <rect x="1230" y="413" width="270" height="52" rx="26" fill="#ffffff" stroke="#b47612" />
+      <text x="1365" y="444" text-anchor="middle" class="chip-text" fill="#b47612">作用：事实 / 信号 / 承诺状态机</text>
+    </g>
+
+    <!-- L4 -->
+    <g>
+      <rect x="40" y="498" width="1480" height="84" rx="12" fill="#f3edff" stroke="#6b4fbb" stroke-width="1.5" />
+      <text x="60" y="524" class="layer-title" fill="#6b4fbb">L4 登记治理层（横切 L1~L3）</text>
+      <text x="60" y="550" class="layer-desc">CapabilityPublication · EndpointBinding · ConsumerBinding · ContractVersion · TaskTypeScheme（SKOS）</text>
+      <rect x="1230" y="513" width="270" height="52" rx="26" fill="#ffffff" stroke="#6b4fbb" />
+      <text x="1365" y="544" text-anchor="middle" class="chip-text" fill="#6b4fbb">作用：谁 · 哪版 · 哪个端点</text>
+    </g>
+
+    <!-- L4 cross-cutting dashed bindings -->
+    <path d="M 1520 540 C 1548 540 1548 240 1520 240" fill="none" stroke="#b47612" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#arrow-amber)" />
+    <path d="M 1520 540 L 1520 340" fill="none" stroke="#b47612" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#arrow-amber)" />
+    <path d="M 1520 540 L 1520 440" fill="none" stroke="#b47612" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#arrow-amber)" />
+    <text x="1540" y="395" class="edge-label" transform="rotate(90 1540 395)">L4 版本 / 权限 / 端点绑定</text>
+
+    <!-- L1 constrains L2 / L3 -->
+    <path d="M 250 282 L 250 298" fill="none" stroke="#7b8797" stroke-width="2" marker-end="url(#arrow-gray)" />
+    <path d="M 400 282 C 400 290 560 290 560 398" fill="none" stroke="#7b8797" stroke-width="2" marker-end="url(#arrow-gray)" />
+    <text x="262" y="294" class="edge-label">术语 / Shape 约束</text>
+
+    <text x="40" y="618" class="section-label">C · 运行入口、执行器、人工门与证据</text>
+
+    <!-- Runtime boxes -->
+    <g>
+      <rect x="40" y="640" width="280" height="112" rx="12" fill="#ffffff" stroke="#c7d2e2" />
+      <text x="58" y="666" class="box-title">GITS 入口</text>
+      <text x="58" y="690" class="box-sub">Frontend / API / BFF</text>
+      <text x="58" y="712" class="box-sub">工作台 · 产品推荐工作区</text>
+      <text x="58" y="734" class="box-sub">业务意图与快照引用</text>
+
+      <rect x="340" y="640" width="280" height="112" rx="12" fill="#ffffff" stroke="#147d64" />
+      <text x="358" y="666" class="box-title">KERT 路由与 Skill</text>
+      <text x="358" y="690" class="box-sub">/v1/routing/plan</text>
+      <text x="358" y="712" class="box-sub">/api/skill/execute</text>
+      <text x="358" y="734" class="box-sub">SP-15 · SP-20 · SP-21 · 访前族</text>
+
+      <rect x="640" y="640" width="280" height="112" rx="12" fill="#ffffff" stroke="#c7d2e2" />
+      <text x="658" y="666" class="box-title">知识与推理</text>
+      <text x="658" y="690" class="box-sub">route_policy · KM · AC</text>
+      <text x="658" y="712" class="box-sub">Jena / SHACL · H2</text>
+      <text x="658" y="734" class="box-sub">产品卡 · 规则包 · 客户知识</text>
+
+      <rect x="940" y="640" width="280" height="112" rx="12" fill="#fff1f2" stroke="#b4232b" />
+      <text x="958" y="666" class="box-title">人工门 / 受控动作</text>
+      <text x="958" y="690" class="box-sub">HG-D01 · HumanConfirmation</text>
+      <text x="958" y="712" class="box-sub">ControlledAction</text>
+      <text x="958" y="734" class="box-sub">禁止自动发 / 自动回写</text>
+
+      <rect x="1240" y="640" width="280" height="112" rx="12" fill="#ffffff" stroke="#7b8797" />
+      <text x="1258" y="666" class="box-title">证据与审计</text>
+      <text x="1258" y="690" class="box-sub">planHash · contentHash</text>
+      <text x="1258" y="712" class="box-sub">EvidenceBundle · trace</text>
+      <text x="1258" y="734" class="box-sub">Claim / Evidence 中心</text>
+
+      <line x1="320" y1="696" x2="340" y2="696" stroke="#2f6fd0" stroke-width="2" marker-end="url(#arrow-blue)" />
+      <line x1="620" y1="696" x2="640" y2="696" stroke="#2f6fd0" stroke-width="2" marker-end="url(#arrow-blue)" />
+      <line x1="920" y1="696" x2="940" y2="696" stroke="#2f6fd0" stroke-width="2" marker-end="url(#arrow-blue)" />
+      <line x1="1220" y1="696" x2="1240" y2="696" stroke="#7b8797" stroke-width="2" marker-end="url(#arrow-gray)" />
+    </g>
+
+    <!-- Journey to layers -->
+    <path d="M 155 142 L 155 398" fill="none" stroke="#2f6fd0" stroke-width="2" marker-end="url(#arrow-blue)" />
+    <text x="166" y="250" class="edge-label">信号 / 快照 → L3</text>
+
+    <path d="M 405 142 L 405 298" fill="none" stroke="#2f6fd0" stroke-width="2" marker-end="url(#arrow-blue)" />
+    <text x="416" y="205" class="edge-label">访前 taskType → L2</text>
+
+    <path d="M 655 142 L 655 298" fill="none" stroke="#147d64" stroke-width="2.5" marker-end="url(#arrow-green)" />
+    <text x="666" y="205" class="edge-label">PRODUCT_RECOMMENDATION_DECISION</text>
+
+    <path d="M 905 142 L 905 298" fill="none" stroke="#2f6fd0" stroke-width="2" marker-end="url(#arrow-blue)" />
+    <text x="916" y="205" class="edge-label">建议书 / 交互 taskType → L2</text>
+
+    <path d="M 1155 142 L 1155 398" fill="none" stroke="#2f6fd0" stroke-width="2" marker-end="url(#arrow-blue)" />
+    <text x="1166" y="250" class="edge-label">交互 / Claim → L3</text>
+
+    <!-- L2 to runtime skill -->
+    <path d="M 655 382 C 655 430 480 430 480 640" fill="none" stroke="#147d64" stroke-width="2.5" marker-end="url(#arrow-green)" />
+    <text x="500" y="560" class="edge-label">route plan → Skill 分派</text>
+
+    <!-- L3 evidence back -->
+    <path d="M 1155 482 C 1155 540 1380 540 1380 640" fill="none" stroke="#7b8797" stroke-width="2" marker-end="url(#arrow-gray)" />
+    <text x="1285" y="565" class="edge-label">事实 / 证据回流</text>
+
+    <!-- Human controlled writeback -->
+    <path d="M 1220 695 L 1554 695 L 1554 95 L 1520 95" fill="none" stroke="#b4232b" stroke-width="2" stroke-dasharray="3 5" marker-end="url(#arrow-red)" />
+    <text x="1360" y="682" class="edge-label">人工确认后受控回写（不自动）</text>
+  </svg>
+</figure>
+
+<div class="notes">
+  <section class="card">
+    <h2>本体模型在旅程中的四个作用</h2>
+    <ul>
+      <li><strong>统一语言：</strong>同一组术语与边界贯穿 GITS 运营侧和 KERT 控制面，避免“同名不同义”。</li>
+      <li><strong>事实纪律：</strong><code>Claim ≠ Fact</code>、<code>OpportunitySignal ≠ Opportunity</code>，事实必须经对账/人工确认。</li>
+      <li><strong>路由门禁：</strong><code>taskType → KnowledgeMap → Skill</code>，未映射或错配一律 fail-closed。</li>
+      <li><strong>版本授权：</strong>L4 回答“谁能消费、消费哪版、端点在哪”，空授权范围不等于全权。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>明确不做的事</h2>
+    <ul>
+      <li>不把 AI 输出直接写成客户事实或授信/定价/审批结论。</li>
+      <li>不自动发送客户沟通，不自动 CRM 写回；必须经 <code>HumanConfirmation</code>。</li>
+      <li>不把 SIM/候选资产标为 <code>ACTIVE</code>，不冒充 <code>DESIGN_APPROVED</code>。</li>
+      <li>不把 L4 DRAFT 的字段/状态当作已生效合同。</li>
+    </ul>
+  </section>
+
+  <section class="card wide">
+    <h2>旅程阶段 → KERT taskType → Skill（当前控制面对照）</h2>
+    <table>
+      <thead><tr><th>旅程阶段</th><th>经营动作</th><th>KERT taskType</th><th>skillRef</th><th>状态说明</th></tr></thead>
+      <tbody>
+        <tr><td>S1</td><td>市场慧眼 / 客户洞察 / KYC Gap</td><td>—（GITS 本地语义消费）</td><td>—</td><td><code>semantic-consumption = NOT_MET</code>，不能画成已打通</td></tr>
+        <tr><td>S2</td><td>外联 / 会面 / 访前 / 供应链</td><td><code>OUTREACH_PREPARATION</code><br><code>MEETING_PREPARATION</code><br><code>PRE_VISIT_PREPARATION</code><br><code>SUPPLY_CHAIN_GRAPH_ANALYSIS</code></td><td><code>skill-customer-outreach-script</code><br><code>skill-customer-meeting-script</code><br><code>skill-customer-previsit-report</code><br><code>bank-front-supply-chain-graph</code></td><td>地图已登记；previsit 的执行器在，但技能族文档写“已下线”，以控制面/执行器为准并保留差异</td></tr>
+        <tr><td>S3</td><td>产品适配与综合方案</td><td><code>PRODUCT_RECOMMENDATION_DECISION</code></td><td><code>SP-15</code></td><td>当前唯一可执行产品推荐链；<code>HG-D01</code> 由 GITS 侧人工执行</td></tr>
+        <tr><td>S4</td><td>服务建议书 / 会中交互</td><td><code>SERVICE_PROPOSAL_PREPARATION</code></td><td><code>SP-20</code></td><td>建议书消费已决定方案，不自行重跑产品推荐</td></tr>
+        <tr><td>S5</td><td>访后事实对账 / 记忆抽取</td><td><code>INTERACTION_MEMORY_EXTRACTION</code></td><td><code>SP-21</code></td><td>记忆抽取只产出候选，需人工确认后进入记忆库</td></tr>
+        <tr><td>S6</td><td>CRM 受控回写 / R7/R8</td><td>—（人工门后动作）</td><td>—</td><td>点线红路径；不得由 Skill 直接触发写回或审批</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>证据锚点（GITS 相对 <code>/home/szf/dev/gits-cbanking</code>）</h2>
+    <ul>
+      <li><code>docs/dd/engagement-main-chain-flow-design.md:3</code> — 经营主链</li>
+      <li><code>docs/dd/ontology-core-concepts-design.md:7-18</code> — 禁令体系</li>
+      <li><code>docs/dd/ontology-core-concepts-design.md:22-54</code> — Claim 状态机与对账</li>
+      <li><code>docs/dd/ontology-core-concepts-design.md:58-76</code> — OperatingCase</li>
+      <li><code>docs/dd/ontology-core-concepts-design.md:106-141</code> — Interaction 粒度与角色</li>
+      <li><code>docs/architecture/ONTO1-L4-注册表治理设计-DRAFT.md:23-30,49-56</code> — L4 治理对象</li>
+      <li><code>specs/CONTRACT_INDEX.yaml:35-59</code> — CTR-SEM-001/002 合同登记</li>
+      <li><code>loops/ONTO1-ontology-split/STATE.json:5-10,96-99,116-121</code> — Gate/索引/未决</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>证据锚点（KERT 相对 <code>/home/szf/dev/Leibniz-KERT</code>）</h2>
+    <ul>
+      <li><code>bank_front_ws/90_control/schema/route_policy.json:33-36</code> — 产品推荐命中规则</li>
+      <li><code>bank_front_ws/90_control/catalog/KM-CORP-RM-PRODUCT.json:10-12</code> — skillRefs / assetRefs</li>
+      <li><code>bank_front_ws/90_control/schema/activations/AC-PRODUCT-RECOMMEND-001.json:3-25</code> — 激活合同</li>
+      <li><code>src/kert/domain/route_policy.py:267-309</code> — fail-closed 解析</li>
+      <li><code>src/kert/application/skills.py:968-970,1297-1303</code> — SP-15 分派</li>
+      <li><code>src/kert/application/product_recommendation/sp15_skill.py:649-663</code> — SP-15 执行器</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>

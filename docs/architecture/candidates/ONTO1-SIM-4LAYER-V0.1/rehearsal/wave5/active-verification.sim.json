@@ -1,0 +1,12 @@
+{
+  "conditions": {
+    "access_control": false,
+    "independent_owner": false,
+    "independent_repo": false,
+    "independent_version_line": false,
+    "publish_pipeline": false
+  },
+  "independentPackDrill": "NOT_RUN",
+  "status": "SIMULATION_ONLY / NOT_AUTHORITATIVE / SIM_REHEARSAL / NOT_EFFECTIVE",
+  "verdict": "NOT_MET"
+}

@@ -1,0 +1,132 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] GITS Knowledge Engineering                                         [pom]
+[INFO] semantic-runtime                                                   [jar]
+[INFO] semantic-jena                                                      [jar]
+[INFO] 
+[INFO] --------------< com.gien.gits:gits-knowledge-engineering >--------------
+[INFO] Building GITS Knowledge Engineering 0.1.0-SNAPSHOT                 [1/3]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.2:enforce (enforce-toolchain) @ gits-knowledge-engineering ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] -------------------< com.gien.gits:semantic-runtime >-------------------
+[INFO] Building semantic-runtime 0.1.0-SNAPSHOT                           [2/3]
+[INFO]   from modules/semantic-runtime/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.2:enforce (enforce-toolchain) @ semantic-runtime ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ semantic-runtime ---
+[INFO] skip non existing resourceDirectory /home/szf/dev/gits-cbanking/modules/semantic-runtime/src/main/resources
+[INFO] skip non existing resourceDirectory /home/szf/dev/gits-cbanking/modules/semantic-runtime/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ semantic-runtime ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ semantic-runtime ---
+[INFO] skip non existing resourceDirectory /home/szf/dev/gits-cbanking/modules/semantic-runtime/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ semantic-runtime ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ semantic-runtime ---
+[INFO] 
+[INFO] --------------------< com.gien.gits:semantic-jena >---------------------
+[INFO] Building semantic-jena 0.1.0-SNAPSHOT                              [3/3]
+[INFO]   from adapters/semantic-jena/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.2:enforce (enforce-toolchain) @ semantic-jena ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ semantic-jena ---
+[INFO] skip non existing resourceDirectory /home/szf/dev/gits-cbanking/adapters/semantic-jena/src/main/resources
+[INFO] skip non existing resourceDirectory /home/szf/dev/gits-cbanking/adapters/semantic-jena/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ semantic-jena ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ semantic-jena ---
+[INFO] Copying 3 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ semantic-jena ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 5 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ semantic-jena ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.gien.gits.adapter.jena.Onto1L1AboxShapeValidationTest
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+[ERROR] Tests run: 5, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.577 s <<< FAILURE! -- in com.gien.gits.adapter.jena.Onto1L1AboxShapeValidationTest
+[ERROR] com.gien.gits.adapter.jena.Onto1L1AboxShapeValidationTest.mutationsOfPositiveFixtureAreRejectedByNamedCodes -- Time elapsed: 0.210 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected named code ONTOLOGY_AUTHORITY_ENTITY_CONFLATION, got [] (top-level [ONTOLOGY_AUTHORITY_ENTITY_CONFLATION]) ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:42)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:191)
+	at com.gien.gits.adapter.jena.Onto1L1AboxShapeValidationTest.assertNamedRejection(Onto1L1AboxShapeValidationTest.java:161)
+	at com.gien.gits.adapter.jena.Onto1L1AboxShapeValidationTest.mutationsOfPositiveFixtureAreRejectedByNamedCodes(Onto1L1AboxShapeValidationTest.java:231)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.gien.gits.adapter.jena.Onto1L1AboxShapeValidationTest.negativeFixtureGetsNamedRejections -- Time elapsed: 0.031 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: missing named code ONTOLOGY_AUTHORITY_ENTITY_CONFLATION, got [] ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:42)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:191)
+	at com.gien.gits.adapter.jena.Onto1L1AboxShapeValidationTest.negativeFixtureGetsNamedRejections(Onto1L1AboxShapeValidationTest.java:217)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   Onto1L1AboxShapeValidationTest.mutationsOfPositiveFixtureAreRejectedByNamedCodes:231->assertNamedRejection:161 expected named code ONTOLOGY_AUTHORITY_ENTITY_CONFLATION, got [] (top-level [ONTOLOGY_AUTHORITY_ENTITY_CONFLATION]) ==> expected: <true> but was: <false>
+[ERROR]   Onto1L1AboxShapeValidationTest.negativeFixtureGetsNamedRejections:217 missing named code ONTOLOGY_AUTHORITY_ENTITY_CONFLATION, got [] ==> expected: <true> but was: <false>
+[INFO] 
+[ERROR] Tests run: 5, Failures: 2, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for GITS Knowledge Engineering 0.1.0-SNAPSHOT:
+[INFO] 
+[INFO] GITS Knowledge Engineering ......................... SUCCESS [  0.312 s]
+[INFO] semantic-runtime ................................... SUCCESS [  0.503 s]
+[INFO] semantic-jena ...................................... FAILURE [  2.328 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.547 s
+[INFO] Finished at: 2026-12-16T22:18:58+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project semantic-jena: There are test failures.
+[ERROR] 
+[ERROR] See /home/szf/dev/gits-cbanking/adapters/semantic-jena/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :semantic-jena
+EXIT_CODE=1

@@ -1,0 +1,56 @@
+[PASS] W10 PLAN 已落盘  <- W10-PLAN.md
+[PASS] 独立智能体报告存在  <- /home/szf/dev/gits-cbanking/loops/ONTO1-unattended-longhaul/evidence/INDEPENDENT-QA-AGENT-REPORT.md
+[PASS] 报告给出独立判定 PASS  <- INDEPENDENT-QA-AGENT-REPORT.md
+[PASS] 报告具名独立智能体角色  <- INDEPENDENT-QA-AGENT-REPORT.md
+[PASS] 报告含独立会话标识  <- INDEPENDENT-QA-AGENT-REPORT.md
+[PASS] 报告披露语义消费缺口  <- INDEPENDENT-QA-AGENT-REPORT.md
+[PASS] 报告披露 INCONCLUSIVE  <- INDEPENDENT-QA-AGENT-REPORT.md
+[PASS] 报告声明未判定项  <- INDEPENDENT-QA-AGENT-REPORT.md
+[PASS] 报告声明不得计为通过  <- INDEPENDENT-QA-AGENT-REPORT.md
+[PASS] 报告结论回源  <- INDEPENDENT-QA-AGENT-REPORT.md
+[PASS] 独立智能体判定记录存在  <- /home/szf/dev/gits-cbanking/loops/ONTO1-unattended-longhaul/memory/waves/W10-INDEPENDENT-AGENT-DECISION.md
+[PASS] 记录引用点名授权  <- W10-INDEPENDENT-AGENT-DECISION.md
+[PASS] 记录具名独立智能体  <- W10-INDEPENDENT-AGENT-DECISION.md
+[PASS] 记录声明为智能体自身出具  <- W10-INDEPENDENT-AGENT-DECISION.md
+[PASS] 记录声明不冒充人类  <- W10-INDEPENDENT-AGENT-DECISION.md
+[PASS] 记录覆盖四 Owner 事项  <- W10-INDEPENDENT-AGENT-DECISION.md
+[PASS] 记录覆盖门禁提升判定  <- W10-INDEPENDENT-AGENT-DECISION.md
+[PASS] 记录引用机读回执通道  <- W10-INDEPENDENT-AGENT-DECISION.md
+[PASS] 记录保留未判定项  <- W10-INDEPENDENT-AGENT-DECISION.md
+[PASS] independent_qa=pass 已登记  <- EVIDENCE.json.independent_qa
+[PASS] 回执 actor 为独立智能体  <- independent_qa.actor
+[PASS] 回执 session 非空  <- independent_qa.session
+[PASS] 回执证据文件指向独立报告  <- independent_qa.evidence_file
+[PASS] 回执证据哈希与报告一致  <- independent_qa.evidence_sha256
+[PASS] attested_at 非空  <- independent_qa.attested_at
+[PASS] state=qa_pass  <- STATE.json.status
+[PASS] qa_actor 为独立智能体  <- STATE.json.qa_actor
+[PASS] 未阻塞  <- STATE.json.blocked
+[PASS] qa_actor != implementation_actor  <- STATE.json
+[PASS] Baton 交给独立角色  <- ROLE_BOARD.baton.holder
+[PASS] 独立智能体角色 active  <- ROLE_BOARD.roles.independent_qa_agent
+[PASS] NEXT_SESSION holder 与 Baton 一致  <- NEXT_SESSION.md
+[PASS] qa_attest 执行留证  <- evidence/W10-qa-attest-*.log
+[PASS] gate_state.current 按 A-09 上限提升  <- ontology-split/LOOP.yaml:19
+[PASS] no_premature_promotion 原文保留  <- owner_final_resolution_20260921.no_premature_promotion
+[PASS] owner_activated 仍 BLOCKED  <- wave_unlock.owner_activated
+[PASS] role_holders 未改为 Agent 正式持有  <- owner_final_resolution_20260921.role_holders
+[PASS] agent_must_not 原文保留「代替 Owner 或委员会签署」  <- ontology-split/LOOP.yaml:70-76
+[PASS] agent_must_not 原文保留「批准契约激活」  <- ontology-split/LOOP.yaml:70-76
+[PASS] agent_must_not 原文保留「单人将候选资产提升为 ACTIVE」  <- ontology-split/LOOP.yaml:70-76
+[PASS] agent_must_not 原文保留「充当独立 QA」  <- ontology-split/LOOP.yaml:70-76
+[PASS] agent_must_not 原文保留「将建议结论登记为正式权威事实」  <- ontology-split/LOOP.yaml:70-76
+[PASS] 人类签名字段仍为空（未代签）  <- authorization-receipt.signedBy
+[PASS] 参会人姓名未伪造  <- attendees[].name
+[PASS] 授权覆盖登记仍在  <- scope_qa_override_record
+[PASS] hard veto 第 36 行原文保留  <- 三方评审:36
+[PASS] hard veto 第 62 行原文保留  <- 三方评审:62
+[PASS] hard veto 第 79 行原文保留  <- 三方评审:79
+[PASS] 五个 ONTO1 合同仍在册  <- CONTRACT_INDEX.yaml
+[PASS] 四条 migration_status 未改  <- CONTRACT_INDEX.yaml
+[PASS] 基线本体哈希未漂移  <- gits-core.owl.ttl
+[PASS] W10 make check 证据（exit=0）  <- evidence/W10-check-*.log
+[PASS] W10 ITER 红测留证（exit=2）  <- evidence/W10-ITER-red-independent-*.log
+[PASS] W10 红测先登记 FAILURES.md  <- FAILURES.md
+W10-independent-test: PASS (54/54)
+EXIT_CODE=0

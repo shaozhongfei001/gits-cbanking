@@ -1,0 +1,85 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix simcard: <https://onto1.sim.invalid/abox/kcard/> .
+@prefix simcust: <https://onto1.sim.invalid/abox/customer/> .
+@prefix simfield: <https://onto1.sim.invalid/fields/> .
+@prefix siml1: <https://onto1.sim.invalid/l1#> .
+@prefix siml2: <https://onto1.sim.invalid/l2#> .
+@prefix siml3: <https://onto1.sim.invalid/l3#> .
+@prefix siml4: <https://onto1.sim.invalid/l4#> .
+@prefix simprod: <https://onto1.sim.invalid/abox/product/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# SIM candidate ontology. SIMULATION_ONLY / NOT_AUTHORITATIVE / SIM_DESIGN_ONLY / NOT_EFFECTIVE
+# IRI policy: PENDING:{NS-L1}#X — no authoritative root domain, no versionIRI pin.
+
+
+# SIM A-Box 载体：L2 知识卡（13 张，describesProduct 指向 L1 产品身份）
+# 本 SIM 目录的 A-Box 未包含产品关系实例；磁盘另有 30 条 SIM 已批准关系（product-relations.SIM.ttl）与 10 条未解析引用（UNRESOLVED.json），不得写成「磁盘零实例」。
+
+simcard:card_prod_cb_001 a siml2:ProductKnowledgeCard ;
+  rdfs:label "跨境人民币结算知识卡"@zh ;
+  siml2:describesProduct simprod:prod_cb_001 ;
+  simfield:sourceCard "PROD-CB-001" .
+
+simcard:card_prod_cb_002 a siml2:ProductKnowledgeCard ;
+  rdfs:label "内保外贷知识卡"@zh ;
+  siml2:describesProduct simprod:prod_cb_002 ;
+  simfield:sourceCard "PROD-CB-002" .
+
+simcard:card_prod_cm_001 a siml2:ProductKnowledgeCard ;
+  rdfs:label "现金池知识卡"@zh ;
+  siml2:describesProduct simprod:prod_cm_001 ;
+  simfield:sourceCard "PROD-CM-001" .
+
+simcard:card_prod_cm_002 a siml2:ProductKnowledgeCard ;
+  rdfs:label "资金归集知识卡"@zh ;
+  siml2:describesProduct simprod:prod_cm_002 ;
+  simfield:sourceCard "PROD-CM-002" .
+
+simcard:card_prod_cm_003 a siml2:ProductKnowledgeCard ;
+  rdfs:label "法人账户透支知识卡"@zh ;
+  siml2:describesProduct simprod:prod_cm_003 ;
+  simfield:sourceCard "PROD-CM-003" .
+
+simcard:card_prod_fin_001 a siml2:ProductKnowledgeCard ;
+  rdfs:label "流动资金贷款知识卡"@zh ;
+  siml2:describesProduct simprod:prod_fin_001 ;
+  simfield:sourceCard "PROD-FIN-001" .
+
+simcard:card_prod_fin_002 a siml2:ProductKnowledgeCard ;
+  rdfs:label "应收账款质押融资知识卡"@zh ;
+  siml2:describesProduct simprod:prod_fin_002 ;
+  simfield:sourceCard "PROD-FIN-002" .
+
+simcard:card_prod_fin_003 a siml2:ProductKnowledgeCard ;
+  rdfs:label "订单融资知识卡"@zh ;
+  siml2:describesProduct simprod:prod_fin_003 ;
+  simfield:sourceCard "PROD-FIN-003" .
+
+simcard:card_prod_ib_001 a siml2:ProductKnowledgeCard ;
+  rdfs:label "并购贷款知识卡"@zh ;
+  siml2:describesProduct simprod:prod_ib_001 ;
+  simfield:sourceCard "PROD-IB-001" .
+
+simcard:card_prod_set_001 a siml2:ProductKnowledgeCard ;
+  rdfs:label "单位结算账户知识卡"@zh ;
+  siml2:describesProduct simprod:prod_set_001 ;
+  simfield:sourceCard "PROD-SET-001" .
+
+simcard:card_prod_set_002 a siml2:ProductKnowledgeCard ;
+  rdfs:label "国内保理知识卡"@zh ;
+  siml2:describesProduct simprod:prod_set_002 ;
+  simfield:sourceCard "PROD-SET-002" .
+
+simcard:card_prod_tf_001 a siml2:ProductKnowledgeCard ;
+  rdfs:label "银行承兑汇票知识卡"@zh ;
+  siml2:describesProduct simprod:prod_tf_001 ;
+  simfield:sourceCard "PROD-TF-001" .
+
+simcard:card_prod_tf_002 a siml2:ProductKnowledgeCard ;
+  rdfs:label "国内信用证知识卡"@zh ;
+  siml2:describesProduct simprod:prod_tf_002 ;
+  simfield:sourceCard "PROD-TF-002" .

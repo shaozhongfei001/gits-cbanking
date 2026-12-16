@@ -1,0 +1,31 @@
+[PASS] Owner 连续开发决议已落盘  <- 授权文档 §8
+[PASS] scope 含 specs/  <- LOOP.yaml.scope.include
+[PASS] scope 含 docs/adr/  <- LOOP.yaml.scope.include
+[PASS] scope 含 ../Leibniz-KERT/specs/ontology/  <- LOOP.yaml.scope.include
+[PASS] 合同条目已注册  <- CONTRACT_INDEX.yaml
+[PASS] 复用 CANDIDATE 词汇  <- CTR-ONTO1-ABOX-001.status
+[PASS] 兼容级别 explicit_migration  <- compatibility
+[PASS] 权威源注册正确  <- authority_source
+[PASS] 生成目标唯一且正确  <- generated
+[PASS] JSON Schema 2020-12  <- $schema
+[PASS] 根为 object  <- type
+[PASS] A-Box 权威字段齐备  <- properties
+[PASS] 字段为 fail-closed 必填  <- required
+[PASS] 归一化制品已生成  <- /home/szf/dev/gits-cbanking/generated/ontology/l1-abox-authority.schema.json
+[PASS] 制品与权威源内容一致  <- generate 归一化
+[PASS] generated 只读位  <- generated 文件权限
+[PASS] manifest 记录新合同源哈希  <- manifest.source_hashes
+[PASS] manifest 记录新制品哈希  <- manifest.generated_hashes
+[PASS] 制品哈希与 manifest 一致  <- generated_hashes
+[PASS] generate/check 证据齐备  <- evidence/W3-*.log
+[PASS] W3 PLAN 已落盘  <- W3-PLAN.md
+[PASS] qa_actor 为空或经授权的独立智能体  <- STATE.json.qa_actor
+[PASS] QA_PASS 仅由独立智能体记录  <- EVIDENCE.json
+[PASS] 未伪造签名  <- authorization-receipt.signedBy
+[PASS] gate_state.current 为历史态或 A-09 上限  <- ontology-split/LOOP.yaml:19
+[PASS] 四条 migration_status 为 W17 授权终态  <- CONTRACT_INDEX.yaml
+[PASS] hard veto 第 36 行原文保留  <- 三方评审:36
+[PASS] hard veto 第 62 行原文保留  <- 三方评审:62
+[PASS] hard veto 第 79 行原文保留  <- 三方评审:79
+W3-contract-chain-test: PASS (29/29)
+EXIT_CODE=0

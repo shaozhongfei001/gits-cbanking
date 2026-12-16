@@ -1,0 +1,50 @@
+[PASS] W4 PLAN 已落盘  <- W4-PLAN.md
+[PASS] 合同已注册 CTR-ONTO1-ABOX-001  <- CONTRACT_INDEX.yaml
+[PASS] 合同已注册 CTR-ONTO1-LAYERS-001  <- CONTRACT_INDEX.yaml
+[PASS] 合同已注册 CTR-ONTO1-SKOS-001  <- CONTRACT_INDEX.yaml
+[PASS] 四层合同归一化目标唯一  <- generated
+[PASS] 四层合同复用 CANDIDATE  <- status
+[PASS] SKOS 合同为 turtle 且无生成目标  <- kind/generated
+[PASS] 四层发布合同源存在  <- /home/szf/dev/gits-cbanking/specs/ontology/layer-publication.schema.json
+[PASS] 四层 schema 2020-12  <- $schema
+[PASS] 四层枚举 L1~L4  <- properties.layer.enum
+[PASS] SKOS 词表源存在  <- /home/szf/dev/gits-cbanking/specs/semantic/task-type-scheme.ttl
+[PASS] 含 ConceptScheme  <- task-type-scheme.ttl
+[PASS] 含 skos:Concept  <- task-type-scheme.ttl
+[PASS] 含 inScheme 回链  <- task-type-scheme.ttl
+[PASS] Turtle 终止句点  <- task-type-scheme.ttl
+[PASS] L1 发布实例存在  <- /home/szf/dev/gits-cbanking/specs/ontology/instances/layer-L1.json
+[PASS] L1 实例层号一致  <- layer
+[PASS] L1 实例 status=CANDIDATE  <- status
+[PASS] L2 发布实例存在  <- /home/szf/dev/gits-cbanking/specs/ontology/instances/layer-L2.json
+[PASS] L2 实例层号一致  <- layer
+[PASS] L2 实例 status=CANDIDATE  <- status
+[PASS] L3 发布实例存在  <- /home/szf/dev/gits-cbanking/specs/ontology/instances/layer-L3.json
+[PASS] L3 实例层号一致  <- layer
+[PASS] L3 实例 status=CANDIDATE  <- status
+[PASS] L4 发布实例存在  <- /home/szf/dev/gits-cbanking/specs/ontology/instances/layer-L4.json
+[PASS] L4 实例层号一致  <- layer
+[PASS] L4 实例 status=CANDIDATE  <- status
+[PASS] KERT 侧权威定义已落  <- /home/szf/dev/Leibniz-KERT/specs/ontology/l1-abox-authority/L1-ABOX-AUTHORITY.json
+[PASS] KERT 侧落地说明已落  <- /home/szf/dev/Leibniz-KERT/specs/ontology/l1-abox-authority/LANDING.md
+[PASS] 权威实体与承载仓分列非同值  <- authorityEntity/hostingRepo
+[PASS] KERT 实例 status=CANDIDATE  <- status
+[PASS] KERT 实例 knowledgeState=UNKNOWN  <- knowledgeState
+[PASS] SourceIdentifier 六必填齐  <- sourceIdentifier
+[PASS] 落地说明标 NOT_EFFECTIVE  <- LANDING.md
+[PASS] ADR 已落正式路径  <- /home/szf/dev/gits-cbanking/docs/adr/ADR-ONTO1-L1-ABOX-AUTHORITY-KERT.md
+[PASS] ADR 无 AI 代签  <- ADR
+[PASS] 四层归一化制品已生成  <- /home/szf/dev/gits-cbanking/generated/ontology/layer-publication.schema.json
+[PASS] 四层制品哈希入 manifest  <- manifest.generated_hashes
+[PASS] W4 generate/check 证据齐备  <- evidence/W4-*.log
+[PASS] qa_actor 为空或经授权的独立智能体  <- STATE.json.qa_actor
+[PASS] QA_PASS 仅由独立智能体记录  <- EVIDENCE.json
+[PASS] 未伪造签名  <- authorization-receipt.signedBy
+[PASS] gate_state.current 为历史态或 A-09 上限  <- ontology-split/LOOP.yaml:19
+[PASS] 基线本体哈希未漂移  <- gits-core.owl.ttl
+[PASS] 四条 migration_status 为 W17 授权终态  <- CONTRACT_INDEX.yaml
+[PASS] hard veto 第 36 行原文保留  <- 三方评审:36
+[PASS] hard veto 第 62 行原文保留  <- 三方评审:62
+[PASS] hard veto 第 79 行原文保留  <- 三方评审:79
+W4-layered-development-test: PASS (48/48)
+EXIT_CODE=0

@@ -1,0 +1,34 @@
+{
+  "contracts": [
+    {
+      "authoritySource": "SIM:tbox/l1-public-core.sim.ttl",
+      "generated": [
+        "generated/semantic/l1.shacl.ttl"
+      ],
+      "id": "CTR-SEM-003",
+      "kind": "turtle",
+      "layer": "L1"
+    },
+    {
+      "authoritySource": "SIM:tbox/l2-kert-metamodel.sim.ttl",
+      "generated": [
+        "generated/semantic/l2.shacl.ttl"
+      ],
+      "id": "CTR-SEM-004",
+      "kind": "turtle",
+      "layer": "L2"
+    },
+    {
+      "authoritySource": "SIM:l4/",
+      "generated": [
+        "generated/registry/tasktype-scheme.ttl"
+      ],
+      "id": "CTR-SEM-005",
+      "kind": "json_schema+skos",
+      "layer": "L4"
+    }
+  ],
+  "originalRegistryUntouched": "specs/CONTRACT_INDEX.yaml",
+  "registry": "CANDIDATE_DRAFT_NOT_REGISTERED",
+  "status": "SIMULATION_ONLY / NOT_AUTHORITATIVE / SIM_REHEARSAL / NOT_EFFECTIVE"
+}

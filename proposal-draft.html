@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>华东精工装备集团有限公司综合金融服务建议书 · 非正式草稿</title>
+<style>
+:root {
+  --ink: #0E2239;
+  --blue: #1F4FD8;
+  --green: #167A6B;
+  --brass: #B4772A;
+  --slate: #6B7787;
+  --faint: #9AA7B4;
+  --paper: #FFFFFF;
+  --desk: #EDF1F4;
+  --line: #DCE4EA;
+  --wash: #F5F8FA;
+  --display: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  --body: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+.layout { display: grid; grid-template-columns: 268px minmax(0, 1fr); align-items: start; }
+
+/* ── 侧栏：档案索引 ── */
+.rail {
+  position: sticky; top: 0; align-self: start;
+  height: 100vh; overflow-y: auto;
+  background: var(--ink); color: #E8EEF4;
+  padding: 30px 22px 26px;
+  display: flex; flex-direction: column; gap: 26px;
+}
+.rail-brand { display: flex; flex-direction: column; gap: 7px; }
+.rail-brand .mark {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .22em;
+  color: #8FA5BD; text-transform: uppercase;
+}
+.rail-brand .name { font-family: var(--display); font-size: 20px; line-height: 1.35; color: #FFF; }
+.rail-brand .sub { font-size: 11.5px; color: #9FB2C6; line-height: 1.6; }
+.rail-status {
+  border: 1px solid rgba(180,119,42,.55);
+  background: rgba(180,119,42,.12);
+  border-radius: 4px; padding: 11px 12px;
+  display: flex; flex-direction: column; gap: 5px;
+}
+.rail-status .st { font-size: 12.5px; font-weight: 700; color: #E8BC79; letter-spacing: .04em; }
+.rail-status .sd { font-size: 11px; color: #B9C7D6; line-height: 1.55; }
+.rail-label {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .18em;
+  color: #7E94AC; text-transform: uppercase; margin-bottom: 12px;
+}
+.toc { display: flex; flex-direction: column; gap: 2px; }
+.toc a {
+  display: grid; grid-template-columns: 40px minmax(0,1fr); gap: 4px 10px;
+  padding: 8px 9px; border-radius: 4px; text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: background .18s ease, border-color .18s ease;
+  animation: rise .32s both;
+}
+.toc a:nth-child(1) { animation-delay: .02s; }
+.toc a:nth-child(2) { animation-delay: .04s; }
+.toc a:nth-child(3) { animation-delay: .06s; }
+.toc a:nth-child(4) { animation-delay: .08s; }
+.toc a:nth-child(5) { animation-delay: .10s; }
+.toc a:nth-child(6) { animation-delay: .12s; }
+.toc a:nth-child(7) { animation-delay: .14s; }
+.toc a:nth-child(8) { animation-delay: .16s; }
+.toc a:hover { background: rgba(255,255,255,.07); border-left-color: var(--brass); }
+.toc-code { font-family: var(--mono); font-size: 11px; color: #8FA5BD; padding-top: 2px; }
+.toc-title { font-size: 12.5px; line-height: 1.5; color: #E8EEF4; }
+.toc a .evidence-mini { grid-column: 2; margin-top: 2px; }
+.rail-foot { margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); }
+.rail-foot dl { margin: 0; display: grid; grid-template-columns: 64px 1fr; gap: 6px 8px; }
+.rail-foot dt { font-size: 10.5px; color: #7E94AC; }
+.rail-foot dd { margin: 0; font-family: var(--mono); font-size: 10.5px; color: #C8D6E2; word-break: break-all; }
+
+/* ── 主区：一张纸 ── */
+.main { padding: 34px 44px 90px; min-width: 0; }
+.sheet {
+  max-width: 980px; margin: 0 auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--blue);
+  box-shadow: 0 10px 36px rgba(14,34,57,.07);
+  animation: rise .55s both;
+}
+.masthead { padding: 44px 54px 0; }
+.eyebrow {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .2em;
+  color: var(--blue); text-transform: uppercase; margin: 0 0 18px;
+}
+.masthead h1 {
+  margin: 0; font-family: var(--display); font-weight: 600;
+  font-size: clamp(26px, 3vw, 38px); line-height: 1.35;
+  letter-spacing: .01em; color: var(--ink); text-wrap: balance;
+}
+.masthead .doc-meta {
+  margin: 18px 0 0; font-family: var(--mono); font-size: 11.5px;
+  color: var(--slate); line-height: 1.8;
+}
+.notice {
+  margin: 28px 0 0; padding: 13px 16px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+  background: #FBF4E9; border-left: 3px solid var(--brass);
+  font-size: 12.5px; color: #6C4A17; line-height: 1.6;
+}
+.notice .chip {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em;
+  padding: 2px 7px; border: 1px solid rgba(180,119,42,.5); border-radius: 3px;
+  color: #8A5C1C; white-space: nowrap;
+}
+.meta-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 1px; background: var(--line);
+  border: 1px solid var(--line); margin: 26px 0 0;
+}
+.meta-grid .cell { background: var(--paper); padding: 12px 15px; min-width: 0; }
+.meta-grid .k { display: block; font-size: 10.5px; color: var(--slate); letter-spacing: .06em; }
+.meta-grid .v {
+  display: block; margin-top: 3px; font-family: var(--mono);
+  font-size: 12px; color: var(--ink); word-break: break-all;
+}
+.meta-grid .v.good { color: var(--green); }
+.meta-grid .v.warn { color: var(--brass); }
+.overview { padding: 0 54px 34px; }
+.overview-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px;
+  margin: 32px 0 10px;
+}
+.overview-head h2 { margin: 0; font-family: var(--display); font-size: 19px; font-weight: 600; }
+.overview-head .note { font-size: 11.5px; color: var(--slate); }
+
+/* ── 证据刻度：本页签名元素 ── */
+.evidence-bar { display: flex; gap: 2px; height: 11px; border-radius: 2px; overflow: hidden; }
+.evidence-mini { display: flex; gap: 1px; height: 4px; border-radius: 2px; overflow: hidden; }
+.seg { min-width: 2px; }
+.seg-F { background: var(--green); }
+.seg-C { background: var(--blue); }
+.seg-H { background: var(--brass); }
+.seg-P { background: var(--ink); }
+.seg-B { background: #C7D2DC; }
+.seg-A { background: #7E5AA8; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 9px; }
+.lg { font-family: var(--mono); font-size: 10.5px; color: var(--slate); }
+.lg b { color: var(--ink); font-weight: 700; }
+.lg .dot { display: inline-block; width: 7px; height: 7px; border-radius: 1px; margin-right: 5px; }
+.dot-F { background: var(--green); }
+.dot-C { background: var(--blue); }
+.dot-H { background: var(--brass); }
+.dot-P { background: var(--ink); }
+.dot-B { background: #C7D2DC; }
+.dot-A { background: #7E5AA8; }
+
+/* ── 章节 ── */
+.chapters { border-top: 1px solid var(--line); }
+.chapter { padding: 38px 54px 42px; border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+.chapter:target { box-shadow: inset 4px 0 0 var(--brass); background: #FFFDF8; }
+.chapter-head { display: grid; grid-template-columns: 62px minmax(0,1fr) auto; gap: 16px; align-items: start; }
+.chapter-code {
+  font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--blue);
+  padding-top: 8px; letter-spacing: .04em;
+}
+.chapter-head .seq {
+  margin: 0 0 4px; font-family: var(--mono); font-size: 10px;
+  letter-spacing: .16em; color: var(--faint);
+}
+.chapter-head h2 {
+  margin: 0; font-family: var(--display); font-size: clamp(21px, 2.3vw, 27px);
+  font-weight: 600; line-height: 1.4; color: var(--ink);
+}
+.chapter-counts { text-align: right; font-family: var(--mono); font-size: 10.5px; color: var(--slate); line-height: 1.9; white-space: nowrap; padding-top: 6px; }
+.chapter-counts b { color: var(--ink); }
+.chapter .evidence-bar { margin: 20px 0 0; }
+.chapter .legend { margin-bottom: 26px; }
+.chapter-body { max-width: 780px; }
+h3.subhead {
+  margin: 30px 0 12px; font-size: 16.5px; font-weight: 700; color: var(--ink);
+  padding-left: 11px; border-left: 3px solid var(--blue); line-height: 1.5;
+}
+h4.subhead {
+  margin: 26px 0 10px; font-size: 14px; font-weight: 700; color: var(--ink);
+  padding-left: 10px; border-left: 2px solid var(--brass); line-height: 1.5;
+}
+.para { margin: 0 0 14px; line-height: 1.95; color: #22354A; }
+.para strong, .doc-list strong { color: var(--ink); font-weight: 700; }
+.src { font-size: .86em; color: var(--slate); }
+code { font-family: var(--mono); font-size: .88em; background: var(--wash); padding: 1px 4px; border-radius: 3px; }
+.lab { font-family: var(--mono); font-size: .86em; font-weight: 700; }
+.lab-F { color: var(--green); }
+.lab-C { color: var(--blue); }
+.lab-H { color: var(--brass); }
+.lab-P { color: var(--ink); }
+.lab-B { color: var(--slate); }
+.lab-A { color: #7E5AA8; }
+.doc-list { margin: 0 0 16px; padding-left: 22px; }
+.doc-list li { margin-bottom: 7px; line-height: 1.9; color: #22354A; }
+.doc-list li::marker { color: var(--blue); font-family: var(--mono); font-size: .9em; }
+.table-wrap { overflow-x: auto; margin: 18px 0 22px; }
+.doc-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 520px; }
+.doc-table th, .doc-table td {
+  padding: 9px 11px; text-align: left; vertical-align: top;
+  border-bottom: 1px solid var(--line); line-height: 1.65;
+}
+.doc-table thead th {
+  background: var(--wash); font-weight: 700; color: var(--ink);
+  border-bottom: 1.5px solid #C3D0DB; white-space: nowrap;
+}
+.doc-table tbody tr:hover { background: #FAFCFD; }
+details.chapter-unknowns {
+  margin-top: 28px; border: 1px solid rgba(180,119,42,.35);
+  background: #FFFCF6; border-radius: 4px;
+}
+details.chapter-unknowns summary {
+  cursor: pointer; padding: 11px 14px; font-size: 12.5px; font-weight: 700; color: #8A5C1C;
+  list-style: none;
+}
+details.chapter-unknowns summary::-webkit-details-marker { display: none; }
+details.chapter-unknowns summary::before { content: "+ "; font-family: var(--mono); }
+details.chapter-unknowns[open] summary::before { content: "\2212 "; }
+.unknown-list { margin: 0; padding: 0 14px 14px 30px; }
+.unknown-list li { margin-bottom: 11px; font-size: 12.5px; line-height: 1.75; color: #3C4D5E; }
+.unknown-list .uid { font-family: var(--mono); font-size: 10.5px; color: var(--brass); margin-right: 7px; }
+.unknown-list .act { display: block; margin-top: 2px; color: var(--slate); font-size: 11.5px; }
+
+/* ── 附录 ── */
+.annex { padding: 40px 54px 46px; background: var(--wash); }
+.annex h2 { margin: 0 0 6px; font-family: var(--display); font-size: 23px; font-weight: 600; }
+.annex .annex-note { margin: 0 0 26px; font-size: 11.5px; color: var(--slate); }
+.annex h3 {
+  margin: 30px 0 12px; font-size: 14px; font-weight: 700;
+  font-family: var(--mono); letter-spacing: .04em; color: var(--ink);
+}
+.gate-track { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 8px; margin: 0 0 14px; }
+.gate {
+  background: var(--paper); border: 1px solid var(--line); border-top: 3px solid #C7D2DC;
+  padding: 11px 10px; border-radius: 3px;
+}
+.gate.passed { border-top-color: var(--green); }
+.gate.blocked { border-top-color: var(--brass); background: #FFFBF3; }
+.gate .gid { font-family: var(--mono); font-size: 12px; font-weight: 700; }
+.gate .gname { display: block; font-size: 11.5px; color: var(--slate); margin: 2px 0 5px; }
+.gate .gstate { font-family: var(--mono); font-size: 10px; letter-spacing: .05em; }
+.gate.passed .gstate { color: var(--green); }
+.gate.blocked .gstate { color: var(--brass); }
+.gate.pending .gstate { color: var(--faint); }
+.gate-check { font-size: 11.5px; color: #3C4D5E; line-height: 1.8; margin: 0 0 16px; padding-left: 12px; border-left: 2px solid var(--brass); }
+.release-card {
+  background: var(--paper); border: 1px solid var(--line);
+  padding: 18px 20px; margin-bottom: 8px;
+}
+.release-card .row { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.release-card .row span { display: block; font-size: 11px; color: var(--slate); }
+.release-card .row b { display: block; margin-top: 3px; color: var(--ink); font-family: var(--mono); font-size: 12.5px; font-weight: 700; }
+.release-card .note { margin: 12px 0 0; font-size: 12px; color: #3C4D5E; line-height: 1.8; }
+.annex details {
+  background: var(--paper); border: 1px solid var(--line);
+  border-radius: 3px; margin-bottom: 8px;
+}
+.annex details > summary {
+  cursor: pointer; padding: 11px 14px; font-size: 12.5px;
+  font-weight: 700; color: var(--ink); list-style: none;
+}
+.annex details > summary::-webkit-details-marker { display: none; }
+.annex details > summary::before { content: "+ "; font-family: var(--mono); color: var(--blue); }
+.annex details[open] > summary::before { content: "\2212 "; }
+.annex details .inside { padding: 0 14px 14px; }
+.annex details h4 {
+  margin: 14px 0 8px; font-family: var(--mono); font-size: 11px;
+  color: var(--blue); letter-spacing: .08em;
+}
+.cite-list, .plain-list { margin: 0; padding: 0; list-style: none; }
+.cite-list li {
+  display: grid; grid-template-columns: 74px minmax(0,1fr); gap: 3px 10px;
+  padding: 9px 0; border-bottom: 1px dashed var(--line);
+  font-size: 12px; line-height: 1.7;
+}
+.cite-list li:last-child { border-bottom: 0; }
+.cite-list .cid { font-family: var(--mono); font-size: 10.5px; color: var(--faint); }
+.cite-list .claim { color: var(--ink); }
+.cite-list .cmeta { grid-column: 2; font-family: var(--mono); font-size: 10.5px; color: var(--slate); }
+.plain-list li { padding: 7px 0; font-size: 12px; line-height: 1.75; color: #3C4D5E; border-bottom: 1px dashed var(--line); }
+.plain-list li:last-child { border-bottom: 0; }
+.plain-list li.filter-note { white-space: pre-wrap; }
+
+/* ── 页脚 ── */
+.sheet-foot {
+  padding: 24px 54px 30px; border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between;
+  font-size: 11px; color: var(--slate); line-height: 1.75;
+}
+.sheet-foot .mono { font-family: var(--mono); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: 1fr; }
+  .rail { position: static; height: auto; padding: 22px 26px; gap: 16px; }
+  .toc { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 4px 10px; }
+  .toc a { grid-template-columns: 38px minmax(0,1fr); min-height: 62px; align-content: start; }
+  .toc a .evidence-mini { align-self: end; }
+  .rail-foot { margin-top: 0; }
+  .main { padding: 26px 22px 64px; }
+}
+@media (max-width: 720px) {
+  .rail { padding: 18px; gap: 11px; }
+  .rail-brand .name { font-size: 17px; }
+  .rail-status { padding: 9px 11px; }
+  .rail-label { margin-bottom: 8px; }
+  .toc { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .toc a { padding: 6px 7px; }
+  .toc-title { font-size: 12px; }
+  .rail-foot { padding-top: 12px; }
+  .masthead, .overview, .chapter, .annex, .sheet-foot { padding-left: 22px; padding-right: 22px; }
+  .meta-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .chapter-head { grid-template-columns: 46px minmax(0,1fr); gap: 10px; }
+  .chapter-counts { grid-column: 2; text-align: left; padding-top: 0; }
+  .gate-track { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .release-card .row { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .cite-list li { grid-template-columns: 1fr; }
+  .cite-list .cmeta { grid-column: 1; }
+  body { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  :root { --desk: #FFF; }
+  body { background: #FFF; font-size: 10.5pt; }
+  .rail { display: none; }
+  .layout { display: block; }
+  .main { padding: 0; }
+  .sheet { max-width: none; border: 0; box-shadow: none; }
+  .masthead, .overview, .chapter, .annex, .sheet-foot { padding-left: 0; padding-right: 0; }
+  .chapter { break-inside: auto; }
+  .chapter-head, .doc-table, details { break-inside: avoid; }
+  .notice, .gate.blocked { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { animation: none; }
+  @page { margin: 16mm; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="rail" aria-label="文档索引">
+<div class="rail-brand"><span class="mark">GITS / PROPOSAL DESK</span><span class="name">综合金融服务建议书</span><span class="sub">KERT SP-20 生成 · 静态导出</span></div>
+<div class="rail-status"><span class="st">非正式草稿 · C2 降级</span><span class="sd">仅供人工审阅；G1 BLOCKED，对客版未放行。</span></div>
+<nav aria-label="章节目录"><div class="rail-label">Contents / 8 chapters</div><div class="toc">
+<a href="#ch01"><span class="toc-code">CH01</span><span class="toc-title">企业概况与经营现状</span><div class="evidence-mini" role="img" aria-label="引用事实标签分布"><span class="seg seg-F" style="flex:9" title="F 9"></span><span class="seg seg-C" style="flex:2" title="C 2"></span></div></a>
+<a href="#ch02"><span class="toc-code">CH02</span><span class="toc-title">行业与竞争分析</span><div class="evidence-mini" role="img" aria-label="引用事实标签分布"><span class="seg seg-F" style="flex:2" title="F 2"></span><span class="seg seg-C" style="flex:1" title="C 1"></span><span class="seg seg-H" style="flex:11" title="H 11"></span><span class="seg seg-B" style="flex:1" title="B 1"></span></div></a>
+<a href="#ch03"><span class="toc-code">CH03</span><span class="toc-title">财务状况与经营能力分析</span><div class="evidence-mini" role="img" aria-label="引用事实标签分布"><span class="seg seg-F" style="flex:4" title="F 4"></span><span class="seg seg-C" style="flex:2" title="C 2"></span><span class="seg seg-P" style="flex:1" title="P 1"></span></div></a>
+<a href="#ch04"><span class="toc-code">CH04</span><span class="toc-title">风险分析与预警</span><div class="evidence-mini" role="img" aria-label="引用事实标签分布"><span class="seg seg-F" style="flex:4" title="F 4"></span><span class="seg seg-C" style="flex:9" title="C 9"></span><span class="seg seg-H" style="flex:10" title="H 10"></span><span class="seg seg-P" style="flex:1" title="P 1"></span></div></a>
+<a href="#ch05"><span class="toc-code">CH05</span><span class="toc-title">客户需求识别与优先级排序</span><div class="evidence-mini" role="img" aria-label="引用事实标签分布"><span class="seg seg-F" style="flex:4" title="F 4"></span><span class="seg seg-C" style="flex:5" title="C 5"></span><span class="seg seg-H" style="flex:2" title="H 2"></span><span class="seg seg-P" style="flex:3" title="P 3"></span></div></a>
+<a href="#ch06"><span class="toc-code">CH06</span><span class="toc-title">服务方案设计</span><div class="evidence-mini" role="img" aria-label="引用事实标签分布"><span class="seg seg-F" style="flex:4" title="F 4"></span><span class="seg seg-C" style="flex:4" title="C 4"></span><span class="seg seg-H" style="flex:2" title="H 2"></span><span class="seg seg-P" style="flex:2" title="P 2"></span></div></a>
+<a href="#ch07"><span class="toc-code">CH07</span><span class="toc-title">产品推荐与适配</span><div class="evidence-mini" role="img" aria-label="引用事实标签分布"><span class="seg seg-F" style="flex:2" title="F 2"></span><span class="seg seg-C" style="flex:9" title="C 9"></span><span class="seg seg-P" style="flex:1" title="P 1"></span></div></a>
+<a href="#ch08"><span class="toc-code">CH08</span><span class="toc-title">实施路径</span><div class="evidence-mini" role="img" aria-label="引用事实标签分布"><span class="seg seg-F" style="flex:3" title="F 3"></span><span class="seg seg-C" style="flex:1" title="C 1"></span><span class="seg seg-H" style="flex:3" title="H 3"></span><span class="seg seg-P" style="flex:5" title="P 5"></span></div></a>
+</div></nav>
+<div class="rail-foot"><dl><dt>runId</dt><dd>RUN-PROPOSAL-20261209074508</dd><dt>generated</dt><dd>2026-12-09T07:45:40Z</dd><dt>source</dt><dd>SP-20 / 1.0.0</dd></dl></div>
+</aside>
+<main class="main"><article class="sheet">
+<header class="masthead">
+<p class="eyebrow">KERT SP-20 · 服务建议书 · 内部草稿</p>
+<h1>华东精工装备集团有限公司综合金融服务建议书</h1>
+<p class="doc-meta">类型：INITIAL ｜ 阶段：FIRST_CONTACT ｜ runId：RUN-PROPOSAL-20261209074508</p>
+<div class="notice"><span class="chip">INFORMAL DRAFT</span><span>非正式草稿 · 仅供人工审阅；正式保存需建议书工厂合同批准后由独立 Loop 启用。</span><span class="chip">C2 降级</span></div>
+<div class="meta-grid">
+<div class="cell"><span class="k">生成时间 / UTC</span><span class="v ">2026-12-09T07:45:40Z</span></div>
+<div class="cell"><span class="k">生成技能 / 版本</span><span class="v ">SP-20 · 1.0.0</span></div>
+<div class="cell"><span class="k">回包状态</span><span class="v good">SUCCESS</span></div>
+<div class="cell"><span class="k">当前闸门</span><span class="v warn">G1 · BLOCKED</span></div>
+<div class="cell"><span class="k">已通过闸门</span><span class="v ">G0</span></div>
+<div class="cell"><span class="k">对客版可放行</span><span class="v warn">false</span></div>
+</div></header>
+<section class="overview" aria-label="证据刻度总览">
+<div class="overview-head"><h2>证据刻度</h2><span class="note">按回包 citations.factLabel 统计 · 共 107 条引用</span></div>
+<div class="evidence-bar" role="img" aria-label="引用事实标签分布"><span class="seg seg-F" style="flex:32" title="F 32"></span><span class="seg seg-C" style="flex:33" title="C 33"></span><span class="seg seg-H" style="flex:28" title="H 28"></span><span class="seg seg-P" style="flex:13" title="P 13"></span><span class="seg seg-B" style="flex:1" title="B 1"></span></div>
+<div class="legend"><span class="lg"><i class="dot dot-F"></i>F <b>32</b></span><span class="lg"><i class="dot dot-C"></i>C <b>33</b></span><span class="lg"><i class="dot dot-H"></i>H <b>28</b></span><span class="lg"><i class="dot dot-P"></i>P <b>13</b></span><span class="lg"><i class="dot dot-B"></i>B <b>1</b></span></div>
+</section>
+<div class="chapters">
+<section class="chapter" id="ch01" aria-labelledby="h-ch01">
+<div class="chapter-head">
+<div class="chapter-code">CH01</div>
+<div><p class="seq">CHAPTER 1 / 8</p><h2 id="h-ch01">第一章 企业概况与经营现状</h2></div>
+<div class="chapter-counts"><b>11</b> 条引用<br><b>6</b> 项待确认</div>
+</div>
+<div class="evidence-bar" role="img" aria-label="引用事实标签分布"><span class="seg seg-F" style="flex:9" title="F 9"></span><span class="seg seg-C" style="flex:2" title="C 2"></span></div>
+<div class="legend"><span class="lg"><i class="dot dot-F"></i>F <b>9</b></span><span class="lg"><i class="dot dot-C"></i>C <b>2</b></span></div>
+<div class="chapter-body"><h3 class="subhead">1.1 基本信息</h3>
+<p class="para">华东精工装备集团有限公司（客户编号：CUST-CORP-0001）为制造业企业，成立于2005年3月15日，注册资本5亿元人民币，注册地址位于浙江省杭州市。公司经营范围涵盖精密加工、智能装备与自动化产线三大板块。<span class="src">（F，来源：enterpriseData.basicInfo，2025-01-01）</span></p>
+<h3 class="subhead">1.2 股权结构</h3>
+<p class="para">本次输入的企业数据中未包含股东构成、持股比例、实际控制人等股权结构信息，暂无法就股权结构作出有依据的陈述，相关事项列入本章未知项。<span class="src">（F，来源：enterpriseData.basicInfo，2025-01-01）</span></p>
+<h3 class="subhead">1.3 主营业务</h3>
+<p class="para">根据工商登记的经营范围，公司主营业务包括精密加工、智能装备、自动化产线三类业务方向，属于制造业范畴。<span class="src">（F，来源：enterpriseData.basicInfo，2025-01-01）</span></p>
+<p class="para">从业务组合看，精密加工偏向基础制造能力，智能装备与自动化产线偏向系统集成与成套交付，三者构成从零部件加工到整线交付的链条式布局。<span class="src">（C，来源：enterpriseData.basicInfo，2025-01-01）</span></p>
+<h3 class="subhead">1.4 经营现状</h3>
+<p class="para"><strong>授信使用情况。</strong> 公司已获批授信总额1.5亿元人民币，已使用1亿元，授信使用率约66.7%，尚余5000万元未使用额度。<span class="src">（F，来源：enterpriseData.basicInfo.creditFacility，2025-01-01）</span></p>
+<p class="para"><strong>交易规模。</strong> 月均交易量为2.8亿元人民币。<span class="src">（F，来源：enterpriseData.basicInfo.transactionSummary，2025-01-01）</span></p>
+<p class="para"><strong>经营评价。</strong> 授信使用率处于中等偏上水平，结合月均2.8亿元的交易体量，反映公司日常经营对银行融资与结算服务存在较稳定的依赖；剩余5000万元授信空间可作为后续业务拓展的缓冲。<span class="src">（C，来源：enterpriseData.basicInfo.creditFacility、transactionSummary，2025-01-01）</span></p>
+<h3 class="subhead">1.5 本章小结</h3>
+<p class="para">公司成立时间较早、注册资本规模较大，业务覆盖精密加工至自动化产线，具备一定的制造与集成能力；授信已使用三分之二，交易活跃度较高。但股权结构、财务明细及近期经营动态等关键信息在本次数据中缺失，需在后续章节补充核实。</p></div>
+<details class="chapter-unknowns"><summary>本章待确认项 · 6</summary>
+<ol class="unknown-list">
+<li><span class="uid">UNK-0001</span>股权结构：股东构成、持股比例、实际控制人及是否存在国有/外资成分。<span class="act">建议：调取工商登记信息、公司章程及最新股东名册，或通过企业征信报告获取。</span></li>
+<li><span class="uid">UNK-0002</span>财务明细：营业收入、净利润、资产负债率、现金流等财务指标（financialSummary 为空）。<span class="act">建议：索取近三年经审计财务报表及最近一期财务数据，或调取征信报告中的财务信息。</span></li>
+<li><span class="uid">UNK-0003</span>近期经营动态：重大合同、产能变化、投资扩产、人事变动等新闻事件（newsEvents 为空）。<span class="act">建议：检索公开新闻、行业媒体及企业官网公告，补充近12个月事件清单。</span></li>
+<li><span class="uid">UNK-0004</span>监管与合规变化：行业监管政策、环保与安全生产合规情况（regulatoryChanges 为空）。<span class="act">建议：查询行业主管部门政策文件及企业合规记录。</span></li>
+<li><span class="uid">UNK-0005</span>客户交互历史与既有合作记录（interactionHistory、interactionMemory 为空）。<span class="act">建议：从客户关系管理系统调取历史拜访、授信申请与贷后记录。</span></li>
+<li><span class="uid">UNK-0006</span>行业对标信息：制造业细分领域景气度与同业对比数据（industryReports 为空）。<span class="act">建议：获取行业研究报告或行业协会统计数据。</span></li>
+</ol></details>
+</section>
+<section class="chapter" id="ch02" aria-labelledby="h-ch02">
+<div class="chapter-head">
+<div class="chapter-code">CH02</div>
+<div><p class="seq">CHAPTER 2 / 8</p><h2 id="h-ch02">第二章 行业与竞争分析</h2></div>
+<div class="chapter-counts"><b>15</b> 条引用<br><b>7</b> 项待确认</div>
+</div>
+<div class="evidence-bar" role="img" aria-label="引用事实标签分布"><span class="seg seg-F" style="flex:2" title="F 2"></span><span class="seg seg-C" style="flex:1" title="C 1"></span><span class="seg seg-H" style="flex:11" title="H 11"></span><span class="seg seg-B" style="flex:1" title="B 1"></span></div>
+<div class="legend"><span class="lg"><i class="dot dot-F"></i>F <b>2</b></span><span class="lg"><i class="dot dot-C"></i>C <b>1</b></span><span class="lg"><i class="dot dot-H"></i>H <b>11</b></span><span class="lg"><i class="dot dot-B"></i>B <b>1</b></span></div>
+<div class="chapter-body"><h3 class="subhead">2.1 行业定位与产业链位置</h3>
+<p class="para">华东精工装备集团有限公司（以下简称"公司"）所属行业为制造业（行业代码 MANUFACTURING），业务范围涵盖精密加工、智能装备与自动化产线<span class="src">（来源：客户基础信息，2024-01-01）</span>。按制造业分析框架的八维视角，公司处于装备制造环节，位于原材料（钢材、能源）供应与下游制造企业（如汽车、电子、新能源等）之间，属于典型的中间装备供应商<span class="src">（来源：ASSET-KNOW-INDUSTRY-ANALYSIS，2024-01-01，标签 H）</span>。该定位意味着公司同时承受上游原材料价格波动与下游资本开支周期的双重影响<span class="src">（来源：ASSET-KNOW-INDUSTRY-ANALYSIS，2024-01-01，标签 H）</span>。</p>
+<h3 class="subhead">2.2 需求景气度</h3>
+<p class="para">装备制造业需求与下游制造业固定资产投资高度相关。基于行业框架判断，公司下游需求景气度取决于汽车、电子、新能源等主要客户行业的资本开支节奏，当前缺乏公开统计数据支撑具体景气水平<span class="src">（来源：ASSET-KNOW-INDUSTRY-ANALYSIS，2024-01-01，标签 H）</span>。公司月均交易流水约 2.8 亿元<span class="src">（来源：客户交易汇总，2024-01-01，标签 B）</span>，可作为经营活跃度的间接观察指标，但不足以单独推断行业景气。</p>
+<h3 class="subhead">2.3 供给格局与竞争格局</h3>
+<p class="para">精密加工与智能装备行业进入壁垒中等，竞争主体包括大型装备集团、区域性专精特新企业及外资厂商<span class="src">（来源：ASSET-KNOW-INDUSTRY-ANALYSIS，2024-01-01，标签 H）</span>。公司注册于浙江省杭州市，注册资本 5 亿元，成立于 2005 年<span class="src">（来源：客户基础信息，2024-01-01，标签 F）</span>，在长三角区域具备一定规模基础，但具体市场份额、主要竞争对手名单及竞争位次缺乏数据支撑<span class="src">（来源：ASSET-KNOW-INDUSTRY-ANALYSIS，2024-01-01，标签 H）</span>。</p>
+<h3 class="subhead">2.4 政策环境与技术演进</h3>
+<p class="para">制造业受产业升级、智能制造及绿色制造等政策方向影响<span class="src">（来源：ASSET-KNOW-INDUSTRY-ANALYSIS，2024-01-01，标签 H）</span>。技术演进方面，自动化产线向柔性化、数字化方向升级，公司业务范围中的"智能装备、自动化产线"与该趋势方向一致<span class="src">（来源：客户基础信息，2024-01-01，标签 H）</span>。具体政策文件与监管变化本次未提供<span class="src">（来源：输入上下文，2024-01-01，标签 H）</span>。</p>
+<h3 class="subhead">2.5 替代威胁与经营趋势</h3>
+<p class="para">装备制造领域替代威胁主要来自技术路线更替与客户自建产能<span class="src">（来源：ASSET-KNOW-INDUSTRY-ANALYSIS，2024-01-01，标签 H）</span>。经营趋势上，需重点关注产能利用率、订单能见度、钢材与能源价格、库存周转及出口占比五项关键指标<span class="src">（来源：ASSET-KNOW-INDUSTRY-ANALYSIS，2024-01-01，标签 H）</span>；本次输入未提供上述指标数据，相关趋势判断列为待核实项。</p>
+<h3 class="subhead">2.6 客户行业地位小结</h3>
+<p class="para">综合判断：公司为长三角区域精密加工与智能装备领域的中型制造企业，具备一定资本规模与经营活跃度<span class="src">（来源：客户基础信息及交易汇总，2024-01-01，标签 C）</span>。其行业排名、市场份额及核心客户结构尚待补充数据后确认<span class="src">（来源：ASSET-KNOW-INDUSTRY-ANALYSIS，2024-01-01，标签 H）</span>。</p></div>
+<details class="chapter-unknowns"><summary>本章待确认项 · 7</summary>
+<ol class="unknown-list">
+<li><span class="uid">UNK-0007</span>公司具体市场份额与行业排名<span class="act">建议：获取第三方行业报告或行业协会统计数据</span></li>
+<li><span class="uid">UNK-0008</span>主要竞争对手名单及竞争位次<span class="act">建议：收集同业上市公司年报、行业名录及客户访谈信息</span></li>
+<li><span class="uid">UNK-0009</span>产能利用率、订单能见度、库存周转、出口占比等关键经营指标<span class="act">建议：向客户索取近三年经营数据或现场尽调获取</span></li>
+<li><span class="uid">UNK-0010</span>钢材、能源等原材料价格走势数据<span class="act">建议：接入大宗商品价格数据源（如钢材价格指数、能源价格指数）</span></li>
+<li><span class="uid">UNK-0011</span>下游行业（汽车、电子、新能源）资本开支景气数据<span class="act">建议：获取下游行业研究报告及固定资产投资统计数据</span></li>
+<li><span class="uid">UNK-0012</span>具体政策文件与监管变化清单<span class="act">建议：检索工信部、发改委及浙江省相关产业政策文件</span></li>
+<li><span class="uid">UNK-0013</span>核心客户结构及集中度<span class="act">建议：向客户索取客户名单及销售占比数据</span></li>
+</ol></details>
+</section>
+<section class="chapter" id="ch03" aria-labelledby="h-ch03">
+<div class="chapter-head">
+<div class="chapter-code">CH03</div>
+<div><p class="seq">CHAPTER 3 / 8</p><h2 id="h-ch03">第三章 财务状况与经营能力分析</h2></div>
+<div class="chapter-counts"><b>7</b> 条引用<br><b>5</b> 项待确认</div>
+</div>
+<div class="evidence-bar" role="img" aria-label="引用事实标签分布"><span class="seg seg-F" style="flex:4" title="F 4"></span><span class="seg seg-C" style="flex:2" title="C 2"></span><span class="seg seg-P" style="flex:1" title="P 1"></span></div>
+<div class="legend"><span class="lg"><i class="dot dot-F"></i>F <b>4</b></span><span class="lg"><i class="dot dot-C"></i>C <b>2</b></span><span class="lg"><i class="dot dot-P"></i>P <b>1</b></span></div>
+<div class="chapter-body"><h3 class="subhead">3.1 数据可得性说明</h3>
+<p class="para">本章分析依据财务分析框架（ASSET-KNOW-FINANCIAL-ANALYSIS）规定的比率口径与五个分析维度展开。经核查，本次输入中 <code>financialSummary</code> 字段为空值，未提供营收、营业成本、净利润、流动资产、流动负债、总资产、总负债及经营现金流等基础财务数据。因此，毛利率、净利率、流动比率、资产负债率、经营现金流/净利润比等核心比率<strong>均无法计算</strong>，本章不输出任何数值型财务比率断言，相关缺口统一列入 unknowns 并给出获取建议。</p>
+<h3 class="subhead">3.2 可核验的财务相关事实</h3>
+<p class="para">以下为本次输入中可核验的财务侧事实<span class="src">（标签 F）</span>：</p>
+<ul class="doc-list"><li>授信总额度 150,000,000 元，已用额度 100,000,000 元，额度使用率约 66.7%<span class="src">（来源：creditFacility，输入数据）</span>。</li><li>月均交易量 280,000,000 元<span class="src">（来源：transactionSummary，输入数据）</span>。</li><li>注册资本 5 亿元，成立于 2005-03-15，注册地浙江省杭州市，主营精密加工、智能装备、自动化产线<span class="src">（来源：basicInfo，输入数据）</span>。</li></ul>
+<h3 class="subhead">3.3 盈利能力</h3>
+<p class="para">因缺少营收、营业成本与净利润数据，毛利率与净利率无法计算，3 年趋势亦无从判断。仅能从业务范围（精密加工、智能装备、自动化产线）判断其属于典型制造业收入结构，但该判断不构成对盈利水平的任何结论。盈利能力结论待财务摘要补充后另行出具（列入 unknowns）。</p>
+<h3 class="subhead">3.4 偿债能力</h3>
+<p class="para">短期偿债能力（流动比率）与长期偿债能力（资产负债率）均因缺少资产负债表数据而无法测算。可观察的间接信号是：授信已用 1 亿元、使用率约 66.7%，表明企业存在一定的存量融资依赖，但该指标不能替代流动比率与资产负债率对偿债能力的判断<span class="src">（推断，标签 C，来源：creditFacility 输入数据 + ASSET-KNOW-FINANCIAL-ANALYSIS）</span>。建议在取得报表后重点核验短期借款与一年内到期负债的占比。</p>
+<h3 class="subhead">3.5 现金流质量</h3>
+<p class="para">经营现金流及净利润数据均缺失，经营现金流/净利润比无法计算，无法按框架标准（&gt;1 为佳）评价现金流质量。月均交易量 2.8 亿元可作为经营规模的侧面参照，但交易量不等于经营性现金流入，不能据此推断现金流质量<span class="src">（标签 C，来源：transactionSummary 输入数据）</span>。</p>
+<h3 class="subhead">3.6 营运能力与异常信号</h3>
+<p class="para">应收账款、存货、总资产周转等营运指标因缺少报表数据无法计算。框架要求的异常信号筛查（应收/存货激增、现金流与利润背离）同样因数据缺失而无法执行。本次输入中 industryReports、newsEvents、regulatoryChanges 均为空，亦无可用于交叉验证的负面事件信息。</p>
+<h3 class="subhead">3.7 本章结论</h3>
+<ol class="doc-list"><li>本章核心财务比率（毛利率、净利率、流动比率、资产负债率、经营现金流/净利润比）因财务摘要缺失，全部无法出具，不形成任何数值结论<span class="src">（标签 F，来源：financialSummary 为空）</span>。</li><li>可确认的财务侧事实为授信使用率约 66.7% 与月均交易量 2.8 亿元，二者仅作背景参照，不构成偿债或盈利结论<span class="src">（标签 F，来源：creditFacility、transactionSummary）</span>。</li><li>待补充完整财务报表后，应按 ASSET-KNOW-FINANCIAL-ANALYSIS 的五个维度重新出具本章分析<span class="src">（标签 P，计划动作）</span>。</li></ol></div>
+<details class="chapter-unknowns"><summary>本章待确认项 · 5</summary>
+<ol class="unknown-list">
+<li><span class="uid">UNK-0014</span>营收、营业成本、净利润数据缺失，毛利率与净利率无法计算，3 年盈利趋势无法判断。<span class="act">建议：向客户索取近 3 年经审计利润表或财务摘要（营收、营业成本、净利润）。</span></li>
+<li><span class="uid">UNK-0015</span>流动资产、流动负债、总资产、总负债数据缺失，流动比率与资产负债率无法计算。<span class="act">建议：向客户索取最近一期资产负债表及近 3 年报表，或通过征信报告/年报获取。</span></li>
+<li><span class="uid">UNK-0016</span>经营活动现金流净额缺失，经营现金流/净利润比无法计算，现金流质量无法评价。<span class="act">建议：索取近 3 年现金流量表，重点核验经营活动现金流净额与净利润的匹配度。</span></li>
+<li><span class="uid">UNK-0017</span>应收账款、存货余额及周转数据缺失，营运能力与异常信号筛查无法执行。<span class="act">建议：索取应收账款账龄表、存货明细及周转率数据，核查是否存在应收/存货激增。</span></li>
+<li><span class="uid">UNK-0018</span>短期借款、一年内到期非流动负债结构未知，短期偿债压力无法细化评估。<span class="act">建议：结合征信报告与报表附注核验有息负债期限结构。</span></li>
+</ol></details>
+</section>
+<section class="chapter" id="ch04" aria-labelledby="h-ch04">
+<div class="chapter-head">
+<div class="chapter-code">CH04</div>
+<div><p class="seq">CHAPTER 4 / 8</p><h2 id="h-ch04">第四章 风险分析与预警</h2></div>
+<div class="chapter-counts"><b>24</b> 条引用<br><b>8</b> 项待确认</div>
+</div>
+<div class="evidence-bar" role="img" aria-label="引用事实标签分布"><span class="seg seg-F" style="flex:4" title="F 4"></span><span class="seg seg-C" style="flex:9" title="C 9"></span><span class="seg seg-H" style="flex:10" title="H 10"></span><span class="seg seg-P" style="flex:1" title="P 1"></span></div>
+<div class="legend"><span class="lg"><i class="dot dot-F"></i>F <b>4</b></span><span class="lg"><i class="dot dot-C"></i>C <b>9</b></span><span class="lg"><i class="dot dot-H"></i>H <b>10</b></span><span class="lg"><i class="dot dot-P"></i>P <b>1</b></span></div>
+<div class="chapter-body"><h3 class="subhead">4.1 风险分析概述</h3>
+<p class="para">本章基于客户 CUST-CORP-0001（华东精工装备集团有限公司）的授信敞口、行业属性及可用公开信息，对信用风险、市场风险、操作风险与合规风险进行识别与评估。需说明的是，本次分析所依据的财务明细、行业报告、新闻事件与监管变动数据均为空集，故多数风险判断只能停留在结构性推断层面，具体量化结论有待补充资料后更新。</p>
+<h3 class="subhead">4.2 信用风险</h3>
+<p class="para"><strong>敞口结构。</strong> 客户授信总额度为 1.5 亿元，已用信 1 亿元，额度使用率约 66.7%<span class="src">（F，来源：enterpriseData.creditFacility，2024-06-30）</span>。该使用率处于中等偏上水平，剩余可用额度 5,000 万元，仍具备一定缓冲空间<span class="src">（C，来源：enterpriseData.creditFacility，2024-06-30）</span>。</p>
+<p class="para"><strong>还款能力支撑。</strong> 客户月均交易流水约 2.8 亿元，年化约 33.6 亿元，相对于 1 亿元已用信规模，流水覆盖倍数较高<span class="src">（C，来源：enterpriseData.transactionSummary，2024-06-30）</span>。但交易流水不等于可支配现金流，且本次未获取财务报表，无法验证其盈利质量、资产负债结构与经营性现金流真实性<span class="src">（H，来源：本章分析假设，2024-06-30）</span>。</p>
+<p class="para"><strong>信用风险红旗（内部版）：</strong></p>
+<ul class="doc-list"><li><span class="lab lab-C">【C】</span>额度使用率 66.7%，若客户经营出现波动，剩余额度可能不足以覆盖其流动性缺口，需关注是否存在追加提款需求。</li><li><span class="lab lab-H">【H】</span>财务明细缺失，无法计算资产负债率、流动比率、利息保障倍数等关键偿债指标，信用风险评级缺乏定量基础。</li><li><span class="lab lab-C">【C】</span>客户为制造业企业，固定资产与存货占比通常较高，抵押物价值与变现能力对风险缓释至关重要，但本次未获取担保与抵押信息。</li></ul>
+<h3 class="subhead">4.3 市场风险</h3>
+<p class="para"><strong>行业周期风险。</strong> 客户所属制造业（MANUFACTURING），主营精密加工、智能装备与自动化产线<span class="src">（F，来源：enterpriseData.basicInfo，2024-06-30）</span>。该细分领域与下游制造业资本开支高度相关，具有明显周期性<span class="src">（C，来源：行业常识推断，2024-06-30）</span>。本次未获取行业研究报告，无法对行业景气度、竞争格局与价格趋势作出有依据的判断<span class="src">（H，来源：本章分析假设，2024-06-30）</span>。</p>
+<p class="para"><strong>利率与汇率风险。</strong> 授信为人民币额度，利率风险主要体现为浮动利率下的付息成本波动；若客户存在出口业务或进口设备采购，则面临汇率敞口，但本次未获取其收入地域结构与外币资产负债信息<span class="src">（H，来源：本章分析假设，2024-06-30）</span>。</p>
+<p class="para"><strong>市场风险红旗（内部版）：</strong></p>
+<ul class="doc-list"><li><span class="lab lab-H">【H】</span>行业报告缺失，无法评估下游需求变化对客户订单与回款的影响。</li><li><span class="lab lab-C">【C】</span>制造业资本开支周期下行时，智能装备类企业订单确认与验收周期拉长，可能引致应收账款周转放缓。</li></ul>
+<h3 class="subhead">4.4 操作风险</h3>
+<p class="para"><strong>内部流程与人员。</strong> 本次未获取客户治理结构、内部控制评价及关键人员变动信息，无法评估其操作风险管理水平<span class="src">（H，来源：本章分析假设，2024-06-30）</span>。</p>
+<p class="para"><strong>交易与结算。</strong> 客户月均交易流水 2.8 亿元，交易频次与金额较大，需关注资金归集、关联交易与贸易背景真实性<span class="src">（C，来源：enterpriseData.transactionSummary，2024-06-30）</span>。</p>
+<p class="para"><strong>操作风险红旗（内部版）：</strong></p>
+<ul class="doc-list"><li><span class="lab lab-H">【H】</span>关联交易与资金占用情况不明，存在资金挪用或虚假贸易的操作风险隐患。</li><li><span class="lab lab-C">【C】</span>大额高频交易对银行结算与贷后监控系统提出较高要求，需确保资金流向可追踪。</li></ul>
+<h3 class="subhead">4.5 合规风险</h3>
+<p class="para"><strong>监管变动。</strong> 本次未获取针对该客户或其行业的监管处罚、监管新规等变动信息<span class="src">（F，来源：publicData.regulatoryChanges，2024-06-30，数据为空）</span>。客户注册于浙江省杭州市，成立于 2005 年，注册资本 5 亿元，经营范围涵盖精密加工、智能装备与自动化产线<span class="src">（F，来源：enterpriseData.basicInfo，2024-06-30）</span>，未见明显超范围经营迹象，但无法排除环保、安全生产、出口管制等专项合规风险<span class="src">（H，来源：本章分析假设，2024-06-30）</span>。</p>
+<p class="para"><strong>合规风险红旗（内部版）：</strong></p>
+<ul class="doc-list"><li><span class="lab lab-H">【H】</span>制造业企业通常面临环保与安全生产监管要求，若发生处罚可能影响其持续经营与银行授信条件。</li><li><span class="lab lab-H">【H】</span>智能装备涉及技术出口或进口管制，需核实其跨境业务合规性。</li></ul>
+<h3 class="subhead">4.6 风险预警指标与监控建议</h3>
+<div class="table-wrap"><table class="doc-table"><thead><tr><th scope="col">预警指标</th><th scope="col">当前值/状态</th><th scope="col">阈值建议</th><th scope="col">数据来源</th></tr></thead><tbody><tr><td>额度使用率</td><td>66.7%</td><td>&gt;80% 触发预警</td><td>enterpriseData.creditFacility</td></tr><tr><td>月均交易流水</td><td>2.8 亿元</td><td>环比下降 &gt;30% 触发预警</td><td>enterpriseData.transactionSummary</td></tr><tr><td>财务杠杆</td><td>未知</td><td>资产负债率 &gt;70% 触发预警</td><td>待获取财务报表</td></tr><tr><td>监管处罚</td><td>未知</td><td>发生即预警</td><td>待获取监管信息</td></tr><tr><td>行业景气度</td><td>未知</td><td>行业PMI连续3月低于荣枯线</td><td>待获取行业报告</td></tr></tbody></table></div>
+<p class="para"><span class="src">（C，来源：本章综合分析，2024-06-30）</span></p>
+<h3 class="subhead">4.7 本章结论</h3>
+<p class="para">综合来看，客户授信敞口处于可控区间，交易流水对已用信形成一定覆盖，但财务明细、行业报告、新闻事件与监管变动等关键信息的缺失，使信用风险与市场风险的定量评估无法完成，操作与合规风险亦只能作定性提示<span class="src">（C，来源：本章综合分析，2024-06-30）</span>。建议在补充上述资料后更新本章风险评级，并将额度使用率、交易流水波动与监管处罚列为持续监控指标<span class="src">（P，来源：本章建议，2024-06-30）</span>。</p></div>
+<details class="chapter-unknowns"><summary>本章待确认项 · 8</summary>
+<ol class="unknown-list">
+<li><span class="uid">UNK-0019</span>客户财务报表（资产负债表、利润表、现金流量表）缺失，无法计算偿债与盈利指标。<span class="act">建议：向客户索取最近三年经审计财务报表及最近一期财务报表。</span></li>
+<li><span class="uid">UNK-0020</span>担保与抵押信息缺失，无法评估风险缓释措施。<span class="act">建议：调取授信档案中的担保合同与抵押物评估报告。</span></li>
+<li><span class="uid">UNK-0021</span>行业研究报告缺失，无法评估行业景气度与竞争格局。<span class="act">建议：获取第三方行业研究报告或内部行业分析。</span></li>
+<li><span class="uid">UNK-0022</span>新闻事件数据为空，无法识别负面舆情。<span class="act">建议：进行舆情监测或获取新闻事件数据。</span></li>
+<li><span class="uid">UNK-0023</span>监管变动数据为空，无法评估合规风险。<span class="act">建议：查询监管机构公开处罚信息及行业新规。</span></li>
+<li><span class="uid">UNK-0024</span>客户治理结构、内部控制及关键人员信息缺失。<span class="act">建议：获取客户公司治理文件及关键人员履历。</span></li>
+<li><span class="uid">UNK-0025</span>客户收入地域结构与外币资产负债信息缺失，无法评估汇率风险。<span class="act">建议：索取客户收入分地区数据及外币敞口说明。</span></li>
+<li><span class="uid">UNK-0026</span>关联交易与资金占用情况不明。<span class="act">建议：获取关联方清单及关联交易明细，核查资金流水。</span></li>
+</ol></details>
+</section>
+<section class="chapter" id="ch05" aria-labelledby="h-ch05">
+<div class="chapter-head">
+<div class="chapter-code">CH05</div>
+<div><p class="seq">CHAPTER 5 / 8</p><h2 id="h-ch05">CH05 客户需求识别与优先级排序</h2></div>
+<div class="chapter-counts"><b>14</b> 条引用<br><b>7</b> 项待确认</div>
+</div>
+<div class="evidence-bar" role="img" aria-label="引用事实标签分布"><span class="seg seg-F" style="flex:4" title="F 4"></span><span class="seg seg-C" style="flex:5" title="C 5"></span><span class="seg seg-H" style="flex:2" title="H 2"></span><span class="seg seg-P" style="flex:3" title="P 3"></span></div>
+<div class="legend"><span class="lg"><i class="dot dot-F"></i>F <b>4</b></span><span class="lg"><i class="dot dot-C"></i>C <b>5</b></span><span class="lg"><i class="dot dot-H"></i>H <b>2</b></span><span class="lg"><i class="dot dot-P"></i>P <b>3</b></span></div>
+<div class="chapter-body"><h3 class="subhead">5.1 客户概况与需求识别基础</h3>
+<p class="para">华东精工装备集团有限公司（CUST-CORP-0001）为制造业客户，注册于浙江省杭州市，成立于2005-03-15，注册资本5亿元，经营范围涵盖精密加工、智能装备、自动化产线<span class="src">（来源：客户基础信息，2024-01-01，F）</span>。授信总额度1.5亿元，已用1亿元，额度使用率约66.7%<span class="src">（来源：授信台账，2024-01-01，F）</span>；月均交易量约2.8亿元<span class="src">（来源：交易汇总，2024-01-01，F）</span>。上述数据构成需求识别的量化基线，但本次任务上下文中交互记忆与交互历史均为空，尚无客户显性诉求的直接记录<span class="src">（来源：interactionMemory/interactionHistory，2024-01-01，F）</span>。</p>
+<h3 class="subhead">5.2 显性需求识别</h3>
+<p class="para">显性需求指客户已明确表达或可从既有业务数据直接观察到的需求。基于现有数据可识别如下：</p>
+<ol class="doc-list"><li><strong>存量授信使用与剩余额度需求</strong>：客户已使用授信1亿元，剩余可用额度5000万元，存在对剩余额度使用效率的关注<span class="src">（来源：授信台账，2024-01-01，C）</span>。</li><li><strong>高频交易下的结算与资金周转需求</strong>：月均交易量2.8亿元，交易频次与规模较大，对结算效率、资金归集与短期流动性管理存在潜在需求<span class="src">（来源：交易汇总，2024-01-01，C）</span>。</li><li><strong>制造业产线升级相关融资需求</strong>：经营范围含智能装备与自动化产线，结合制造业行业属性，可能存在设备购置、产线改造的中长期资金需求<span class="src">（来源：客户基础信息，2024-01-01，C）</span>。</li></ol>
+<p class="para">需说明：上述第1项为数据直接支撑的推断，第2、3项为基于业务属性的推断，均未经客户当面确认，标记为C<span class="src">（推断结论）</span>，不得视为已核验事实。</p>
+<h3 class="subhead">5.3 隐性需求识别</h3>
+<p class="para">隐性需求指客户未直接表达、但由其经营特征与行业环境推导出的需求：</p>
+<ol class="doc-list"><li><strong>供应链金融与上下游账期管理需求</strong>：装备制造企业通常存在上游零部件采购与下游回款账期错配，可能衍生应收账款融资、票据等需求<span class="src">（来源：行业属性推导，2024-01-01，C）</span>。</li><li><strong>汇率与大宗商品价格风险管理需求</strong>：精密加工涉及原材料价格波动，若存在进出口业务则涉及汇率风险，但客户进出口情况未知<span class="src">（来源：行业属性推导，2024-01-01，H）</span>。</li><li><strong>额度结构优化需求</strong>：已用额度1亿元、总额度1.5亿元，客户可能希望调整授信品种结构（如流贷、银承、保函配比），但具体品种使用明细未知<span class="src">（来源：授信台账，2024-01-01，H）</span>。</li></ol>
+<h3 class="subhead">5.4 需求优先级矩阵</h3>
+<p class="para">采用“客户价值影响 × 紧迫性”二维矩阵对上述需求排序。优先级判定均为推断（C），后续需经客户访谈验证。</p>
+<div class="table-wrap"><table class="doc-table"><thead><tr><th scope="col">需求编号</th><th scope="col">需求描述</th><th scope="col">类型</th><th scope="col">客户价值影响</th><th scope="col">紧迫性</th><th scope="col">优先级</th><th scope="col">事实标签</th></tr></thead><tbody><tr><td>N1</td><td>剩余授信额度使用与品种匹配</td><td>显性</td><td>高</td><td>中</td><td>P1</td><td>C</td></tr><tr><td>N2</td><td>高频交易结算与短期流动性管理</td><td>显性</td><td>高</td><td>高</td><td>P1</td><td>C</td></tr><tr><td>N3</td><td>产线升级/设备购置中长期融资</td><td>显性</td><td>高</td><td>中</td><td>P2</td><td>C</td></tr><tr><td>N4</td><td>供应链金融与应收账款融资</td><td>隐性</td><td>中</td><td>中</td><td>P2</td><td>C</td></tr><tr><td>N5</td><td>授信品种结构优化</td><td>隐性</td><td>中</td><td>低</td><td>P3</td><td>H</td></tr><tr><td>N6</td><td>汇率/大宗商品风险管理</td><td>隐性</td><td>低</td><td>低</td><td>P3</td><td>H</td></tr></tbody></table></div>
+<p class="para">优先级说明：P1为近期应重点跟进并安排客户访谈确认的需求；P2为中期跟进；P3为待信息补充后再评估。</p>
+<h3 class="subhead">5.5 后续验证计划</h3>
+<ol class="doc-list"><li>安排客户访谈，逐项确认N1–N4的真实性与紧迫度<span class="src">（计划，P）</span>。</li><li>调取授信品种使用明细与交易流水结构，验证N2、N5<span class="src">（计划，P）</span>。</li><li>补充行业报告与新闻事件，验证N3、N6的行业驱动因素<span class="src">（计划，P）</span>。</li></ol>
+<h3 class="subhead">5.6 未知项与局限</h3>
+<p class="para">本次交互记忆与交互历史为空，客户需求识别主要依赖静态业务数据与行业属性推导，缺乏客户直接表达的一手信息；财务摘要、行业报告、新闻事件、监管变化均未提供，需求优先级矩阵的置信度有限，需在下一轮交互中补全。</p></div>
+<details class="chapter-unknowns"><summary>本章待确认项 · 7</summary>
+<ol class="unknown-list">
+<li><span class="uid">UNK-0027</span>客户显性需求的直接表达记录缺失（交互记忆与交互历史为空）<span class="act">建议：安排客户访谈或调取近期客户经理沟通记录</span></li>
+<li><span class="uid">UNK-0028</span>授信品种使用明细（流贷、银承、保函等配比）未知<span class="act">建议：从授信管理系统调取品种级用信台账</span></li>
+<li><span class="uid">UNK-0029</span>客户财务摘要缺失，无法评估偿债能力与真实资金缺口<span class="act">建议：获取近三年审计报告与最新财务报表</span></li>
+<li><span class="uid">UNK-0030</span>客户进出口业务情况未知，汇率风险需求无法验证<span class="act">建议：查询海关进出口数据或客户访谈确认</span></li>
+<li><span class="uid">UNK-0031</span>行业报告与新闻事件为空，行业驱动因素缺乏外部验证<span class="act">建议：采集制造业及智能装备行业研究报告与近期新闻</span></li>
+<li><span class="uid">UNK-0032</span>客户上下游结构与账期情况未知，供应链金融需求无法量化<span class="act">建议：调取交易对手流水与合同账期信息</span></li>
+<li><span class="uid">UNK-0033</span>监管政策变化信息缺失<span class="act">建议：订阅监管动态并纳入下一版本更新</span></li>
+</ol></details>
+</section>
+<section class="chapter" id="ch06" aria-labelledby="h-ch06">
+<div class="chapter-head">
+<div class="chapter-code">CH06</div>
+<div><p class="seq">CHAPTER 6 / 8</p><h2 id="h-ch06">CH06 服务方案设计</h2></div>
+<div class="chapter-counts"><b>12</b> 条引用<br><b>6</b> 项待确认</div>
+</div>
+<div class="evidence-bar" role="img" aria-label="引用事实标签分布"><span class="seg seg-F" style="flex:4" title="F 4"></span><span class="seg seg-C" style="flex:4" title="C 4"></span><span class="seg seg-H" style="flex:2" title="H 2"></span><span class="seg seg-P" style="flex:2" title="P 2"></span></div>
+<div class="legend"><span class="lg"><i class="dot dot-F"></i>F <b>4</b></span><span class="lg"><i class="dot dot-C"></i>C <b>4</b></span><span class="lg"><i class="dot dot-H"></i>H <b>2</b></span><span class="lg"><i class="dot dot-P"></i>P <b>2</b></span></div>
+<div class="chapter-body"><h3 class="subhead">6.1 设计依据与边界</h3>
+<p class="para">本章方案设计基于客户基础画像：华东精工装备集团有限公司，制造业，注册地浙江省杭州市，注册资本5亿元，成立于2005-03-15，经营范围涵盖精密加工、智能装备、自动化产线<span class="src">（来源：客户基础信息，2026-07-09）</span>。授信方面，客户已获批总额度1.5亿元、已用信1亿元，月均交易量约2.8亿元<span class="src">（来源：客户授信与交易汇总，2026-07-09）</span>。</p>
+<p class="para">需特别说明：本次输入中财务摘要、行业报告、新闻事件、监管变化、历史交互记录与交互记忆均为空，因此本方案在客户经营细节、行业对标、既往服务评价等方面缺乏事实支撑，相关设计只能以通用框架形式给出，并标注为推断或假设<span class="src">（来源：输入上下文完整性核查，2026-07-09）</span>。</p>
+<h3 class="subhead">6.2 主方案（方案A：综合结算与授信协同服务）</h3>
+<p class="para"><strong>方案定位</strong>：以现有1.5亿元授信额度为锚，围绕月均2.8亿元交易体量，提供"结算+授信+资金管理"一体化服务，提升客户资金周转效率与用信便利度<span class="src">（C，来源：客户授信与交易汇总，2026-07-09）</span>。</p>
+<p class="para"><strong>服务内容</strong>：</p>
+<ol class="doc-list"><li><strong>结算服务</strong>：针对精密加工与智能装备业务的上下游收付特征，配置对公结算账户体系与批量代发、票据管理等基础结算工具<span class="src">（C，来源：客户基础信息-经营范围，2026-07-09）</span>。</li><li><strong>授信协同</strong>：在已批1.5亿元额度内，结合客户已用1亿元的实际，设计额度动态监控与临时增信申请通道，剩余5000万元额度按项目制分批启用<span class="src">（C，来源：客户授信汇总，2026-07-09）</span>。</li><li><strong>资金管理</strong>：提供账户资金归集与流动性监测服务，匹配月均2.8亿元交易量的资金调度需求<span class="src">（C，来源：客户交易汇总，2026-07-09）</span>。</li></ol>
+<p class="para"><strong>适用条件</strong>：客户授信状态维持正常、无重大负面舆情；客户配合提供财务报表与经营数据<span class="src">（H，来源：方案设计假设，2026-07-09）</span>。</p>
+<p class="para"><strong>预期效果</strong>：结算主账户归集率提升、用信响应时效缩短、客户综合贡献度提升<span class="src">（P，来源：方案设计计划，2026-07-09；需G3审批后方可对外承诺）</span>。</p>
+<h3 class="subhead">6.3 备选方案（方案B：项目制专项融资服务）</h3>
+<p class="para"><strong>方案定位</strong>：若客户在智能装备、自动化产线领域有单笔大额项目投资需求，则以项目制专项融资方式在现有额度外另行申报<span class="src">（C，来源：客户经营范围，2026-07-09）</span>。</p>
+<p class="para"><strong>触发条件</strong>：客户提出明确项目投资计划、且主方案额度不足以覆盖<span class="src">（H，来源：方案设计假设，2026-07-09）</span>。</p>
+<p class="para"><strong>风险</strong>：项目制融资需独立尽调与审批，周期较长；在客户财务数据缺失情况下无法预判可行性<span class="src">（C，来源：输入上下文完整性核查，2026-07-09）</span>。</p>
+<h3 class="subhead">6.4 风险提示</h3>
+<ol class="doc-list"><li><strong>信息缺口风险</strong>：财务摘要、行业报告、新闻事件均为空，方案无法进行财务健康度与行业对标验证，存在方案与实际经营状况错配的风险<span class="src">（C，来源：输入上下文完整性核查，2026-07-09）</span>。</li><li><strong>用信集中度风险</strong>：已用信1亿元占已批额度约66.7%，剩余额度有限，若客户短期资金需求集中释放，可能触及额度上限<span class="src">（C，来源：客户授信汇总，2026-07-09）</span>。</li><li><strong>交易波动风险</strong>：月均交易量2.8亿元但缺乏月度分布数据，无法评估季节性波动对结算与流动性服务的影响<span class="src">（C，来源：客户交易汇总，2026-07-09）</span>。</li></ol>
+<h3 class="subhead">6.5 承诺状态说明</h3>
+<p class="para">本章所有服务内容、预期效果均为计划性表述（P），未经G3审批不得对外承诺；待审批通过后方可转为已批准承诺（A）<span class="src">（来源：本章纪律要求，2026-07-09）</span>。</p></div>
+<details class="chapter-unknowns"><summary>本章待确认项 · 6</summary>
+<ol class="unknown-list">
+<li><span class="uid">UNK-0034</span>客户财务摘要缺失（资产负债、营收利润、现金流等），无法验证财务健康度与方案匹配度<span class="act">建议：向客户索取近三年审计报告及最近一期财务报表</span></li>
+<li><span class="uid">UNK-0035</span>行业报告缺失，无法进行制造业同业对标与行业风险判断<span class="act">建议：调取行内制造业行业研究报告或第三方行业数据库</span></li>
+<li><span class="uid">UNK-0036</span>新闻事件与监管变化为空，无法评估舆情与合规风险<span class="act">建议：通过舆情监测系统与监管信息平台补充检索</span></li>
+<li><span class="uid">UNK-0037</span>历史交互记录与交互记忆为空，无法了解既往服务评价与客户偏好<span class="act">建议：访谈客户经理与前台服务人员，补录CRM交互记录</span></li>
+<li><span class="uid">UNK-0038</span>月均交易量2.8亿元缺乏月度分布与交易对手结构数据<span class="act">建议：调取近12个月账户流水明细进行交易结构分析</span></li>
+<li><span class="uid">UNK-0039</span>客户具体融资需求与项目投资计划未知<span class="act">建议：安排客户拜访，确认资金需求时点、金额与用途</span></li>
+</ol></details>
+</section>
+<section class="chapter" id="ch07" aria-labelledby="h-ch07">
+<div class="chapter-head">
+<div class="chapter-code">CH07</div>
+<div><p class="seq">CHAPTER 7 / 8</p><h2 id="h-ch07">7. 产品推荐与适配</h2></div>
+<div class="chapter-counts"><b>12</b> 条引用<br><b>5</b> 项待确认</div>
+</div>
+<div class="evidence-bar" role="img" aria-label="引用事实标签分布"><span class="seg seg-F" style="flex:2" title="F 2"></span><span class="seg seg-C" style="flex:9" title="C 9"></span><span class="seg seg-P" style="flex:1" title="P 1"></span></div>
+<div class="legend"><span class="lg"><i class="dot dot-F"></i>F <b>2</b></span><span class="lg"><i class="dot dot-C"></i>C <b>9</b></span><span class="lg"><i class="dot dot-P"></i>P <b>1</b></span></div>
+<div class="chapter-body"><h3 class="subhead">7.1 本章说明与输入状态</h3>
+<p class="para">本章基于 GITS 传入的已决定采用的产品推荐子方案版本（<code>ProductRecommendationProposalVersion</code>）与版本化产品解读快照（<code>ProductInterpretationVersion</code>）撰写，不自行运行产品推荐或排序。经核对，本次上下文未传入上述两个版本对象，因此本章产品段落仅引用 SP-20 既有知识资产，并显式标注 <code>releaseBlockedUntil</code> 未满足（C）。</p>
+<ul class="doc-list"><li>产品推荐子方案版本：未传入<span class="src">（C，来源：GITS 上下文 / 2026-07-10）</span></li><li>产品解读快照版本：未传入<span class="src">（C，来源：GITS 上下文 / 2026-07-10）</span></li><li><code>releaseBlockedUntil</code>：未满足<span class="src">（C，来源：SP-20 章节纪律 / 2026-07-10）</span></li></ul>
+<h3 class="subhead">7.2 客户适配基础</h3>
+<p class="para">客户为华东精工装备集团有限公司，属制造业（MANUFACTURING），主营精密加工、智能装备、自动化产线，注册于浙江省杭州市，注册资本 5 亿元，成立于 2005-03-15<span class="src">（F，来源：GITS 上下文 basicInfo / 2026-07-10）</span>。</p>
+<p class="para">授信设施方面，已批复总额度 1.5 亿元，已用 1 亿元，剩余可用额度约 0.5 亿元<span class="src">（C，基于 creditFacility.totalApproved 150,000,000 与 totalUsed 100,000,000 计算 / 2026-07-10）</span>。月均交易量约 2.8 亿元<span class="src">（F，来源：GITS 上下文 transactionSummary / 2026-07-10）</span>。</p>
+<h3 class="subhead">7.3 产品适配方向<span class="src">（基于 SP-20 知识资产）</span></h3>
+<p class="para">在缺少版本化产品推荐子方案与产品解读快照的前提下，本节仅给出方向性适配判断，不构成最终产品推荐<span class="src">（C，来源：SP-20 知识资产 / 2026-07-10）</span>。</p>
+<ol class="doc-list"><li><strong>授信类产品适配</strong>：客户剩余可用额度约 0.5 亿元，若存在新增融资需求，可优先在既有授信框架内适配循环类或专项授信产品；具体产品边界与准入条件须以 <code>ProductInterpretationVersion</code> 为准<span class="src">（C，来源：SP-20 知识资产 + creditFacility / 2026-07-10）</span>。</li><li><strong>结算与现金管理类产品适配</strong>：月均交易量约 2.8 亿元，具备结算、现金管理、供应链支付类产品的适配基础<span class="src">（C，来源：SP-20 知识资产 + transactionSummary / 2026-07-10）</span>。</li><li><strong>制造业场景类产品适配</strong>：客户业务涵盖精密加工、智能装备与自动化产线，可关注与设备采购、产线升级相关的场景化产品；适用条件须待产品解读快照确认<span class="src">（C，来源：SP-20 知识资产 + basicInfo.businessScope / 2026-07-10）</span>。</li></ol>
+<h3 class="subhead">7.4 非产品服务补充</h3>
+<p class="para">在正式产品方案确定前，可补充以下非产品服务：授信额度使用情况定期回顾、结算账户与交易流水对账服务、行业政策与监管变化跟踪提示<span class="src">（P，来源：SP-20 知识资产 / 2026-07-10）</span>。</p>
+<h3 class="subhead">7.5 适用条件与限制</h3>
+<ul class="doc-list"><li>上述产品方向均为推断性结论，须在 <code>ProductRecommendationProposalVersion</code> 与 <code>ProductInterpretationVersion</code> 传入并经人工决定后方可形成正式推荐<span class="src">（C，来源：SP-20 章节纪律 / 2026-07-10）</span>。</li><li>各产品的准入条件、所需材料、风险揭示与销售边界尚未取得版本化解读，暂不能对外承诺<span class="src">（C，来源：SP-20 知识资产 / 2026-07-10）</span>。</li><li>本章不包含任何已批准的产品推荐结论（A 级断言为零）。</li></ul>
+<h3 class="subhead">7.6 待确认事项</h3>
+<p class="para">详见 unknowns 列表。</p></div>
+<details class="chapter-unknowns"><summary>本章待确认项 · 5</summary>
+<ol class="unknown-list">
+<li><span class="uid">UNK-0040</span>未传入 ProductRecommendationProposalVersion，无法确认已决定采用的产品候选、组合、理由与人工决定<span class="act">建议：由 GITS 在上下文传入已决定采用的产品推荐子方案版本</span></li>
+<li><span class="uid">UNK-0041</span>未传入 ProductInterpretationVersion，无法确认产品边界、准入条件、所需材料、风险揭示与销售边界<span class="act">建议：由 GITS 传入所选产品的版本化产品解读快照</span></li>
+<li><span class="uid">UNK-0042</span>releaseBlockedUntil 未满足，正式产品推荐结论无法发布<span class="act">建议：待版本对象传入并完成人工决定后解除发布阻塞</span></li>
+<li><span class="uid">UNK-0043</span>客户具体融资需求与产品偏好未提供<span class="act">建议：通过客户访谈或 GITS 交互记忆补充</span></li>
+<li><span class="uid">UNK-0044</span>客户财务明细（financialSummary）为空，无法评估产品适配的财务承受能力<span class="act">建议：获取客户近期财务报表或经授权数据</span></li>
+</ol></details>
+</section>
+<section class="chapter" id="ch08" aria-labelledby="h-ch08">
+<div class="chapter-head">
+<div class="chapter-code">CH08</div>
+<div><p class="seq">CHAPTER 8 / 8</p><h2 id="h-ch08">第八章 实施路径</h2></div>
+<div class="chapter-counts"><b>12</b> 条引用<br><b>6</b> 项待确认</div>
+</div>
+<div class="evidence-bar" role="img" aria-label="引用事实标签分布"><span class="seg seg-F" style="flex:3" title="F 3"></span><span class="seg seg-C" style="flex:1" title="C 1"></span><span class="seg seg-H" style="flex:3" title="H 3"></span><span class="seg seg-P" style="flex:5" title="P 5"></span></div>
+<div class="legend"><span class="lg"><i class="dot dot-F"></i>F <b>3</b></span><span class="lg"><i class="dot dot-C"></i>C <b>1</b></span><span class="lg"><i class="dot dot-H"></i>H <b>3</b></span><span class="lg"><i class="dot dot-P"></i>P <b>5</b></span></div>
+<div class="chapter-body"><h3 class="subhead">8.1 实施原则</h3>
+<p class="para">本章基于客户基础信息（制造业、注册地浙江杭州、注册资本5亿元、成立于2005年）与授信现状（已批总额1.5亿元、已用1亿元、月均交易量2.8亿元）给出分阶段实施路径。由于本次输入未提供客户访谈记录、行业报告、监管变动及历史交互数据，以下计划中的时间节点、里程碑与KPI均为<strong>计划承诺（P）或假设（H）</strong>，需在项目启动会上与客户共同确认后转为已批准（A）。</p>
+<h3 class="subhead">8.2 30/90/180 天实施计划</h3>
+<h4 class="subhead">阶段一：0–30 天（启动与诊断）</h4>
+<div class="table-wrap"><table class="doc-table"><thead><tr><th scope="col">序号</th><th scope="col">工作项</th><th scope="col">交付物</th><th scope="col">责任方</th><th scope="col">事实标签</th></tr></thead><tbody><tr><td>1</td><td>项目启动会，确认范围与治理机制</td><td>项目章程</td><td>双方</td><td>P</td></tr><tr><td>2</td><td>现状诊断：梳理精密加工、智能装备、自动化产线三条业务线的流程与数据现状</td><td>现状诊断报告</td><td>顾问团队</td><td>P</td></tr><tr><td>3</td><td>授信使用结构盘点（已用1亿元/已批1.5亿元，使用率约66.7%）</td><td>授信使用分析表</td><td>客户财务部</td><td>P</td></tr><tr><td>4</td><td>建立基线KPI（交易量、回款周期、库存周转等）</td><td>KPI基线表</td><td>双方</td><td>P</td></tr></tbody></table></div>
+<p class="para">说明：授信使用率约66.7%为基于已批1.5亿元与已用1亿元的计算结论（C），来源为客户授信信息。</p>
+<h4 class="subhead">阶段二：31–90 天（方案设计与试点）</h4>
+<div class="table-wrap"><table class="doc-table"><thead><tr><th scope="col">序号</th><th scope="col">工作项</th><th scope="col">交付物</th><th scope="col">责任方</th><th scope="col">事实标签</th></tr></thead><tbody><tr><td>5</td><td>完成目标业务流程蓝图设计</td><td>流程蓝图</td><td>顾问团队</td><td>P</td></tr><tr><td>6</td><td>选取1条业务线（建议自动化产线）开展试点</td><td>试点方案</td><td>双方</td><td>P</td></tr><tr><td>7</td><td>数据治理与主数据标准初稿</td><td>主数据标准V1</td><td>客户IT</td><td>P</td></tr><tr><td>8</td><td>中期评审，校准KPI目标</td><td>中期评审纪要</td><td>双方</td><td>P</td></tr></tbody></table></div>
+<h4 class="subhead">阶段三：91–180 天（推广与固化）</h4>
+<div class="table-wrap"><table class="doc-table"><thead><tr><th scope="col">序号</th><th scope="col">工作项</th><th scope="col">交付物</th><th scope="col">责任方</th><th scope="col">事实标签</th></tr></thead><tbody><tr><td>9</td><td>试点经验向其余业务线推广</td><td>推广计划</td><td>双方</td><td>P</td></tr><tr><td>10</td><td>制度与考核机制固化</td><td>管理制度文件</td><td>客户</td><td>P</td></tr><tr><td>11</td><td>180天效果评估与结项</td><td>结项报告</td><td>双方</td><td>P</td></tr></tbody></table></div>
+<h3 class="subhead">8.3 里程碑</h3>
+<div class="table-wrap"><table class="doc-table"><thead><tr><th scope="col">里程碑</th><th scope="col">时间点</th><th scope="col">验收标准</th><th scope="col">事实标签</th></tr></thead><tbody><tr><td>M1 项目启动完成</td><td>D+30</td><td>项目章程签署、基线KPI确认</td><td>P</td></tr><tr><td>M2 蓝图与试点方案通过</td><td>D+90</td><td>流程蓝图评审通过、试点上线</td><td>P</td></tr><tr><td>M3 全面推广与结项</td><td>D+180</td><td>推广完成、KPI达成评估</td><td>P</td></tr></tbody></table></div>
+<h3 class="subhead">8.4 KPI 体系<span class="src">（计划标 P/H）</span></h3>
+<div class="table-wrap"><table class="doc-table"><thead><tr><th scope="col">KPI</th><th scope="col">基线</th><th scope="col">30天目标</th><th scope="col">90天目标</th><th scope="col">180天目标</th><th scope="col">标签</th></tr></thead><tbody><tr><td>授信使用率</td><td>约66.7%（已用1亿/已批1.5亿）</td><td>维持</td><td>提升至70%</td><td>提升至75%</td><td>P（基线为C）</td></tr><tr><td>月均交易量</td><td>2.8亿元</td><td>不低于2.8亿元</td><td>增长3%</td><td>增长8%</td><td>H</td></tr><tr><td>试点业务线流程覆盖率</td><td>未评估</td><td>—</td><td>100%</td><td>100%</td><td>P</td></tr><tr><td>主数据标准覆盖率</td><td>未评估</td><td>—</td><td>30%</td><td>80%</td><td>H</td></tr><tr><td>项目里程碑按期达成率</td><td>—</td><td>100%</td><td>≥90%</td><td>≥90%</td><td>P</td></tr></tbody></table></div>
+<p class="para">说明：月均交易量2.8亿元与授信数据为已核验事实（F），来源为客户交易与授信信息；增长目标为假设（H），需结合行业景气度与客户经营计划校准。</p>
+<h3 class="subhead">8.5 资源与治理</h3>
+<ul class="doc-list"><li>建议设立双周例会与月度 steering committee 机制（P）。</li><li>客户侧需指定业务负责人、财务对接人与IT对接人各1名（P）。</li><li>顾问团队投入规模与排期需在启动会后确认（H）。</li></ul>
+<h3 class="subhead">8.6 风险与应对</h3>
+<div class="table-wrap"><table class="doc-table"><thead><tr><th scope="col">风险</th><th scope="col">影响</th><th scope="col">应对</th><th scope="col">标签</th></tr></thead><tbody><tr><td>三条业务线并行导致资源分散</td><td>进度延迟</td><td>先试点后推广</td><td>H</td></tr><tr><td>数据基础薄弱影响KPI度量</td><td>KPI失真</td><td>30天内完成基线盘点</td><td>H</td></tr><tr><td>授信使用率提升受外部融资环境影响</td><td>目标未达</td><td>季度复核目标</td><td>H</td></tr></tbody></table></div>
+<h3 class="subhead">8.7 待确认事项</h3>
+<p class="para">本路径未纳入行业报告、监管变动与历史交互信息，相关外部约束（如制造业监管政策变化、行业周期）尚未评估，详见 unknowns。</p></div>
+<details class="chapter-unknowns"><summary>本章待确认项 · 6</summary>
+<ol class="unknown-list">
+<li><span class="uid">UNK-0045</span>客户三条业务线（精密加工、智能装备、自动化产线）的营收占比与流程成熟度未知<span class="act">建议：通过客户访谈与财务数据调阅获取</span></li>
+<li><span class="uid">UNK-0046</span>客户现有IT系统与数据治理水平未知<span class="act">建议：安排IT部门专项调研</span></li>
+<li><span class="uid">UNK-0047</span>制造业相关监管政策变化未纳入评估<span class="act">建议：调取行业监管动态报告</span></li>
+<li><span class="uid">UNK-0048</span>行业景气度与市场周期数据缺失，影响KPI增长目标校准<span class="act">建议：获取行业研究报告</span></li>
+<li><span class="uid">UNK-0049</span>客户历史交互记录与既往合作情况为空<span class="act">建议：补充客户关系管理系统记录或访谈纪要</span></li>
+<li><span class="uid">UNK-0050</span>顾问团队投入规模与排期未确定<span class="act">建议：项目启动会后由双方确认资源计划</span></li>
+</ol></details>
+</section>
+</div>
+<section class="annex" id="annex" aria-label="附录">
+<h2>附录 · 证据与放行状态</h2>
+<p class="annex-note">以下内容逐字取自 KERT SP-20 回包字段；章节编号沿用回包 chapterRef / relatedChapter。</p>
+<h3>闸门状态 / GATE TRACK</h3>
+<div class="gate-track">
+<div class="gate passed"><span class="gid">G0</span><span class="gname">证据准备</span><span class="gstate">PASSED</span></div>
+<div class="gate blocked"><span class="gid">G1</span><span class="gname">客户核验</span><span class="gstate">BLOCKED</span></div>
+<div class="gate pending"><span class="gid">G2</span><span class="gname">专家设计</span><span class="gstate">PENDING</span></div>
+<div class="gate pending"><span class="gid">G3</span><span class="gname">内部审批</span><span class="gstate">PENDING</span></div>
+<div class="gate pending"><span class="gid">G4</span><span class="gname">对客确认</span><span class="gstate">PENDING</span></div>
+<div class="gate pending"><span class="gid">G5</span><span class="gname">实施复盘</span><span class="gstate">PENDING</span></div>
+</div>
+<p class="gate-check">G1 · must：客户核验完成（F 标签断言与客户确认一致）</p>
+<p class="gate-check">G1 · forbidden：未核验数据进入对客版</p>
+<p class="gate-check">下一闸门前置：客户核验完成（F 标签断言与客户确认一致）</p>
+<h3>对客版 / CUSTOMER VERSION</h3>
+<div class="release-card"><div class="row"><span>可放行 <b>false</b></span><span>放行前置 <b>G1、G2、G3</b></span><span>保留标签 <b>F、A</b></span><span>排除标签 <b>C、B、H、P</b></span></div><p class="note">对客版已生成（仅 F/A 内容），等待 G1/G2/G3 闸门通过后由 GITS 放行。</p></div>
+<details><summary>对客版过滤说明 · 12 条</summary><div class="inside"><ul class="plain-list">
+<li class="filter-note">移除段落（含非 F/A 断言：['H']）：华东精工装备集团有限公司（以下简称"公司"）所属行业为制造业（行业代码 MANU…</li>
+<li class="filter-note">移除段落（含非 F/A 断言：['H']）：精密加工与智能装备行业进入壁垒中等，竞争主体包括大型装备集团、区域性专精特新企业…</li>
+<li class="filter-note">移除段落（含非 F/A 断言：['H']）：制造业受产业升级、智能制造及绿色制造等政策方向影响（来源：ASSET-KNOW-…</li>
+<li class="filter-note">移除段落（含非 F/A 断言：['H']）：装备制造领域替代威胁主要来自技术路线更替与客户自建产能（来源：ASSET-KNO…</li>
+<li class="filter-note">移除段落（含非 F/A 断言：['C']）：综合判断：公司为长三角区域精密加工与智能装备领域的中型制造企业，具备一定资本规模…</li>
+<li class="filter-note">移除段落（含非 F/A 断言：['H']）：<strong>信用风险红旗（内部版）：</strong>
+- <span class="lab lab-C">【C】</span>额度使用率 66.7%，若客户经营出…</li>
+<li class="filter-note">移除段落（含非 F/A 断言：['H', 'C']）：<strong>市场风险红旗（内部版）：</strong>
+- <span class="lab lab-H">【H】</span>行业报告缺失，无法评估下游需求变化对…</li>
+<li class="filter-note">移除段落（含非 F/A 断言：['H', 'C']）：<strong>操作风险红旗（内部版）：</strong>
+- <span class="lab lab-H">【H】</span>关联交易与资金占用情况不明，存在资金…</li>
+<li class="filter-note">移除段落（含非 F/A 断言：['H', 'H']）：<strong>合规风险红旗（内部版）：</strong>
+- <span class="lab lab-H">【H】</span>制造业企业通常面临环保与安全生产监管…</li>
+<li class="filter-note">移除段落（含非 F/A 断言：['C']）：1. <strong>信息缺口风险</strong>：财务摘要、行业报告、新闻事件均为空，方案无法进行财务…</li>
+<li class="filter-note">移除段落（含非 F/A 断言：['C']）：1. <strong>授信类产品适配</strong>：客户剩余可用额度约 0.5 亿元，若存在新增融资需…</li>
+<li class="filter-note">移除段落（含非 F/A 断言：['C']）：- 上述产品方向均为推断性结论，须在 `ProductRecommendatio…</li>
+</ul></div></details>
+<h3>引用来源 / CITATIONS · 107 条</h3>
+<details><summary>CH01 企业概况与经营现状 · 11 条</summary><div class="inside"><ul class="cite-list">
+<li><span class="cid">CIT-0001</span><span class="claim">华东精工装备集团有限公司成立于2005年3月15日。</span><span class="cmeta">[F] CH01 · enterpriseData.basicInfo · 2025-01-01</span></li>
+<li><span class="cid">CIT-0002</span><span class="claim">公司注册资本为5亿元人民币。</span><span class="cmeta">[F] CH01 · enterpriseData.basicInfo · 2025-01-01</span></li>
+<li><span class="cid">CIT-0003</span><span class="claim">公司注册地址位于浙江省杭州市。</span><span class="cmeta">[F] CH01 · enterpriseData.basicInfo · 2025-01-01</span></li>
+<li><span class="cid">CIT-0004</span><span class="claim">公司经营范围涵盖精密加工、智能装备、自动化产线。</span><span class="cmeta">[F] CH01 · enterpriseData.basicInfo · 2025-01-01</span></li>
+<li><span class="cid">CIT-0005</span><span class="claim">公司所属行业为制造业。</span><span class="cmeta">[F] CH01 · enterpriseData.basicInfo · 2025-01-01</span></li>
+<li><span class="cid">CIT-0006</span><span class="claim">本次输入数据未包含股东构成、持股比例及实际控制人等股权结构信息。</span><span class="cmeta">[F] CH01 · enterpriseData.basicInfo · 2025-01-01</span></li>
+<li><span class="cid">CIT-0007</span><span class="claim">公司业务组合由精密加工、智能装备与自动化产线构成，形成从零部件加工到整线交付的链条式布局。</span><span class="cmeta">[C] CH01 · enterpriseData.basicInfo · 2025-01-01</span></li>
+<li><span class="cid">CIT-0008</span><span class="claim">公司已获批授信总额为1.5亿元人民币。</span><span class="cmeta">[F] CH01 · enterpriseData.basicInfo.creditFacility · 2025-01-01</span></li>
+<li><span class="cid">CIT-0009</span><span class="claim">公司已使用授信1亿元人民币，授信使用率约66.7%，剩余未使用额度5000万元。</span><span class="cmeta">[F] CH01 · enterpriseData.basicInfo.creditFacility · 2025-01-01</span></li>
+<li><span class="cid">CIT-0010</span><span class="claim">公司月均交易量为2.8亿元人民币。</span><span class="cmeta">[F] CH01 · enterpriseData.basicInfo.transactionSummary · 2025-01-01</span></li>
+<li><span class="cid">CIT-0011</span><span class="claim">授信使用率处于中等偏上水平，结合月均2.8亿元交易体量，反映公司日常经营对银行融资与结算服务存在较稳定依赖，剩余5000万元授信空间可作为业务拓展缓冲。</span><span class="cmeta">[C] CH01 · enterpriseData.basicInfo.creditFacility、transactionSummary · 2025-01-01</span></li>
+</ul></div></details>
+<details><summary>CH02 行业与竞争分析 · 15 条</summary><div class="inside"><ul class="cite-list">
+<li><span class="cid">CIT-0012</span><span class="claim">公司所属行业为制造业（MANUFACTURING），业务涵盖精密加工、智能装备、自动化产线</span><span class="cmeta">[F] CH02 · 客户基础信息 · 2024-01-01</span></li>
+<li><span class="cid">CIT-0013</span><span class="claim">公司处于装备制造环节，位于原材料供应与下游制造企业之间，属中间装备供应商</span><span class="cmeta">[H] CH02 · ASSET-KNOW-INDUSTRY-ANALYSIS · 2024-01-01</span></li>
+<li><span class="cid">CIT-0014</span><span class="claim">公司同时承受上游原材料价格波动与下游资本开支周期的双重影响</span><span class="cmeta">[H] CH02 · ASSET-KNOW-INDUSTRY-ANALYSIS · 2024-01-01</span></li>
+<li><span class="cid">CIT-0015</span><span class="claim">装备制造业需求与下游制造业固定资产投资高度相关，当前缺乏公开统计数据支撑具体景气水平</span><span class="cmeta">[H] CH02 · ASSET-KNOW-INDUSTRY-ANALYSIS · 2024-01-01</span></li>
+<li><span class="cid">CIT-0016</span><span class="claim">公司月均交易流水约2.8亿元</span><span class="cmeta">[B] CH02 · 客户交易汇总 · 2024-01-01</span></li>
+<li><span class="cid">CIT-0017</span><span class="claim">精密加工与智能装备行业进入壁垒中等，竞争主体包括大型装备集团、区域性专精特新企业及外资厂商</span><span class="cmeta">[H] CH02 · ASSET-KNOW-INDUSTRY-ANALYSIS · 2024-01-01</span></li>
+<li><span class="cid">CIT-0018</span><span class="claim">公司注册于浙江省杭州市，注册资本5亿元，成立于2005年3月15日</span><span class="cmeta">[F] CH02 · 客户基础信息 · 2024-01-01</span></li>
+<li><span class="cid">CIT-0019</span><span class="claim">公司在长三角区域具备一定规模基础，但市场份额、主要竞争对手及竞争位次缺乏数据支撑</span><span class="cmeta">[H] CH02 · ASSET-KNOW-INDUSTRY-ANALYSIS · 2024-01-01</span></li>
+<li><span class="cid">CIT-0020</span><span class="claim">制造业受产业升级、智能制造及绿色制造等政策方向影响</span><span class="cmeta">[H] CH02 · ASSET-KNOW-INDUSTRY-ANALYSIS · 2024-01-01</span></li>
+<li><span class="cid">CIT-0021</span><span class="claim">自动化产线向柔性化、数字化方向升级，公司业务方向与该趋势一致</span><span class="cmeta">[H] CH02 · 客户基础信息 · 2024-01-01</span></li>
+<li><span class="cid">CIT-0022</span><span class="claim">本次未提供具体政策文件与监管变化信息</span><span class="cmeta">[H] CH02 · 输入上下文 · 2024-01-01</span></li>
+<li><span class="cid">CIT-0023</span><span class="claim">装备制造领域替代威胁主要来自技术路线更替与客户自建产能</span><span class="cmeta">[H] CH02 · ASSET-KNOW-INDUSTRY-ANALYSIS · 2024-01-01</span></li>
+<li><span class="cid">CIT-0024</span><span class="claim">经营趋势需重点关注产能利用率、订单能见度、钢材与能源价格、库存周转及出口占比五项指标</span><span class="cmeta">[H] CH02 · ASSET-KNOW-INDUSTRY-ANALYSIS · 2024-01-01</span></li>
+<li><span class="cid">CIT-0025</span><span class="claim">公司为长三角区域精密加工与智能装备领域的中型制造企业，具备一定资本规模与经营活跃度</span><span class="cmeta">[C] CH02 · 客户基础信息及交易汇总 · 2024-01-01</span></li>
+<li><span class="cid">CIT-0026</span><span class="claim">公司行业排名、市场份额及核心客户结构尚待补充数据后确认</span><span class="cmeta">[H] CH02 · ASSET-KNOW-INDUSTRY-ANALYSIS · 2024-01-01</span></li>
+</ul></div></details>
+<details><summary>CH03 财务状况与经营能力分析 · 7 条</summary><div class="inside"><ul class="cite-list">
+<li><span class="cid">CIT-0027</span><span class="claim">本次输入中 financialSummary 为空，未提供营收、成本、利润、资产负债及现金流数据，核心财务比率无法计算。</span><span class="cmeta">[F] CH03 · 输入数据 financialSummary（空值） · 2025-01-01</span></li>
+<li><span class="cid">CIT-0028</span><span class="claim">授信总额度 150,000,000 元，已用额度 100,000,000 元，使用率约 66.7%。</span><span class="cmeta">[F] CH03 · 输入数据 creditFacility · 2025-01-01</span></li>
+<li><span class="cid">CIT-0029</span><span class="claim">月均交易量 280,000,000 元。</span><span class="cmeta">[F] CH03 · 输入数据 transactionSummary · 2025-01-01</span></li>
+<li><span class="cid">CIT-0030</span><span class="claim">注册资本 5 亿元，成立于 2005-03-15，注册地浙江省杭州市，主营精密加工、智能装备、自动化产线。</span><span class="cmeta">[F] CH03 · 输入数据 basicInfo · 2025-01-01</span></li>
+<li><span class="cid">CIT-0031</span><span class="claim">授信使用率约 66.7% 表明存在一定存量融资依赖，但不能替代流动比率与资产负债率判断偿债能力。</span><span class="cmeta">[C] CH03 · 输入数据 creditFacility + ASSET-KNOW-FINANCIAL-ANALYSIS · 2025-01-01</span></li>
+<li><span class="cid">CIT-0032</span><span class="claim">月均交易量 2.8 亿元仅为经营规模侧面参照，不等于经营性现金流入，不能据此推断现金流质量。</span><span class="cmeta">[C] CH03 · 输入数据 transactionSummary + ASSET-KNOW-FINANCIAL-ANALYSIS · 2025-01-01</span></li>
+<li><span class="cid">CIT-0033</span><span class="claim">待补充完整财务报表后，按财务分析框架五个维度重新出具本章分析。</span><span class="cmeta">[P] CH03 · ASSET-KNOW-FINANCIAL-ANALYSIS · 2025-01-01</span></li>
+</ul></div></details>
+<details><summary>CH04 风险分析与预警 · 24 条</summary><div class="inside"><ul class="cite-list">
+<li><span class="cid">CIT-0034</span><span class="claim">客户授信总额度为1.5亿元，已用信1亿元，额度使用率约66.7%。</span><span class="cmeta">[F] CH04 · enterpriseData.creditFacility · 2024-06-30</span></li>
+<li><span class="cid">CIT-0035</span><span class="claim">剩余可用额度5,000万元，仍具备一定缓冲空间。</span><span class="cmeta">[C] CH04 · enterpriseData.creditFacility · 2024-06-30</span></li>
+<li><span class="cid">CIT-0036</span><span class="claim">客户月均交易流水约2.8亿元，年化约33.6亿元，相对于1亿元已用信规模流水覆盖倍数较高。</span><span class="cmeta">[C] CH04 · enterpriseData.transactionSummary · 2024-06-30</span></li>
+<li><span class="cid">CIT-0037</span><span class="claim">交易流水不等于可支配现金流，且未获取财务报表，无法验证盈利质量、资产负债结构与经营性现金流真实性。</span><span class="cmeta">[H] CH04 · 本章分析假设 · 2024-06-30</span></li>
+<li><span class="cid">CIT-0038</span><span class="claim">额度使用率66.7%，若客户经营出现波动，剩余额度可能不足以覆盖其流动性缺口，需关注追加提款需求。</span><span class="cmeta">[C] CH04 · enterpriseData.creditFacility · 2024-06-30</span></li>
+<li><span class="cid">CIT-0039</span><span class="claim">财务明细缺失，无法计算资产负债率、流动比率、利息保障倍数等关键偿债指标，信用风险评级缺乏定量基础。</span><span class="cmeta">[H] CH04 · 本章分析假设 · 2024-06-30</span></li>
+<li><span class="cid">CIT-0040</span><span class="claim">客户为制造业企业，固定资产与存货占比通常较高，抵押物价值与变现能力对风险缓释至关重要，但未获取担保与抵押信息。</span><span class="cmeta">[C] CH04 · enterpriseData.basicInfo · 2024-06-30</span></li>
+<li><span class="cid">CIT-0041</span><span class="claim">客户所属制造业，主营精密加工、智能装备与自动化产线。</span><span class="cmeta">[F] CH04 · enterpriseData.basicInfo · 2024-06-30</span></li>
+<li><span class="cid">CIT-0042</span><span class="claim">该细分领域与下游制造业资本开支高度相关，具有明显周期性。</span><span class="cmeta">[C] CH04 · 行业常识推断 · 2024-06-30</span></li>
+<li><span class="cid">CIT-0043</span><span class="claim">未获取行业研究报告，无法对行业景气度、竞争格局与价格趋势作出有依据的判断。</span><span class="cmeta">[H] CH04 · 本章分析假设 · 2024-06-30</span></li>
+<li><span class="cid">CIT-0044</span><span class="claim">若客户存在出口业务或进口设备采购，则面临汇率敞口，但未获取其收入地域结构与外币资产负债信息。</span><span class="cmeta">[H] CH04 · 本章分析假设 · 2024-06-30</span></li>
+<li><span class="cid">CIT-0045</span><span class="claim">行业报告缺失，无法评估下游需求变化对客户订单与回款的影响。</span><span class="cmeta">[H] CH04 · 本章分析假设 · 2024-06-30</span></li>
+<li><span class="cid">CIT-0046</span><span class="claim">制造业资本开支周期下行时，智能装备类企业订单确认与验收周期拉长，可能引致应收账款周转放缓。</span><span class="cmeta">[C] CH04 · enterpriseData.basicInfo · 2024-06-30</span></li>
+<li><span class="cid">CIT-0047</span><span class="claim">未获取客户治理结构、内部控制评价及关键人员变动信息，无法评估其操作风险管理水平。</span><span class="cmeta">[H] CH04 · 本章分析假设 · 2024-06-30</span></li>
+<li><span class="cid">CIT-0048</span><span class="claim">客户月均交易流水2.8亿元，交易频次与金额较大，需关注资金归集、关联交易与贸易背景真实性。</span><span class="cmeta">[C] CH04 · enterpriseData.transactionSummary · 2024-06-30</span></li>
+<li><span class="cid">CIT-0049</span><span class="claim">关联交易与资金占用情况不明，存在资金挪用或虚假贸易的操作风险隐患。</span><span class="cmeta">[H] CH04 · 本章分析假设 · 2024-06-30</span></li>
+<li><span class="cid">CIT-0050</span><span class="claim">大额高频交易对银行结算与贷后监控系统提出较高要求，需确保资金流向可追踪。</span><span class="cmeta">[C] CH04 · enterpriseData.transactionSummary · 2024-06-30</span></li>
+<li><span class="cid">CIT-0051</span><span class="claim">未获取针对该客户或其行业的监管处罚、监管新规等变动信息。</span><span class="cmeta">[F] CH04 · publicData.regulatoryChanges · 2024-06-30</span></li>
+<li><span class="cid">CIT-0052</span><span class="claim">客户注册于浙江省杭州市，成立于2005年，注册资本5亿元，经营范围涵盖精密加工、智能装备与自动化产线。</span><span class="cmeta">[F] CH04 · enterpriseData.basicInfo · 2024-06-30</span></li>
+<li><span class="cid">CIT-0053</span><span class="claim">未见明显超范围经营迹象，但无法排除环保、安全生产、出口管制等专项合规风险。</span><span class="cmeta">[H] CH04 · 本章分析假设 · 2024-06-30</span></li>
+<li><span class="cid">CIT-0054</span><span class="claim">制造业企业通常面临环保与安全生产监管要求，若发生处罚可能影响其持续经营与银行授信条件。</span><span class="cmeta">[H] CH04 · 本章分析假设 · 2024-06-30</span></li>
+<li><span class="cid">CIT-0055</span><span class="claim">智能装备涉及技术出口或进口管制，需核实其跨境业务合规性。</span><span class="cmeta">[H] CH04 · 本章分析假设 · 2024-06-30</span></li>
+<li><span class="cid">CIT-0056</span><span class="claim">综合来看，客户授信敞口处于可控区间，交易流水对已用信形成一定覆盖，但关键信息缺失使定量评估无法完成。</span><span class="cmeta">[C] CH04 · 本章综合分析 · 2024-06-30</span></li>
+<li><span class="cid">CIT-0057</span><span class="claim">建议在补充资料后更新本章风险评级，并将额度使用率、交易流水波动与监管处罚列为持续监控指标。</span><span class="cmeta">[P] CH04 · 本章建议 · 2024-06-30</span></li>
+</ul></div></details>
+<details><summary>CH05 客户需求识别与优先级排序 · 14 条</summary><div class="inside"><ul class="cite-list">
+<li><span class="cid">CIT-0058</span><span class="claim">华东精工装备集团有限公司为制造业客户，注册于浙江省杭州市，成立于2005-03-15，注册资本5亿元，经营范围涵盖精密加工、智能装备、自动化产线</span><span class="cmeta">[F] CH05 · 客户基础信息 · 2024-01-01</span></li>
+<li><span class="cid">CIT-0059</span><span class="claim">客户授信总额度1.5亿元，已用1亿元，剩余可用额度5000万元</span><span class="cmeta">[F] CH05 · 授信台账 · 2024-01-01</span></li>
+<li><span class="cid">CIT-0060</span><span class="claim">客户月均交易量约2.8亿元</span><span class="cmeta">[F] CH05 · 交易汇总 · 2024-01-01</span></li>
+<li><span class="cid">CIT-0061</span><span class="claim">本次任务上下文中交互记忆与交互历史均为空，无客户显性诉求的直接记录</span><span class="cmeta">[F] CH05 · interactionMemory/interactionHistory · 2024-01-01</span></li>
+<li><span class="cid">CIT-0062</span><span class="claim">客户存在对剩余授信额度使用效率的关注</span><span class="cmeta">[C] CH05 · 授信台账 · 2024-01-01</span></li>
+<li><span class="cid">CIT-0063</span><span class="claim">客户在高频大额交易下存在结算效率与短期流动性管理需求</span><span class="cmeta">[C] CH05 · 交易汇总 · 2024-01-01</span></li>
+<li><span class="cid">CIT-0064</span><span class="claim">客户作为装备制造企业可能存在设备购置与产线改造的中长期融资需求</span><span class="cmeta">[C] CH05 · 客户基础信息 · 2024-01-01</span></li>
+<li><span class="cid">CIT-0065</span><span class="claim">客户可能存在供应链金融与应收账款融资需求</span><span class="cmeta">[C] CH05 · 行业属性推导 · 2024-01-01</span></li>
+<li><span class="cid">CIT-0066</span><span class="claim">客户可能存在汇率与大宗商品价格风险管理需求</span><span class="cmeta">[H] CH05 · 行业属性推导 · 2024-01-01</span></li>
+<li><span class="cid">CIT-0067</span><span class="claim">客户可能存在授信品种结构优化需求</span><span class="cmeta">[H] CH05 · 授信台账 · 2024-01-01</span></li>
+<li><span class="cid">CIT-0068</span><span class="claim">需求优先级矩阵中N1、N2为P1优先级，N3、N4为P2，N5、N6为P3</span><span class="cmeta">[C] CH05 · 本章需求优先级矩阵推导 · 2024-01-01</span></li>
+<li><span class="cid">CIT-0069</span><span class="claim">计划安排客户访谈逐项确认N1–N4的真实性与紧迫度</span><span class="cmeta">[P] CH05 · 本章后续验证计划 · 2024-01-01</span></li>
+<li><span class="cid">CIT-0070</span><span class="claim">计划调取授信品种使用明细与交易流水结构以验证N2、N5</span><span class="cmeta">[P] CH05 · 本章后续验证计划 · 2024-01-01</span></li>
+<li><span class="cid">CIT-0071</span><span class="claim">计划补充行业报告与新闻事件以验证N3、N6的行业驱动因素</span><span class="cmeta">[P] CH05 · 本章后续验证计划 · 2024-01-01</span></li>
+</ul></div></details>
+<details><summary>CH06 服务方案设计 · 12 条</summary><div class="inside"><ul class="cite-list">
+<li><span class="cid">CIT-0072</span><span class="claim">客户为华东精工装备集团有限公司，制造业，注册地浙江省杭州市，注册资本5亿元，成立于2005-03-15，经营范围涵盖精密加工、智能装备、自动化产线</span><span class="cmeta">[F] CH06 · 客户基础信息 · 2026-07-09</span></li>
+<li><span class="cid">CIT-0073</span><span class="claim">客户已获批授信总额度1.5亿元，已用信1亿元</span><span class="cmeta">[F] CH06 · 客户授信汇总 · 2026-07-09</span></li>
+<li><span class="cid">CIT-0074</span><span class="claim">客户月均交易量约2.8亿元</span><span class="cmeta">[F] CH06 · 客户交易汇总 · 2026-07-09</span></li>
+<li><span class="cid">CIT-0075</span><span class="claim">本次输入中财务摘要、行业报告、新闻事件、监管变化、历史交互记录与交互记忆均为空</span><span class="cmeta">[F] CH06 · 输入上下文完整性核查 · 2026-07-09</span></li>
+<li><span class="cid">CIT-0076</span><span class="claim">主方案以现有1.5亿元授信额度为锚，围绕月均2.8亿元交易体量提供结算+授信+资金管理一体化服务</span><span class="cmeta">[C] CH06 · 客户授信与交易汇总 · 2026-07-09</span></li>
+<li><span class="cid">CIT-0077</span><span class="claim">剩余5000万元额度可按项目制分批启用</span><span class="cmeta">[C] CH06 · 客户授信汇总 · 2026-07-09</span></li>
+<li><span class="cid">CIT-0078</span><span class="claim">主方案适用条件为客户授信状态正常、无重大负面舆情且配合提供财务与经营数据</span><span class="cmeta">[H] CH06 · 方案设计假设 · 2026-07-09</span></li>
+<li><span class="cid">CIT-0079</span><span class="claim">主方案预期效果为结算主账户归集率提升、用信响应时效缩短、客户综合贡献度提升</span><span class="cmeta">[P] CH06 · 方案设计计划 · 2026-07-09</span></li>
+<li><span class="cid">CIT-0080</span><span class="claim">备选方案为项目制专项融资，触发条件为客户提出明确项目投资计划且主方案额度不足</span><span class="cmeta">[H] CH06 · 方案设计假设 · 2026-07-09</span></li>
+<li><span class="cid">CIT-0081</span><span class="claim">已用信1亿元占已批额度约66.7%，剩余额度有限</span><span class="cmeta">[C] CH06 · 客户授信汇总 · 2026-07-09</span></li>
+<li><span class="cid">CIT-0082</span><span class="claim">缺乏月度交易分布数据，无法评估季节性波动影响</span><span class="cmeta">[C] CH06 · 客户交易汇总 · 2026-07-09</span></li>
+<li><span class="cid">CIT-0083</span><span class="claim">本章所有服务内容与预期效果均为计划性表述，未经G3审批不得对外承诺</span><span class="cmeta">[P] CH06 · 本章纪律要求 · 2026-07-09</span></li>
+</ul></div></details>
+<details><summary>CH07 产品推荐与适配 · 12 条</summary><div class="inside"><ul class="cite-list">
+<li><span class="cid">CIT-0084</span><span class="claim">本次上下文未传入产品推荐子方案版本（ProductRecommendationProposalVersion）</span><span class="cmeta">[C] CH07 · GITS 上下文 · 2026-07-10</span></li>
+<li><span class="cid">CIT-0085</span><span class="claim">本次上下文未传入版本化产品解读快照（ProductInterpretationVersion）</span><span class="cmeta">[C] CH07 · GITS 上下文 · 2026-07-10</span></li>
+<li><span class="cid">CIT-0086</span><span class="claim">releaseBlockedUntil 未满足，产品段落仅引用 SP-20 既有知识资产</span><span class="cmeta">[C] CH07 · SP-20 章节纪律 · 2026-07-10</span></li>
+<li><span class="cid">CIT-0087</span><span class="claim">客户为华东精工装备集团有限公司，属制造业，主营精密加工、智能装备、自动化产线，注册于浙江省杭州市，注册资本 5 亿元，成立于 2005-03-15</span><span class="cmeta">[F] CH07 · GITS 上下文 basicInfo · 2026-07-10</span></li>
+<li><span class="cid">CIT-0088</span><span class="claim">授信已批复总额度 1.5 亿元，已用 1 亿元，剩余可用额度约 0.5 亿元</span><span class="cmeta">[C] CH07 · GITS 上下文 creditFacility（totalApproved 150,000,000；totalUsed 100,000,000） · 2026-07-10</span></li>
+<li><span class="cid">CIT-0089</span><span class="claim">客户月均交易量约 2.8 亿元</span><span class="cmeta">[F] CH07 · GITS 上下文 transactionSummary · 2026-07-10</span></li>
+<li><span class="cid">CIT-0090</span><span class="claim">客户剩余可用额度约 0.5 亿元，若存在新增融资需求可优先在既有授信框架内适配循环类或专项授信产品</span><span class="cmeta">[C] CH07 · SP-20 知识资产 + creditFacility · 2026-07-10</span></li>
+<li><span class="cid">CIT-0091</span><span class="claim">客户月均交易量约 2.8 亿元，具备结算、现金管理、供应链支付类产品的适配基础</span><span class="cmeta">[C] CH07 · SP-20 知识资产 + transactionSummary · 2026-07-10</span></li>
+<li><span class="cid">CIT-0092</span><span class="claim">客户业务涵盖精密加工、智能装备与自动化产线，可关注与设备采购、产线升级相关的场景化产品</span><span class="cmeta">[C] CH07 · SP-20 知识资产 + basicInfo.businessScope · 2026-07-10</span></li>
+<li><span class="cid">CIT-0093</span><span class="claim">在正式产品方案确定前可补充授信额度使用情况定期回顾、结算账户与交易流水对账服务、行业政策与监管变化跟踪提示等非产品服务</span><span class="cmeta">[P] CH07 · SP-20 知识资产 · 2026-07-10</span></li>
+<li><span class="cid">CIT-0094</span><span class="claim">上述产品方向均为推断性结论，须在版本化产品推荐子方案与产品解读快照传入并经人工决定后方可形成正式推荐</span><span class="cmeta">[C] CH07 · SP-20 章节纪律 · 2026-07-10</span></li>
+<li><span class="cid">CIT-0095</span><span class="claim">各产品的准入条件、所需材料、风险揭示与销售边界尚未取得版本化解读，暂不能对外承诺</span><span class="cmeta">[C] CH07 · SP-20 知识资产 · 2026-07-10</span></li>
+</ul></div></details>
+<details><summary>CH08 实施路径 · 12 条</summary><div class="inside"><ul class="cite-list">
+<li><span class="cid">CIT-0096</span><span class="claim">客户为制造业企业，注册地浙江省杭州市，成立于2005-03-15，注册资本5亿元</span><span class="cmeta">[F] CH08 · 客户基础信息（CUST-CORP-0001） · 2025-01-01</span></li>
+<li><span class="cid">CIT-0097</span><span class="claim">客户授信总额1.5亿元，已用1亿元</span><span class="cmeta">[F] CH08 · 客户授信信息（CUST-CORP-0001） · 2025-01-01</span></li>
+<li><span class="cid">CIT-0098</span><span class="claim">客户月均交易量2.8亿元</span><span class="cmeta">[F] CH08 · 客户交易信息（CUST-CORP-0001） · 2025-01-01</span></li>
+<li><span class="cid">CIT-0099</span><span class="claim">授信使用率约为66.7%</span><span class="cmeta">[C] CH08 · 基于授信信息计算（已用1亿/已批1.5亿） · 2025-01-01</span></li>
+<li><span class="cid">CIT-0100</span><span class="claim">30天内完成项目启动、现状诊断与KPI基线建立</span><span class="cmeta">[P] CH08 · 本章实施计划 · 2025-01-01</span></li>
+<li><span class="cid">CIT-0101</span><span class="claim">90天内完成流程蓝图设计并选取自动化产线开展试点</span><span class="cmeta">[P] CH08 · 本章实施计划 · 2025-01-01</span></li>
+<li><span class="cid">CIT-0102</span><span class="claim">180天内完成推广、制度固化与结项评估</span><span class="cmeta">[P] CH08 · 本章实施计划 · 2025-01-01</span></li>
+<li><span class="cid">CIT-0103</span><span class="claim">180天内授信使用率提升至75%</span><span class="cmeta">[P] CH08 · 本章KPI计划 · 2025-01-01</span></li>
+<li><span class="cid">CIT-0104</span><span class="claim">180天内月均交易量增长8%</span><span class="cmeta">[H] CH08 · 本章KPI假设 · 2025-01-01</span></li>
+<li><span class="cid">CIT-0105</span><span class="claim">90天内主数据标准覆盖率达到30%，180天达到80%</span><span class="cmeta">[H] CH08 · 本章KPI假设 · 2025-01-01</span></li>
+<li><span class="cid">CIT-0106</span><span class="claim">设立双周例会与月度steering committee治理机制</span><span class="cmeta">[P] CH08 · 本章治理建议 · 2025-01-01</span></li>
+<li><span class="cid">CIT-0107</span><span class="claim">三条业务线并行可能导致资源分散，采取先试点后推广策略</span><span class="cmeta">[H] CH08 · 本章风险分析 · 2025-01-01</span></li>
+</ul></div></details>
+<h3>边界限制 / LIMITATIONS · 1 项</h3>
+<ul class="plain-list">
+<li>ContextPackage 50KB 上限；行业框架为演示粒度；交互记忆 Top-N 裁剪。</li>
+</ul>
+<h3>规则违规 / RULE VIOLATIONS · 0 项</h3>
+<ul class="plain-list"><li>回包未返回规则违规项。</li></ul>
+<p class="annex-note">50 项待确认已按所属章列于各章末尾；可用浏览器打印功能导出 PDF。</p>
+</section>
+<footer class="sheet-foot"><span>本页为静态导出，正文与附录逐字取自 KERT SP-20 回包，不写入任何业务对象。属非正式草稿，仅供人工审阅。</span><span class="mono">RUN-PROPOSAL-20261209074508 · 2026-12-09T07:45:40Z</span></footer>
+</article></main></div>
+</body>
+</html>

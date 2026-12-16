@@ -1,0 +1,32 @@
+[PASS] W6 PLAN 已落盘  <- W6-PLAN.md
+[FAIL] CTR-ONTO1-PROJECTION-001 已注册  <- CONTRACT_INDEX.yaml
+[FAIL] 投影合同源存在  <- /home/szf/dev/gits-cbanking/specs/ontology/l1-abox-projection.schema.json
+[FAIL] 归一化制品存在  <- /home/szf/dev/gits-cbanking/generated/ontology/l1-abox-projection.schema.json
+[FAIL] 投影合同入 contract-catalog  <- contract-catalog.json
+[FAIL] 投影正例夹具存在  <- /home/szf/dev/gits-cbanking/specs/ontology/examples/l1-abox-projection-positive.json
+[FAIL] 投影负例夹具存在  <- /home/szf/dev/gits-cbanking/specs/ontology/examples/l1-abox-projection-negative.json
+[FAIL] GITS 侧投影实例存在  <- /home/szf/dev/gits-cbanking/specs/ontology/instances/projection-L1-GITS.json
+[FAIL] S4 消费切换处置表存在  <- /home/szf/dev/gits-cbanking/loops/ONTO1-unattended-longhaul/memory/waves/W6-S4-CONSUMPTION-TABLE.md
+[FAIL] W6 夹具校验器留证  <- evidence/W6-projection-validator-*.log
+[FAIL] W6 generate 证据（exit=0）  <- evidence/W6-generate-*.log
+[FAIL] W6 check 证据（exit=0）  <- evidence/W6-check-*.log
+[FAIL] W6 contract-verify 证据（exit=0）  <- evidence/W6-contract-verify-*.log
+[FAIL] W6 ITER 红测留证（exit=2）  <- evidence/W6-ITER-red-consumption-*.log
+[FAIL] W6 红测先登记 FAILURES.md  <- FAILURES.md
+[PASS] qa_actor 仍为空  <- STATE.json.qa_actor
+[PASS] Loop 仍 in_progress 未阻塞  <- STATE.json
+[PASS] 未记 QA_PASS  <- EVIDENCE.json
+[PASS] 未伪造签名  <- authorization-receipt.signedBy
+[PASS] gate_state.current 未提升  <- ontology-split/LOOP.yaml:19
+[PASS] 基线本体哈希未漂移  <- gits-core.owl.ttl
+[PASS] 四条 migration_status 未改  <- CONTRACT_INDEX.yaml
+[PASS] LOOP scope 未私改  <- LOOP.yaml.scope.include
+[PASS] W5 形状合同仍在册  <- CONTRACT_INDEX.yaml
+[PASS] W5 形状源仍在  <- shacl.ttl
+[PASS] W5 判定表仍在  <- W5-ACCEPTANCE-TABLE.md
+[PASS] hard veto 第 36 行原文保留  <- 三方评审:36
+[PASS] hard veto 第 62 行原文保留  <- 三方评审:62
+[PASS] hard veto 第 79 行原文保留  <- 三方评审:79
+W6-consumption-test: FAIL (15/29)
+FAILED_CHECKS=CTR-ONTO1-PROJECTION-001 已注册; 投影合同源存在; 归一化制品存在; 投影合同入 contract-catalog; 投影正例夹具存在; 投影负例夹具存在; GITS 侧投影实例存在; S4 消费切换处置表存在; W6 夹具校验器留证; W6 generate 证据（exit=0）; W6 check 证据（exit=0）; W6 contract-verify 证据（exit=0）; W6 ITER 红测留证（exit=2）; W6 红测先登记 FAILURES.md
+EXIT_CODE=2

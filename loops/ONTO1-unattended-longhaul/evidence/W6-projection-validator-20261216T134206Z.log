@@ -1,0 +1,9 @@
+POSITIVE_ERRORS=0
+NEGATIVE_ERRORS=4
+NEGATIVE_VIOLATION=[] :: Additional properties are not allowed ('effective' was unexpected)
+NEGATIVE_VIOLATION=['contentHash'] :: 'NOT_A_HASH' does not match '^[0-9a-f]{64}$'
+NEGATIVE_VIOLATION=['hostingRepo'] :: 'Leibniz-KERT' is not one of ['gits-cbanking']
+NEGATIVE_VIOLATION=['projectionOf'] :: 'CTR-ONTO1-ABOX-001' was expected
+INSTANCE_ERRORS=0
+W6-projection-validator: PASS (正例/实例须 0 错、负例须 >0 错)
+EXIT_CODE=0

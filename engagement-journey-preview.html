@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>访前包预览 · 经营旅程 P14 · 静态预览</title>
+<style>:root {
+  /* Foundational palette — theme.css */
+  --v8-dark: #0B2440;
+  --v8-blue: #0048D8;
+  --v8-blue-light: #3368E0;
+  --v8-blue-deep: #003BB3;
+  --v8-teal: #18A890;
+  --v8-amber: #F39C12;
+  --v8-canvas: #F5F7FB;
+  --v8-paper: #FFFFFF;
+  --v8-soft: #F7F9FD;
+  --v8-line: #E8ECF4;
+  --v8-line-strong: #D0D6E0;
+  --v8-ink: #1A2438;
+  --v8-muted: #4A5568;
+  --v8-faint: #7A8899;
+  --v8-nav-hover-bg: #F0F4FC;
+
+  --brand-primary: var(--v8-blue);
+  --brand-primary-light: var(--v8-blue-light);
+  --brand-primary-lighter: #EEF3FE;
+  --brand-primary-dark: var(--v8-blue-deep);
+  --brand-accent: var(--v8-teal);
+  --brand-gold: var(--v8-amber);
+  --brand-navy: var(--v8-dark);
+
+  --ink-300: #D0D6E0;
+  --brand-100: #DBE6FF;
+  --ok-700: #148F7B;
+  --warn-600: #F39C12;
+  --warn-700: #C87F0A;
+  --danger-700: #C0392B;
+
+  --bg-page: var(--v8-canvas);
+  --bg-surface: var(--v8-paper);
+  --bg-surface-soft: var(--v8-soft);
+  --bg-hover: var(--v8-nav-hover-bg);
+  --bg-active: #DBE6FF;
+  --border-light: var(--v8-line);
+  --border-normal: var(--v8-line-strong);
+  --text-primary: var(--v8-ink);
+  --text-secondary: var(--v8-muted);
+  --text-tertiary: var(--v8-faint);
+  --text-inverse: #FFFFFF;
+
+  --color-success: #18A890;
+  --color-success-bg: #EEF9F6;
+  --color-success-border: #B8E3DA;
+  --color-warning: #C87F0A;
+  --color-warning-bg: #FFF8EC;
+  --color-warning-border: #F7E2B8;
+  --color-danger: #C0392B;
+  --color-danger-bg: #FDF3F1;
+  --color-danger-border: #F5C0B8;
+  --color-info: #0048D8;
+  --color-info-bg: #EEF3FE;
+  --color-info-border: #B8C9F2;
+  --risk-high: #C0392B;
+  --risk-medium: #C87F0A;
+  --risk-low: #18A890;
+
+  --c1: #0048D8; --c2: #3368E0; --c3: #18A890;
+  --c4: #F39C12; --c5: #60C0A8; --c6: #E74C3C;
+
+  --radius-xs: 4px; --radius-sm: 6px; --radius-md: 8px;
+  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.04);
+  --shadow-md: 0 2px 8px rgba(16, 24, 40, 0.06);
+  --shadow-lg: 0 6px 18px rgba(16, 24, 40, 0.10);
+  --shadow-xl: 0 12px 40px rgba(16, 24, 40, 0.16);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'PingFang SC', monospace;
+
+  /* 预览页别名 → 项目语义 token（版式 CSS 保持不变） */
+  --page: var(--bg-page);
+  --paper: var(--bg-surface);
+  --ink: var(--text-primary);
+  --muted: var(--text-secondary);
+  --line: var(--border-light);
+  --soft: var(--bg-surface-soft);
+  --navy: var(--v8-dark);
+  --blue: var(--brand-primary);
+  --blue-soft: var(--color-info-bg);
+  --teal: var(--ok-700);
+  --teal-soft: var(--color-success-bg);
+  --amber: var(--warn-600);
+  --amber-ink: var(--warn-700);
+  --amber-soft: var(--color-warning-bg);
+  --orange: var(--warn-600);
+  --red: var(--color-danger);
+  --red-soft: var(--color-danger-bg);
+  --green: var(--color-success);
+  --slate: var(--ink-300);
+  --sans: var(--font-sans);
+  --mono: var(--font-mono);
+}
+
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--blue); color: #FFFFFF; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+a { color: var(--blue); text-underline-offset: 3px; }
+.num, .kpi-value, .bar-value, .axis-label, .matrix-code, .gate-id { font-variant-numeric: tabular-nums; }
+
+/* ── 顶部导航（文档索引） ── */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(255,255,255,.97);
+  border-bottom: 2px solid var(--blue);
+  box-shadow: 0 2px 8px rgba(11,46,79,.05);
+}
+.topbar-inner { max-width: 1060px; margin: 0 auto; padding: 8px 20px; display: flex; align-items: center; gap: 18px; }
+.topbar-brand { font-size: 12.5px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+.topbar-brand span { color: var(--blue); }
+.nav-links { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; }
+.nav-links a {
+  padding: 4px 9px; border-radius: 2px; font-size: 11.5px; white-space: nowrap;
+  text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent;
+}
+.nav-links a:hover { color: var(--blue); background: var(--blue-soft); border-bottom-color: var(--blue); }
+.nav-links a .nav-code { font-family: var(--mono); font-size: 10px; margin-right: 4px; }
+.topbar-status { margin-left: auto; white-space: nowrap; font-size: 10.5px; font-weight: 700; color: var(--amber-ink); background: var(--amber-soft); border: 1px solid var(--amber); padding: 3px 8px; border-radius: 2px; }
+
+/* ── 纸张 ── */
+.sheet { max-width: 980px; margin: 26px auto 60px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(11,46,79,.05), 0 16px 40px rgba(11,46,79,.07); }
+.sheet-head { border-top: 4px solid var(--navy); }
+
+/* ── 封面 ── */
+.cover { padding: 40px 48px 30px; border-bottom: 1px solid var(--line); }
+.doc-line { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; color: var(--muted); letter-spacing: .04em; }
+.doc-line .mono { font-family: var(--mono); }
+.cover-title { margin: 26px 0 0; font-size: clamp(26px, 3.4vw, 38px); font-weight: 700; line-height: 1.35; letter-spacing: -.01em; text-wrap: balance; }
+.cover-rule { width: 68px; height: 3px; background: var(--blue); margin: 18px 0 16px; }
+.cover-meta { margin: 0; font-family: var(--mono); font-size: 11.5px; color: var(--muted); line-height: 1.9; }
+.status-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
+.badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 2px; border: 1px solid var(--line); background: var(--soft); color: var(--muted); }
+.badge.warn { color: var(--amber-ink); background: var(--amber-soft); border-color: var(--amber); }
+.badge.danger { color: #C0392B; background: var(--red-soft); border-color: #F5C0B8; }
+.badge.ok { color: var(--teal); background: var(--teal-soft); border-color: #B8E3DA; }
+.badge.info { color: var(--navy); background: var(--blue-soft); border-color: #B8C9F2; }
+.cover-notice { margin: 18px 0 0; padding: 11px 14px; background: var(--amber-soft); border: 1px solid var(--amber); font-size: 12.5px; color: var(--amber-ink); line-height: 1.7; }
+
+/* ── 四格指标卡 ── */
+.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.kpi { padding: 16px 18px; border-right: 1px solid var(--line); }
+.kpi:last-child { border-right: 0; }
+.kpi-label { display: block; font-size: 11px; color: var(--muted); }
+.kpi-value { display: block; margin: 4px 0 2px; font-family: var(--mono); font-size: clamp(19px, 2.2vw, 25px); font-weight: 700; letter-spacing: -.02em; color: var(--navy); }
+.kpi-value.accent { color: var(--blue); }
+.kpi-note { display: block; font-size: 10.5px; color: var(--muted); }
+
+/* ── 图表通用 ── */
+.figure { padding: 24px 48px 6px; }
+.figure-title { margin: 0 0 4px; font-size: 14px; font-weight: 700; color: var(--ink); }
+.figure-sub { margin: 0 0 16px; font-size: 11.5px; color: var(--muted); line-height: 1.7; }
+.figure-note { margin: 10px 0 0; font-size: 11px; color: var(--muted); line-height: 1.7; }
+.legend { display: flex; flex-wrap: wrap; gap: 7px 16px; margin: 12px 0 0; }
+.legend span { display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+.legend i { width: 9px; height: 9px; border-radius: 1px; display: inline-block; }
+.dot-F { background: var(--teal); } .dot-C { background: var(--blue); }
+.dot-H { background: var(--orange); } .dot-P { background: var(--navy); }
+.dot-B { background: var(--slate); } .dot-A { background: #60C0A8; }
+.seg-F { background: var(--teal); } .seg-C { background: var(--blue); }
+.seg-H { background: var(--orange); } .seg-P { background: var(--navy); }
+.seg-B { background: var(--slate); } .seg-A { background: #60C0A8; }
+
+/* 额度结构堆叠条 */
+.stack-wrap { position: relative; margin: 26px 0 6px; }
+.stack { display: flex; height: 34px; background: var(--soft); border: 1px solid var(--line); overflow: hidden; }
+.stack-seg { display: flex; align-items: center; padding: 0 10px; color: #FFFFFF; font-family: var(--mono); font-size: 12px; font-weight: 700; white-space: nowrap; animation: grow .8s cubic-bezier(.2,.8,.2,1) both; }
+.stack-seg.used { background: var(--blue); animation-delay: .05s; }
+.stack-seg.remain { background: #B8C9F2; color: var(--navy); animation-delay: .18s; }
+.stack-threshold { position: absolute; top: -8px; bottom: -8px; width: 0; border-left: 2px dashed var(--red); }
+.stack-threshold span { position: absolute; top: -18px; left: 5px; font-size: 10px; color: var(--red); white-space: nowrap; font-family: var(--mono); }
+.axis { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 6px; }
+@keyframes grow { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* 水平条形图 */
+.bar-chart { display: flex; flex-direction: column; gap: 9px; margin: 6px 0 4px; }
+.bar-row { display: grid; grid-template-columns: 190px minmax(0,1fr) 62px; gap: 10px; align-items: center; }
+.bar-label { font-size: 11.5px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-label .bar-code { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-right: 6px; }
+.bar-track { height: 16px; background: var(--soft); border: 1px solid var(--line); position: relative; }
+.bar-fill { height: 100%; min-width: 2px; }
+.bar-fill.cite { background: var(--blue); }
+.bar-fill.unknown { background: var(--orange); }
+.bar-fill.flag-C { background: var(--blue); }
+.bar-fill.flag-H { background: var(--orange); }
+.bar-fill.dual-cite { background: var(--blue); }
+.bar-fill.dual-unknown { background: var(--orange); }
+.bar-value { text-align: right; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+.dual-bars { display: flex; flex-direction: column; gap: 3px; }
+.dual-bars .bar-track { height: 7px; }
+
+/* 100% 堆叠构成条 */
+.stack100 { display: flex; height: 20px; width: 100%; background: var(--soft); border: 1px solid var(--line); overflow: hidden; }
+.stack100 .part { display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-family: var(--mono); font-size: 9.5px; font-weight: 700; min-width: 2px; }
+.stack100 .part.seg-B { color: var(--navy); }
+.stack100 .part.seg-H { color: #C87F0A; }
+
+/* 矩阵 */
+.matrix { display: grid; grid-template-columns: 92px repeat(3, minmax(0,1fr)); border-top: 2px solid var(--navy); border-left: 1px solid var(--line); }
+.matrix-head { padding: 8px 10px; background: var(--soft); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 11px; font-weight: 700; color: var(--muted); text-align: center; }
+.matrix-rowhead { padding: 10px 8px; background: var(--soft); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 11px; font-weight: 700; color: var(--muted); display: flex; align-items: center; justify-content: center; text-align: center; }
+.matrix-cell { min-height: 84px; padding: 8px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 5px; }
+.matrix-cell.empty { align-items: center; justify-content: center; color: var(--slate); font-size: 16px; }
+.matrix-item { background: var(--soft); border: 1px solid var(--line); padding: 6px 8px; font-size: 11px; line-height: 1.5; }
+.matrix-code { font-weight: 700; color: var(--navy); margin-right: 5px; }
+.priority { display: inline-block; font-family: var(--mono); font-size: 9.5px; font-weight: 700; padding: 0 5px; margin-right: 5px; border-radius: 1px; }
+.priority.p1 { color: #FFFFFF; background: var(--blue); }
+.priority.p2 { color: var(--navy); background: #DBE6FF; }
+.priority.p3 { color: var(--muted); background: #E8ECF4; }
+
+/* 甘特 */
+.gantt { display: flex; border: 1px solid var(--line); margin: 8px 0 4px; }
+.gantt-phase { padding: 12px 10px 10px; border-right: 1px solid var(--line); position: relative; }
+.gantt-phase:last-child { border-right: 0; }
+.gantt-phase.p1 { width: 16.7%; background: var(--blue-soft); }
+.gantt-phase.p2 { width: 33.3%; background: #F0F4FC; }
+.gantt-phase.p3 { width: 50%; background: var(--soft); }
+.gantt-name { font-size: 11.5px; font-weight: 700; color: var(--navy); }
+.gantt-count { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+.gantt-ms { display: inline-block; margin-top: 8px; font-family: var(--mono); font-size: 9.5px; font-weight: 700; color: #FFFFFF; background: var(--navy); padding: 1px 5px; }
+.gantt-axis { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; color: var(--muted); }
+
+/* 折线图 */
+.linechart { width: 100%; height: auto; display: block; }
+.linechart .grid { stroke: var(--line); stroke-width: 1; }
+.linechart .gridline-label { fill: var(--muted); font-family: var(--mono); font-size: 10px; }
+.linechart .xlabel { fill: var(--muted); font-size: 11px; font-family: var(--sans); }
+.linechart .baseline { stroke: var(--blue); stroke-width: 2.5; fill: none; }
+.linechart .planline { stroke: var(--orange); stroke-width: 2.5; stroke-dasharray: 6 4; fill: none; }
+.linechart .pt { fill: #FFFFFF; stroke: var(--blue); stroke-width: 2.5; }
+.linechart .pt-plan { fill: #FFFFFF; stroke: var(--orange); stroke-width: 2.5; }
+.linechart .pt-label { fill: var(--ink); font-family: var(--mono); font-size: 10.5px; font-weight: 700; }
+.linechart .axis-line { stroke: var(--muted); stroke-width: 1; }
+.chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
+.chart-cell { border: 1px solid var(--line); padding: 12px 14px 8px; }
+.chart-cell h4 { margin: 0 0 2px; font-size: 12px; font-weight: 700; }
+.chart-cell p { margin: 0 0 6px; font-size: 10.5px; color: var(--muted); }
+
+/* 数据表格 */
+.table-wrap { overflow-x: auto; margin: 14px 0 0; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 520px; }
+.data-table thead th { background: var(--soft); border-top: 2px solid var(--navy); border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.data-table tbody td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.65; }
+.data-table tbody tr:hover { background: #F0F4FC; }
+.data-table td.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.data-table td.neg { color: var(--red); font-weight: 700; }
+.data-table td.warn-v { color: var(--amber-ink); }
+.data-table td.pos-v { color: var(--teal); font-weight: 700; }
+.table-source { margin: 5px 0 0; font-size: 10.5px; color: var(--muted); }
+.code { font-family: var(--mono); font-size: .88em; background: var(--soft); padding: 1px 4px; border-radius: 2px; }
+.src { font-size: .86em; color: var(--muted); }
+.lab { font-family: var(--mono); font-size: .86em; font-weight: 700; }
+.lab-F { color: var(--teal); } .lab-C { color: var(--blue); } .lab-H { color: var(--amber-ink); }
+.lab-P { color: var(--navy); } .lab-B { color: var(--muted); } .lab-A { color: #60C0A8; }
+
+/* 提示框 */
+.callout { margin: 16px 0 0; padding: 12px 15px; border: 1px solid var(--line); background: var(--soft); font-size: 12.5px; line-height: 1.8; }
+.callout-title { display: block; font-weight: 700; font-size: 12px; margin-bottom: 3px; }
+.callout.info { background: var(--blue-soft); border-color: #B8C9F2; color: var(--navy); }
+.callout.ok { background: var(--teal-soft); border-color: #B8E3DA; color: #148F7B; }
+.callout.warn { background: var(--amber-soft); border-color: var(--amber); color: var(--amber-ink); }
+.callout.risk { background: var(--red-soft); border-color: #F5C0B8; color: #C0392B; }
+
+/* ── 章节 ── */
+.chapter { scroll-margin-top: 56px; }
+.chapter-banner { background: var(--navy); color: #FFFFFF; padding: 16px 48px; display: flex; align-items: center; gap: 18px; }
+.chapter-no { font-family: var(--mono); font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1; border-right: 1px solid rgba(255,255,255,.35); padding-right: 18px; min-width: 92px; }
+.chapter-name { font-size: 19px; font-weight: 700; letter-spacing: .01em; }
+.chapter-side { margin-left: auto; text-align: right; font-family: var(--mono); font-size: 10.5px; color: #B8C9F2; line-height: 1.8; white-space: nowrap; }
+.chapter-body { padding: 8px 48px 30px; max-width: 900px; }
+.chapter-foot { display: flex; justify-content: space-between; gap: 12px; padding: 9px 48px; border-top: 1px solid var(--line); font-size: 10.5px; color: var(--muted); }
+.chapter-foot .mono { font-family: var(--mono); }
+h3.sec-title { margin: 28px 0 10px; font-size: 15.5px; font-weight: 700; color: var(--navy); padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h4.sec-title { margin: 22px 0 8px; font-size: 13px; font-weight: 700; color: var(--ink); }
+.para { margin: 0 0 12px; line-height: 1.9; color: #1A2438; }
+.para strong, .doc-list strong { color: var(--ink); }
+.doc-list { margin: 0 0 14px; padding-left: 22px; }
+.doc-list li { margin-bottom: 6px; line-height: 1.85; }
+.doc-list li::marker { color: var(--blue); font-family: var(--mono); font-size: .9em; }
+details.unknowns { margin-top: 22px; border: 1px solid var(--line); background: var(--soft); }
+details.unknowns summary { cursor: pointer; padding: 9px 13px; font-size: 12px; font-weight: 700; color: var(--amber-ink); list-style: none; }
+details.unknowns summary::-webkit-details-marker { display: none; }
+details.unknowns summary::before { content: "+ "; font-family: var(--mono); }
+details.unknowns[open] summary::before { content: "\2212 "; }
+.unknown-list { margin: 0; padding: 0 14px 12px 30px; }
+.unknown-list li { margin-bottom: 9px; font-size: 12px; line-height: 1.7; }
+.unknown-list .uid { font-family: var(--mono); font-size: 10.5px; color: var(--amber-ink); margin-right: 6px; }
+.unknown-list .act { display: block; color: var(--muted); font-size: 11.5px; }
+
+/* ── 证据概览 ── */
+.overview { padding: 28px 48px 30px; border-bottom: 1px solid var(--line); }
+.overview-title { margin: 0 0 3px; font-size: 18px; font-weight: 700; }
+.overview-sub { margin: 0 0 18px; font-size: 11.5px; color: var(--muted); }
+.overview-row { display: grid; grid-template-columns: 190px minmax(0,1fr) 108px; gap: 10px; align-items: center; margin-bottom: 8px; }
+.overview-row .bar-label { font-size: 11.5px; }
+.overview-row .side { text-align: right; font-family: var(--mono); font-size: 10.5px; color: var(--muted); line-height: 1.45; overflow-wrap: anywhere; }
+.overview-row .side b { color: var(--ink); }
+
+/* ── 附录 ── */
+.annex { padding: 30px 48px 36px; border-top: 3px solid var(--navy); background: var(--soft); }
+.annex h2 { margin: 0 0 4px; font-size: 20px; font-weight: 700; }
+.annex .annex-sub { margin: 0 0 22px; font-size: 11.5px; color: var(--muted); }
+.annex h3 { margin: 26px 0 10px; font-size: 13px; font-weight: 700; color: var(--navy); font-family: var(--mono); letter-spacing: .03em; }
+.gate-track { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 6px; }
+.gate { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--slate); padding: 10px 9px; }
+.gate.passed { border-top-color: var(--green); }
+.gate.blocked { border-top-color: var(--red); background: var(--red-soft); }
+.gate-id { display: block; font-weight: 700; font-size: 12px; }
+.gate-name { display: block; font-size: 10.5px; color: var(--muted); margin: 1px 0 4px; }
+.gate-state { font-family: var(--mono); font-size: 9.5px; }
+.gate.passed .gate-state { color: var(--teal); }
+.gate.blocked .gate-state { color: var(--red); }
+.gate.pending .gate-state { color: var(--muted); }
+.release-card { background: var(--paper); border: 1px solid var(--line); padding: 14px 16px; }
+.release-row { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.release-row span { display: block; font-size: 10.5px; color: var(--muted); }
+.release-row b { display: block; margin-top: 2px; font-family: var(--mono); font-size: 12px; color: var(--ink); }
+.annex details { background: var(--paper); border: 1px solid var(--line); margin-bottom: 6px; }
+.annex details > summary { cursor: pointer; padding: 9px 13px; font-size: 12px; font-weight: 700; list-style: none; }
+.annex details > summary::-webkit-details-marker { display: none; }
+.annex details > summary::before { content: "+ "; font-family: var(--mono); color: var(--blue); }
+.annex details[open] > summary::before { content: "\2212 "; }
+.annex details .inside { padding: 0 13px 12px; }
+.annex details h4 { margin: 12px 0 6px; font-family: var(--mono); font-size: 10.5px; color: var(--blue); }
+.cite-list, .plain-list { margin: 0; padding: 0; list-style: none; }
+.cite-list li { display: grid; grid-template-columns: 74px minmax(0,1fr); gap: 2px 10px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 11.5px; line-height: 1.65; }
+.cite-list li:last-child { border-bottom: 0; }
+.cite-list .cid { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+.cite-list .cmeta { grid-column: 2; font-family: var(--mono); font-size: 10px; color: var(--muted); }
+.plain-list li { padding: 6px 0; font-size: 11.5px; line-height: 1.7; border-bottom: 1px dashed var(--line); color: #4A5568; }
+.plain-list li:last-child { border-bottom: 0; }
+.plain-list li.filter-note { white-space: pre-wrap; }
+
+/* ── 页脚 ── */
+.page-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding: 14px 48px 18px; border-top: 1px solid var(--line); font-size: 10.5px; color: var(--muted); }
+.page-foot .mono { font-family: var(--mono); }
+
+/* 版式修正：导航收缩、锚点避让吸顶栏、封面标题分层 */
+.nav-links { min-width: 0; flex: 1 1 auto; scrollbar-color: var(--slate) transparent; }
+.topbar-inner, .table-wrap { min-width: 0; max-width: 100%; }
+.figure, .annex, .matrix, .gantt, .chart-grid { scroll-margin-top: 56px; }
+.cover-org { display: block; font-size: .6em; font-weight: 700; color: var(--muted); letter-spacing: .02em; margin-bottom: 6px; }
+.cover-doc { display: block; }
+
+@media (max-width: 900px) {
+  .cover, .figure, .chapter-body, .overview, .annex, .page-foot { padding-left: 24px; padding-right: 24px; }
+  .chapter-banner { padding-left: 24px; padding-right: 24px; }
+  .chapter-foot { padding-left: 24px; padding-right: 24px; }
+  .topbar-inner { flex-wrap: wrap; gap: 8px; }
+  .topbar-status { margin-left: 0; }
+  .figure, .annex, .chapter, .matrix, .gantt, .chart-grid { scroll-margin-top: 120px; }
+}
+@media (max-width: 640px) {
+  body { font-size: 13px; }
+  .figure, .annex, .chapter, .matrix, .gantt, .chart-grid { scroll-margin-top: 120px; }
+  .sheet { margin: 12px auto 30px; border-left: 0; border-right: 0; }
+  .cover { padding-top: 26px; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .kpi:nth-child(2) { border-right: 0; }
+  .kpi:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .bar-row, .overview-row { grid-template-columns: 108px minmax(0,1fr) 62px; gap: 7px; }
+  .bar-label .bar-code { display: none; }
+  .chapter-banner { flex-wrap: wrap; gap: 8px 12px; padding-top: 12px; padding-bottom: 12px; }
+  .chapter-no { font-size: 20px; min-width: 72px; padding-right: 10px; }
+  .chapter-name { font-size: 16px; }
+  .chapter-side { width: 100%; text-align: left; margin-left: 0; }
+  .chart-grid { grid-template-columns: 1fr; }
+  .matrix { grid-template-columns: 62px repeat(3, minmax(0,1fr)); }
+  .matrix-cell { min-height: 70px; padding: 5px; }
+  .matrix-item { font-size: 10px; padding: 4px 5px; }
+  .gate-track { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .release-row { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .cite-list li { grid-template-columns: 1fr; }
+  .cite-list .cmeta { grid-column: 1; }
+  .gantt-name { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@page { size: A4; margin: 14mm; }
+@media print {
+  body { background: #FFFFFF; font-size: 10.5pt; }
+  .topbar { display: none; }
+  .sheet { max-width: none; margin: 0; border: 0; box-shadow: none; }
+  .chapter { break-before: page; }
+  .chapter:first-of-type { break-before: auto; }
+  .figure, .data-table, .callout, .stack, .matrix, .gantt { break-inside: avoid; }
+  .cover-notice, .callout, .gate, .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .stack-seg { animation: none; }
+}
+
+/* ── 项目配色适配：白壳层 + 浅蓝灰背板，不用大面积深色底 ── */
+.chapter-banner {
+  background: var(--color-info-bg);
+  color: var(--text-primary);
+  border-top: 3px solid var(--brand-primary);
+  border-bottom: 1px solid var(--color-info-border);
+}
+.chapter-no { color: var(--brand-primary); border-right-color: var(--color-info-border); }
+.chapter-side { color: var(--text-secondary); }
+.sheet { border-radius: var(--radius-md); box-shadow: var(--shadow-lg); }
+.sheet-head { border-top: 3px solid var(--brand-primary); }
+.topbar { border-bottom: 1px solid var(--border-light); box-shadow: var(--shadow-sm); }
+.nav-links a:hover { color: var(--brand-primary); background: var(--bg-active); }
+.badge { border-radius: var(--radius-xs); font-weight: 500; }
+.badge.warn { background: var(--color-warning-bg); color: var(--warn-700); border-color: var(--color-warning-border); }
+.badge.danger { color: var(--danger-700); background: var(--color-danger-bg); border-color: var(--color-danger-border); }
+.badge.ok { color: var(--ok-700); background: var(--color-success-bg); border-color: var(--color-success-border); }
+.badge.info { color: var(--brand-primary-dark); background: var(--color-info-bg); border-color: var(--color-info-border); }
+.cover-notice { background: var(--color-warning-bg); border-color: var(--color-warning-border); color: var(--warn-700); border-radius: var(--radius-xs); }
+.callout { border-radius: var(--radius-xs); }
+.callout.info { background: var(--color-info-bg); border-color: var(--color-info-border); color: var(--text-primary); }
+.callout.ok { background: var(--color-success-bg); border-color: var(--color-success-border); color: var(--ok-700); }
+.callout.warn { background: var(--color-warning-bg); border-color: var(--color-warning-border); color: var(--warn-700); }
+.callout.risk { background: var(--color-danger-bg); border-color: var(--color-danger-border); color: var(--danger-700); }
+.data-table thead th { border-top-color: var(--brand-primary); }
+.kpi-value { color: var(--text-primary); }
+.kpi-value.accent { color: var(--brand-primary); }
+.gantt-phase.p1 { background: var(--brand-primary-lighter); }
+.gantt-phase.p2 { background: var(--bg-hover); }
+.gantt-phase.p3 { background: var(--bg-surface-soft); }
+.gantt-ms { background: var(--brand-primary); }
+.matrix-item { border-radius: var(--radius-xs); }
+.priority.p1 { background: var(--brand-primary); }
+.priority.p2 { background: var(--bg-active); color: var(--brand-primary-dark); }
+.priority.p3 { background: var(--bg-surface-soft); }
+.linechart .baseline, .linechart .pt { stroke: var(--c1); }
+.linechart .planline, .linechart .pt-plan { stroke: var(--c4); }
+.gate.blocked { background: var(--color-danger-bg); }
+.gate.passed .gate-state { color: var(--ok-700); }
+.gate.blocked .gate-state { color: var(--danger-700); }
+details.unknowns { border-radius: var(--radius-xs); }
+.annex details, .release-card, .chart-cell { border-radius: var(--radius-xs); }
+
+/* 访前包预览章节补充：仅使用 theme.css 语义 token */
+.gate-track.cols-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.gate-track.cols-6 { grid-template-columns: repeat(6, minmax(0,1fr)); }
+.gate.current { border-top-color: var(--brand-primary); background: var(--color-info-bg); }
+.gate.current .gate-state { color: var(--brand-primary-dark); }
+.ki-card { margin: 14px 0 0; border: 1px solid var(--border-light); border-radius: var(--radius-xs); background: var(--bg-surface); }
+.ki-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border-light); background: var(--bg-surface-soft); }
+.ki-id { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--brand-primary); }
+.ki-name { margin: 0; font-size: 13px; font-weight: 700; color: var(--text-primary); }
+.ki-meta { margin-left: auto; font-family: var(--font-mono); font-size: 10.5px; color: var(--text-secondary); }
+.ki-card .para { margin: 0; padding: 12px 14px; font-size: 12.5px; line-height: 1.85; }
+.agenda { display: flex; flex-direction: column; gap: 7px; }
+.agenda-row { display: grid; grid-template-columns: 92px minmax(0,1fr) 200px; gap: 10px; align-items: center; }
+.agenda-time { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-secondary); white-space: nowrap; }
+.agenda-track { height: 12px; background: var(--bg-surface-soft); border: 1px solid var(--border-light); position: relative; }
+.agenda-bar { position: absolute; top: 0; bottom: 0; background: var(--brand-primary); min-width: 2px; }
+.agenda-topic { font-size: 10.5px; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cover-meta code, .para code, .callout code { font-family: var(--mono); font-size: .92em; background: var(--bg-surface-soft); border: 1px solid var(--border-light); border-radius: var(--radius-xs); padding: 0 3px; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .gate-track.cols-4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .gate-track.cols-6 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .agenda-row { grid-template-columns: 82px minmax(0,1fr); }
+  .agenda-topic { display: none; }
+  .matrix { grid-template-columns: 1fr !important; }
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><span class="topbar-brand"><span>GITS</span> · 访前包预览</span><nav class="nav-links" aria-label="章节导航">
+<a href="#ch01"><span class="nav-code">CH01</span>页面状态</a>
+<a href="#ch02"><span class="nav-code">CH02</span>OS-c88cc1aa</a>
+<a href="#ch03"><span class="nav-code">CH03</span>MS-cb3bad02</a>
+<a href="#ch04"><span class="nav-code">CH04</span>R1-0e629b58</a>
+<a href="#ch05"><span class="nav-code">CH05</span>KI-FRONT-001</a>
+<a href="#ch06"><span class="nav-code">CH06</span>R2-5267d6d5</a>
+<a href="#ch07"><span class="nav-code">CH07</span>Debug</a>
+<a href="#ch08"><span class="nav-code">CH08</span>边界</a>
+</nav><span class="topbar-status">P14 · 静态预览</span></div></div>
+<main class="sheet"><div class="sheet-head">
+<header class="cover">
+<div class="doc-line"><span>经营 / 经营旅程 / 访前包预览</span><span class="mono">P14 · 44da4935</span></div>
+<h1 class="cover-title"><span class="cover-org">互动 INTERACTION</span><span class="cover-doc">访前包预览</span></h1>
+<div class="cover-rule"></div>
+<p class="cover-meta">北京绿源环保集团 ｜ 北京绿源环保集团 经营旅程 #2<br>customerId CUST-CORP-0003 ｜ rmId RM-001 ｜ 张明远 ｜ 北京朝阳支行</p>
+<div class="status-row"><span class="badge info">OS-c88cc1aa</span><span class="badge info">MS-cb3bad02</span><span class="badge info">R1-0e629b58</span><span class="badge info">R2-5267d6d5</span><span class="badge ok">回包已生成</span><span class="badge warn">PREVISIT_PREP</span><span class="badge">静态预览 · 不写入业务对象</span></div>
+<p class="cover-notice">本页只呈现「经营 → 经营旅程 → 访前包预览」P14 的章节，业务文字逐字取自 prepare-previsit / supply-chain-graph 真实回包与 P14 页面可见文案；图表与表格为同一数据的格式化呈现。静态页不触发一键访前、不写入业务对象。</p>
+</header>
+<section class="kpi-grid" aria-label="访前包数据快照">
+<div class="kpi"><span class="kpi-label">脚本 / 报告</span><span class="kpi-value ">2 + 2</span><span class="kpi-note">外联 + 会面 + R1 + R2</span></div>
+<div class="kpi"><span class="kpi-label">KI 章节</span><span class="kpi-value ">7 条</span><span class="kpi-note">skillSections</span></div>
+<div class="kpi"><span class="kpi-label">会面议程</span><span class="kpi-value ">7 项</span><span class="kpi-note">agendaItems</span></div>
+<div class="kpi"><span class="kpi-label">装配轨迹</span><span class="kpi-value accent">15 步</span><span class="kpi-note">assemblyTrace</span></div>
+</section>
+<section class="figure"><h3 class="figure-title">图 1 · 访前包章节构成</h3><p class="figure-sub">按 P14 页面四张卡片与回包产物统计；数值为各对象的顶层字段数与列表条目数。</p><div class="stack100"><span class="part" style="width:21.31%;background:var(--c1)" title="外联脚本 13 字段 13">13</span><span class="part" style="width:21.31%;background:var(--c2)" title="会面脚本 13 字段 13">13</span><span class="part" style="width:18.03%;background:var(--c3)" title="R1 报告 11 字段 11">11</span><span class="part" style="width:14.75%;background:var(--c4)" title="R2 速战卡 9 字段 9">9</span><span class="part" style="width:24.59%;background:var(--c5)" title="装配轨迹 15 步 15">15</span></div><div class="legend"><span><i style="background:var(--c1)"></i>外联脚本 13 字段 13</span><span><i style="background:var(--c2)"></i>会面脚本 13 字段 13</span><span><i style="background:var(--c3)"></i>R1 报告 11 字段 11</span><span><i style="background:var(--c4)"></i>R2 速战卡 9 字段 9</span><span><i style="background:var(--c5)"></i>装配轨迹 15 步 15</span></div></section>
+<section class="figure"><h3 class="figure-title">图 2 · 各章节内容规模</h3><p class="figure-sub">按 skillSections.content、talkingPoints.detail、riskPoints、assemblyTrace.message 的字符数统计。</p><div class="bar-chart"><div class="bar-row"><span class="bar-label"><span class="bar-code">R1</span>R1 · 7 条 KI</span><div class="bar-track"><div class="bar-fill cite" style="width:100.00%"></div></div><span class="bar-value">1246 字</span></div><div class="bar-row"><span class="bar-label"><span class="bar-code">OS</span>外联 · 话题要点</span><div class="bar-track"><div class="bar-fill cite" style="width:34.03%"></div></div><span class="bar-value">424 字</span></div><div class="bar-row"><span class="bar-label"><span class="bar-code">MS</span>会面 · 风险提示</span><div class="bar-track"><div class="bar-fill cite" style="width:17.17%"></div></div><span class="bar-value">214 字</span></div><div class="bar-row"><span class="bar-label"><span class="bar-code">Debug</span>装配轨迹 · message</span><div class="bar-track"><div class="bar-fill cite" style="width:45.59%"></div></div><span class="bar-value">568 字</span></div><div class="bar-row"><span class="bar-label"><span class="bar-code">R2</span>速战卡 · 三个列表</span><div class="bar-track"><div class="bar-fill cite" style="width:61.40%"></div></div><span class="bar-value">765 字</span></div></div></section>
+<section class="figure"><h3 class="figure-title">图 3 · 装配轨迹阶段分布</h3><p class="figure-sub">按 assemblyTrace.phase 统计，共 15 步。</p><div class="bar-chart"><div class="bar-row"><span class="bar-label">evidence</span><div class="bar-track"><div class="bar-fill unknown" style="width:100.00%"></div></div><span class="bar-value">9 步</span></div><div class="bar-row"><span class="bar-label">resolve</span><div class="bar-track"><div class="bar-fill unknown" style="width:11.11%"></div></div><span class="bar-value">1 步</span></div><div class="bar-row"><span class="bar-label">validate</span><div class="bar-track"><div class="bar-fill unknown" style="width:11.11%"></div></div><span class="bar-value">1 步</span></div><div class="bar-row"><span class="bar-label">kert</span><div class="bar-track"><div class="bar-fill unknown" style="width:11.11%"></div></div><span class="bar-value">1 步</span></div><div class="bar-row"><span class="bar-label">llm_redaction</span><div class="bar-track"><div class="bar-fill unknown" style="width:11.11%"></div></div><span class="bar-value">1 步</span></div><div class="bar-row"><span class="bar-label">model</span><div class="bar-track"><div class="bar-fill unknown" style="width:11.11%"></div></div><span class="bar-value">1 步</span></div><div class="bar-row"><span class="bar-label">compose</span><div class="bar-track"><div class="bar-fill unknown" style="width:11.11%"></div></div><span class="bar-value">1 步</span></div></div></section>
+</div>
+<div class="chapters">
+<section class="chapter" id="ch01" aria-labelledby="h-ch01">
+<div class="chapter-banner"><span class="chapter-no">CH01</span><span class="chapter-name" id="h-ch01">第一章 访前包预览</span><span class="chapter-side">图 2 区<br>表 3 张</span></div>
+<section class="figure"><h3 class="figure-title">图 4 · 访前四步向导</h3><p class="figure-sub">取自 P14 页面可见的 StagePath 步骤条：访前目标、证据装配、访前包预览、会中工作区。</p><div class="gate-track cols-4"><div class="gate passed"><span class="gate-id">1</span><span class="gate-name">访前目标</span><span class="gate-state">✓</span></div><div class="gate passed"><span class="gate-id">2</span><span class="gate-name">证据装配</span><span class="gate-state">✓</span></div><div class="gate current"><span class="gate-id">3</span><span class="gate-name">访前包预览</span><span class="gate-state">当前</span></div><div class="gate pending"><span class="gate-id">4</span><span class="gate-name">会中工作区</span><span class="gate-state">待推进</span></div></div></section>
+<section class="figure"><h3 class="figure-title">图 5 · 访前包四类产物规模</h3><p class="figure-sub">按 prepare-previsit 回包四个产物对象的顶层字段数统计。</p><div class="bar-chart"><div class="bar-row"><span class="bar-label"><span class="bar-code">OS-c88cc1aa</span>外联脚本 OS</span><div class="bar-track"><div class="bar-fill cite" style="width:100.00%"></div></div><span class="bar-value">13 字段</span></div><div class="bar-row"><span class="bar-label"><span class="bar-code">MS-cb3bad02</span>会面脚本 MS</span><div class="bar-track"><div class="bar-fill cite" style="width:100.00%"></div></div><span class="bar-value">13 字段</span></div><div class="bar-row"><span class="bar-label"><span class="bar-code">R1-0e629b58</span>R1 访前报告</span><div class="bar-track"><div class="bar-fill cite" style="width:84.62%"></div></div><span class="bar-value">11 字段</span></div><div class="bar-row"><span class="bar-label"><span class="bar-code">R2-5267d6d5</span>R2 速战卡</span><div class="bar-track"><div class="bar-fill cite" style="width:69.23%"></div></div><span class="bar-value">9 字段</span></div></div></section>
+<div class="table-wrap"><table class="data-table" aria-label="P14 页面元素与可见文案"><thead><tr><th scope="col">页面元素</th><th scope="col">可见文案 / 值</th><th scope="col">来源</th></tr></thead><tbody><tr><td>页面标题</td><td>访前包预览</td><td>P14 · ObjectHeader</td></tr><tr><td>对象类型</td><td>互动 Interaction</td><td>P14 · ObjectHeader</td></tr><tr><td>当前状态</td><td class="num">44da4935-9483-4185-b3bf-2560dd34348a</td><td>P14 · ObjectHeader</td></tr><tr><td>向导</td><td>访前目标 / 证据装配 / 访前包预览 / 会中工作区</td><td>P14 · StagePath</td></tr><tr><td>卡片 1</td><td>外联脚本</td><td>P14 · pack-card</td></tr><tr><td>卡片 2</td><td>会面脚本</td><td>P14 · pack-card</td></tr><tr><td>卡片 3</td><td>R1 访前报告 &amp; R2 速战卡</td><td>P14 · pack-card</td></tr><tr><td>按钮</td><td>← 返回装配 / 发送到移动端 / 完成准备，进入会中 →</td><td>P14 · ObjectHeader actions</td></tr></tbody></table></div><p class="table-source">数据来源：P14 页面 DOM 文本（/tmp/p14-real-text.txt）</p>
+<h3 class="sec-title">对象字段</h3>
+<div class="table-wrap"><table class="data-table" aria-label="互动 Interaction · 对象字段"><thead><tr><th scope="col">字段</th><th scope="col">值</th></tr></thead><tbody><tr><td>journeyId</td><td class="num">44da4935-9483-4185-b3bf-2560dd34348a</td></tr><tr><td>operatingCaseId</td><td class="num">4e30483a-4f0f-445b-827f-c196ee6a235e</td></tr><tr><td>customerId</td><td>CUST-CORP-0003</td></tr><tr><td>customerName</td><td>北京绿源环保集团</td></tr><tr><td>phase</td><td>PREVISIT_PREP</td></tr><tr><td>rmId</td><td>RM-001</td></tr><tr><td>rmName</td><td>张明远</td></tr><tr><td>startedAt</td><td class="num">2026-12-10 11:54:59</td></tr></tbody></table></div><p class="table-source">数据来源：GET /api/v1/engagement/journey/{journeyId} + operating-view.customer</p>
+<div class="table-wrap"><table class="data-table" aria-label="访前包四类产物"><thead><tr><th scope="col">产物</th><th scope="col">标识</th><th scope="col">字段数</th><th scope="col">可见摘要</th></tr></thead><tbody><tr><td>外联脚本</td><td>OS-c88cc1aa</td><td class="num">13</td><td>EMAIL</td></tr><tr><td>会面脚本</td><td>MS-cb3bad02</td><td class="num">13</td><td>绿色债券承销推进</td></tr><tr><td>R1 访前报告</td><td>R1-0e629b58</td><td class="num">11</td><td>访前调研</td></tr><tr><td>R2 速战卡</td><td>R2-5267d6d5</td><td class="num">9</td><td>KEY · LOW</td></tr></tbody></table></div><p class="table-source">数据来源：POST /api/v1/engagement/journey/{journeyId}/prepare-previsit</p>
+<div class="callout info"><span class="callout-title">页面约束（逐字取自 P14）</span>只读消费既有 preparePrevisit 返回（唯一 KERT 入口）；无来源则空态，禁止无来源结论。</div>
+<div class="callout warn"><span class="callout-title">按钮约束（逐字取自 P14 提示）</span>移动端离线包发送为写操作且无本 Loop 合同 ｜ 需先在「访前知识证据装配」生成访前包</div>
+<div class="chapter-body"><details class="unknowns"><summary>P14 可见文案 · 14</summary><ol class="unknown-list"><li>访前包预览</li><li>互动 INTERACTION</li><li>当前状态：44da4935-9483-4185-b3bf-2560dd34348a</li><li>← 返回装配</li><li>发送到移动端</li><li>完成准备，进入会中 →</li><li>访前目标</li><li>证据装配</li><li>访前包预览</li><li>会中工作区</li><li>外联脚本</li><li>会面脚本</li><li>R1 访前报告 &amp; R2 速战卡</li><li>只读消费既有 preparePrevisit 返回（唯一 KERT 入口）；无来源则空态，禁止无来源结论。</li></ol></details></div>
+<div class="chapter-foot"><span>访前包预览 | 静态预览</span><span>第 1 章 · 共 8 章</span><span class="mono">CH01 / P14</span></div>
+</section>
+<section class="chapter" id="ch02" aria-labelledby="h-ch02">
+<div class="chapter-banner"><span class="chapter-no">CH02</span><span class="chapter-name" id="h-ch02">第二章 外联脚本</span><span class="chapter-side">图 1 区<br>表 2 张</span></div>
+<p class="para">目标：确认碳中和技术改造优先使用我行绿色信贷的口头承诺，并推动签署正式承诺文件；跟进绿色债券承销意向书，了解发行5亿绿色债券的进展与需求；探讨PPP项目贷款展期与供应链金融的具体方案；介绍产品候选组合，挖掘客户需求</p>
+<p class="para">开场白：我行高度重视与北京绿源环保集团的合作，自2015年建立合作以来关系良好</p>
+<h3 class="sec-title">话题要点 · 3 条</h3>
+<div class="table-wrap"><table class="data-table" aria-label="外联脚本 · talkingPoints"><thead><tr><th scope="col">priority</th><th scope="col">topic</th><th scope="col">detail</th><th scope="col">suggestedQuestion</th></tr></thead><tbody><tr><td class="num">1</td><td>客户背景</td><td>北京绿源环保集团（统一社会信用代码 **************XX5N）成立于2008-11-10，注册资本1亿元，为华北地区大型环保集团，重点客户层级，2015-09-01起与我行建立合作，管户客户经理张明远（RM-001），管辖行北京朝阳支行。主营污水处理、固废处理与环境监测，旗下5家子公司，环保行业龙头，已上市，PPP项目经验丰富，风险等级低。</td><td class="num">—</td></tr><tr><td class="num">2</td><td>近期沟通与承诺事项</td><td>①8月拜访中集团财务总监口头承诺碳中和技术改造优先使用我行绿色信贷；②已递交绿色债券承销意向书；③行长会谈提出PPP项目贷款展期与供应链金融需求；④尚未签署任何正式承诺文件，以上均为意向层面。</td><td class="num">—</td></tr><tr><td class="num">3</td><td>产品候选组合</td><td class="pos-v">①绿色债券承销（匹配PPP项目融资需求，拟发行5亿）；②技术改造贷款（匹配碳中和技术改造5亿投入）；③供应链金融<span class="src">（以政府付费权/运营收入为还款来源的应收账款保理）</span>；④流动资金贷款增额（匹配政府回款账期拉长）；⑤并购贷（若推进固废处理横向并购）。匹配理由：环保龙头、绿色金融政策支持、PPP项目储备充足。</td><td class="num">—</td></tr></tbody></table></div><p class="table-source">数据来源：prepare-previsit · outreachScript.talkingPoints</p>
+<section class="figure"><h3 class="figure-title">图 6 · 外联话题优先级与内容规模</h3><p class="figure-sub">按 talkingPoints.priority 与 detail 字符数统计；priority 逐字取自回包。</p><div class="bar-chart"><div class="bar-row"><span class="bar-label"><span class="bar-code">P1</span>客户背景</span><div class="bar-track"><div class="bar-fill cite" style="width:100.00%"></div></div><span class="bar-value">177 字</span></div><div class="bar-row"><span class="bar-label"><span class="bar-code">P2</span>近期沟通与承诺事项</span><div class="bar-track"><div class="bar-fill cite" style="width:54.24%"></div></div><span class="bar-value">96 字</span></div><div class="bar-row"><span class="bar-label"><span class="bar-code">P3</span>产品候选组合</span><div class="bar-track"><div class="bar-fill cite" style="width:85.31%"></div></div><span class="bar-value">151 字</span></div></div></section>
+<h3 class="sec-title">脚本字段</h3>
+<div class="table-wrap"><table class="data-table" aria-label="外联脚本 · 字段全量"><thead><tr><th scope="col">字段</th><th scope="col">值</th></tr></thead><tbody><tr><td>scriptId</td><td>OS-c88cc1aa</td></tr><tr><td>customerId</td><td>CUST-CORP-0003</td></tr><tr><td>rmId</td><td>RM-001</td></tr><tr><td>operatingCaseId</td><td class="num">4e30483a-4f0f-445b-827f-c196ee6a235e</td></tr><tr><td>journeyId</td><td class="num">44da4935-9483-4185-b3bf-2560dd34348a</td></tr><tr><td>channel</td><td>EMAIL</td></tr><tr><td>objective</td><td>确认碳中和技术改造优先使用我行绿色信贷的口头承诺，并推动签署正式承诺文件；跟进绿色债券承销意向书，了解发行5亿绿色债券的进展与需求；探讨PPP项目贷款展期与供应链金融的具体方案；介绍产品候选组合，挖掘客户需求</td></tr><tr><td>openingLine</td><td>我行高度重视与北京绿源环保集团的合作，自2015年建立合作以来关系良好</td></tr><tr><td>talkingPoints</td><td class="num">3 项</td></tr><tr><td>riskReminders</td><td>[]</td></tr><tr><td>closingLine</td><td class="num">—</td></tr><tr><td>followUpAction</td><td class="num">—</td></tr><tr><td>createdAt</td><td class="num">2026-12-10T07:16:39.836400902Z</td></tr></tbody></table></div><p class="table-source">数据来源：POST /api/v1/engagement/journey/{journeyId}/prepare-previsit · outreachScript</p>
+<div class="callout info"><span class="callout-title">渠道（逐字取自回包）</span>EMAIL</div>
+<div class="chapter-body"><details class="unknowns"><summary>外联脚本原文 · 6</summary><ol class="unknown-list"><li>目标：确认碳中和技术改造优先使用我行绿色信贷的口头承诺，并推动签署正式承诺文件；跟进绿色债券承销意向书，了解发行5亿绿色债券的进展与需求；探讨PPP项目贷款展期与供应链金融的具体方案；介绍产品候选组合，挖掘客户需求</li><li>开场白：我行高度重视与北京绿源环保集团的合作，自2015年建立合作以来关系良好</li><li>话题要点：3 条</li><li>客户背景：北京绿源环保集团（统一社会信用代码 **************XX5N）成立于2008-11-10，注册资本1亿元，为华北地区大型环保集团，重点客户层级，2015-09-01起与我行建立合作，管户客户经理张明远（RM-001），管辖行北京朝阳支行。主营污水处理、固废处理与环境监测，旗下5家子公司，环保行业龙头，已上市，PPP项目经验丰富，风险等级低。</li><li>近期沟通与承诺事项：①8月拜访中集团财务总监口头承诺碳中和技术改造优先使用我行绿色信贷；②已递交绿色债券承销意向书；③行长会谈提出PPP项目贷款展期与供应链金融需求；④尚未签署任何正式承诺文件，以上均为意向层面。</li><li>产品候选组合：①绿色债券承销（匹配PPP项目融资需求，拟发行5亿）；②技术改造贷款（匹配碳中和技术改造5亿投入）；③供应链金融<span class="src">（以政府付费权/运营收入为还款来源的应收账款保理）</span>；④流动资金贷款增额（匹配政府回款账期拉长）；⑤并购贷（若推进固废处理横向并购）。匹配理由：环保龙头、绿色金融政策支持、PPP项目储备充足。</li></ol></details></div>
+<div class="chapter-foot"><span>访前包预览 | 静态预览</span><span>第 2 章 · 共 8 章</span><span class="mono">CH02 / P14</span></div>
+</section>
+<section class="chapter" id="ch03" aria-labelledby="h-ch03">
+<div class="chapter-banner"><span class="chapter-no">CH03</span><span class="chapter-name" id="h-ch03">第三章 会面脚本</span><span class="chapter-side">图 2 区<br>表 5 张</span></div>
+<p class="para">会面目标：绿色债券承销推进</p>
+<h3 class="sec-title">议程 · 7 项</h3>
+<div class="table-wrap"><table class="data-table" aria-label="会面脚本 · agendaItems"><thead><tr><th scope="col">时段</th><th scope="col">topic</th><th scope="col">durationMinutes</th><th scope="col">keyPoints</th><th scope="col">expectedOutcome</th></tr></thead><tbody><tr><td class="num">09:00-09:10</td><td>开场与寒暄，回顾双方合作历史（2015年起）及近期沟通进展</td><td class="num">0</td><td class="num">09:00-09:10</td><td class="num">—</td></tr><tr><td class="num">09:10-09:30</td><td>核实KYC信息缺口：PPP项目投资总额口径、子公司经营状况、大额资金用途、审计财报</td><td class="num">0</td><td class="num">09:10-09:30</td><td class="num">—</td></tr><tr><td class="num">09:30-10:00</td><td>讨论绿色债券承销意向书推进及发行计划（拟5亿）</td><td class="num">0</td><td class="num">09:30-10:00</td><td class="num">—</td></tr><tr><td class="num">10:00-10:20</td><td>沟通碳中和技术改造绿色信贷需求（口头承诺优先使用我行）</td><td class="num">0</td><td class="num">10:00-10:20</td><td class="num">—</td></tr><tr><td class="num">10:20-10:40</td><td>探讨PPP项目贷款展期与供应链金融方案（应收账款保理）</td><td class="num">0</td><td class="num">10:20-10:40</td><td class="num">—</td></tr><tr><td class="num">10:40-10:50</td><td>介绍流动资金贷款增额及并购贷候选方案，了解客户意向</td><td class="num">0</td><td class="num">10:40-10:50</td><td class="num">—</td></tr><tr><td class="num">10:50-11:00</td><td>总结会谈成果，明确后续行动项与时间节点</td><td class="num">0</td><td class="num">10:50-11:00</td><td class="num">—</td></tr></tbody></table></div><p class="table-source">数据来源：prepare-previsit · meetingScript.agendaItems</p>
+<section class="figure"><h3 class="figure-title">图 7 · 会面议程时间带</h3><p class="figure-sub">按 agendaItems.keyPoints 的时段（09:00 → 11:00）归一化；横条长度表示时长。</p><div class="agenda"><div class="agenda-row"><span class="agenda-time">09:00-09:10</span><div class="agenda-track"><div class="agenda-bar" style="left:0.00%;width:8.33%"></div></div><span class="agenda-topic">开场与寒暄，回顾双方合作历史（2015年起）及近期沟通进展</span></div><div class="agenda-row"><span class="agenda-time">09:10-09:30</span><div class="agenda-track"><div class="agenda-bar" style="left:8.33%;width:16.67%"></div></div><span class="agenda-topic">核实KYC信息缺口：PPP项目投资总额口径、子公司经营状况、大额资金用途、审计财报</span></div><div class="agenda-row"><span class="agenda-time">09:30-10:00</span><div class="agenda-track"><div class="agenda-bar" style="left:25.00%;width:25.00%"></div></div><span class="agenda-topic">讨论绿色债券承销意向书推进及发行计划（拟5亿）</span></div><div class="agenda-row"><span class="agenda-time">10:00-10:20</span><div class="agenda-track"><div class="agenda-bar" style="left:50.00%;width:16.67%"></div></div><span class="agenda-topic">沟通碳中和技术改造绿色信贷需求（口头承诺优先使用我行）</span></div><div class="agenda-row"><span class="agenda-time">10:20-10:40</span><div class="agenda-track"><div class="agenda-bar" style="left:66.67%;width:16.67%"></div></div><span class="agenda-topic">探讨PPP项目贷款展期与供应链金融方案（应收账款保理）</span></div><div class="agenda-row"><span class="agenda-time">10:40-10:50</span><div class="agenda-track"><div class="agenda-bar" style="left:83.33%;width:8.33%"></div></div><span class="agenda-topic">介绍流动资金贷款增额及并购贷候选方案，了解客户意向</span></div><div class="agenda-row"><span class="agenda-time">10:50-11:00</span><div class="agenda-track"><div class="agenda-bar" style="left:91.67%;width:8.33%"></div></div><span class="agenda-topic">总结会谈成果，明确后续行动项与时间节点</span></div></div><p class="figure-note">时段与主题逐字取自回包，未做外推。</p></section>
+<h3 class="sec-title">KYC 探查 · 1 题</h3>
+<div class="table-wrap"><table class="data-table" aria-label="会面脚本 · kycQuestions"><thead><tr><th scope="col">gapArea</th><th scope="col">question</th><th scope="col">purpose</th><th scope="col">expectedAnswerType</th></tr></thead><tbody><tr><td>KYC信息核实</td><td>需核实PPP项目投资总额口径（客户口径8亿 vs 公开备案5亿）、旗下5家子公司经营状况与关联方清单、5000万元大额他行转入资金用途、最新一期经审计财报。这些是后续授信审批的基础。</td><td class="num">—</td><td>TEXT</td></tr></tbody></table></div><p class="table-source">数据来源：prepare-previsit · meetingScript.kycQuestions</p>
+<h3 class="sec-title">风险提示 · 6 条</h3>
+<div class="table-wrap"><table class="data-table" aria-label="会面脚本 · riskPoints"><thead><tr><th scope="col">#</th><th scope="col">riskPoints</th></tr></thead><tbody><tr><td class="num">1</td><td>PPP项目投资总额口径不一致：客户口径8亿元，公开备案5亿元，需核实差异原因。</td></tr><tr><td class="num">2</td><td>旗下5家子公司经营状况与关联方清单未完整登记，影响关联交易与授信风险评估。</td></tr><tr><td class="num">3</td><td class="num">5000万元大额他行转入资金用途待核实，需了解资金来源与用途合规性。</td></tr><tr><td class="num">4</td><td>最新一期经审计财报未提供，无法评估最新财务状况。</td></tr><tr><td class="num">5</td><td>碳中和技术改造优先使用我行绿色信贷仅为口头承诺，尚未签署正式承诺文件，存在不确定性。</td></tr><tr><td class="num">6</td><td>绿色债券承销意向书已递交但未签署正式协议，需关注客户是否同步接触其他承销商。</td></tr></tbody></table></div><p class="table-source">数据来源：prepare-previsit · meetingScript.riskPoints</p>
+<section class="figure"><h3 class="figure-title">图 8 · 议程与风险提示规模</h3><p class="figure-sub">按 agendaItems / kycQuestions / riskPoints / productDiscussions 的条目数统计。</p><div class="stack100"><span class="part" style="width:50.00%;background:var(--c1)" title="议程 7">7</span><span class="part" style="width:42.86%;background:var(--c4)" title="风险提示 6">6</span><span class="part" style="width:7.14%;background:var(--c3)" title="KYC 探查 1">1</span><span class="part" style="width:0.00%;background:var(--c5)" title="产品讨论 0"></span></div><div class="legend"><span><i style="background:var(--c1)"></i>议程 7</span><span><i style="background:var(--c4)"></i>风险提示 6</span><span><i style="background:var(--c3)"></i>KYC 探查 1</span><span><i style="background:var(--c5)"></i>产品讨论 0</span></div></section>
+<h3 class="sec-title">会后行动</h3>
+<div class="table-wrap"><table class="data-table" aria-label="会面脚本 · closingSummary"><thead><tr><th scope="col">#</th><th scope="col">closingSummary（按原字符串分号切分）</th></tr></thead><tbody><tr><td class="num">1</td><td>会后3个工作日内向客户发送KYC信息补充清单，明确PPP投资总额口径、子公司经营数据、关联方清单、大额资金用途及审计财报要求。</td></tr><tr><td class="num">2</td><td>与客户财务部预约时间，获取最新一期经审计财报及5000万元资金用途说明。</td></tr><tr><td class="num">3</td><td>根据会谈结果，一周内出具绿色债券承销方案建议书及碳中和技术改造绿色信贷预审方案。</td></tr><tr><td class="num">4</td><td>整理PPP项目贷款展期与供应链金融（应收账款保理）具体方案，两周内提交客户。</td></tr><tr><td class="num">5</td><td>持续跟进绿色债券承销意向书转正式协议事宜，明确时间表。</td></tr><tr><td class="num">6</td><td>在信贷系统中更新客户KYC信息，并记录本次会谈承诺事项（口头承诺需标注意向层面）。</td></tr></tbody></table></div><p class="table-source">数据来源：prepare-previsit · meetingScript.closingSummary</p>
+<div class="table-wrap"><table class="data-table" aria-label="会面脚本 · 字段全量"><thead><tr><th scope="col">字段</th><th scope="col">值</th></tr></thead><tbody><tr><td>scriptId</td><td>MS-cb3bad02</td></tr><tr><td>customerId</td><td>CUST-CORP-0003</td></tr><tr><td>rmId</td><td>RM-001</td></tr><tr><td>operatingCaseId</td><td class="num">4e30483a-4f0f-445b-827f-c196ee6a235e</td></tr><tr><td>journeyId</td><td class="num">44da4935-9483-4185-b3bf-2560dd34348a</td></tr><tr><td>meetingObjective</td><td>绿色债券承销推进</td></tr><tr><td>previsitSummary</td><td class="num">—</td></tr><tr><td>agendaItems</td><td class="num">7 项</td></tr><tr><td>kycQuestions</td><td class="num">1 项</td></tr><tr><td>productDiscussions</td><td>[]</td></tr><tr><td>riskPoints</td><td class="num">6 项</td></tr><tr><td>closingSummary</td><td>会后3个工作日内向客户发送KYC信息补充清单，明确PPP投资总额口径、子公司经营数据、关联方清单、大额资金用途及审计财报要求。；与客户财务部预约时间，获取最新一期经审计财报及5000万元资金用途说明。；根据会谈结果，一周内出具绿色债券承销方案建议书及碳中和技术改造绿色信贷预审方案。；整理PPP项目贷款展期与供应链金融（应收账款保理）具体方案，两周内提交客户。；持续跟进绿色债券承销意向书转正式协议事宜，明确时间表。；在信贷系统中更新客户KYC信息，并记录本次会谈承诺事项（口头承诺需标注意向层面）。</td></tr><tr><td>createdAt</td><td class="num">2026-12-10T07:16:41.831405290Z</td></tr></tbody></table></div><p class="table-source">数据来源：POST /api/v1/engagement/journey/{journeyId}/prepare-previsit · meetingScript</p>
+<div class="chapter-body"><details class="unknowns"><summary>会面脚本原文 · 20</summary><ol class="unknown-list"><li>会面目标：绿色债券承销推进</li><li>09:00-09:10 开场与寒暄，回顾双方合作历史（2015年起）及近期沟通进展</li><li>09:10-09:30 核实KYC信息缺口：PPP项目投资总额口径、子公司经营状况、大额资金用途、审计财报</li><li>09:30-10:00 讨论绿色债券承销意向书推进及发行计划（拟5亿）</li><li>10:00-10:20 沟通碳中和技术改造绿色信贷需求（口头承诺优先使用我行）</li><li>10:20-10:40 探讨PPP项目贷款展期与供应链金融方案（应收账款保理）</li><li>10:40-10:50 介绍流动资金贷款增额及并购贷候选方案，了解客户意向</li><li>10:50-11:00 总结会谈成果，明确后续行动项与时间节点</li><li>PPP项目投资总额口径不一致：客户口径8亿元，公开备案5亿元，需核实差异原因。</li><li>旗下5家子公司经营状况与关联方清单未完整登记，影响关联交易与授信风险评估。</li><li>5000万元大额他行转入资金用途待核实，需了解资金来源与用途合规性。</li><li>最新一期经审计财报未提供，无法评估最新财务状况。</li><li>碳中和技术改造优先使用我行绿色信贷仅为口头承诺，尚未签署正式承诺文件，存在不确定性。</li><li>绿色债券承销意向书已递交但未签署正式协议，需关注客户是否同步接触其他承销商。</li><li>会后3个工作日内向客户发送KYC信息补充清单，明确PPP投资总额口径、子公司经营数据、关联方清单、大额资金用途及审计财报要求。</li><li>与客户财务部预约时间，获取最新一期经审计财报及5000万元资金用途说明。</li><li>根据会谈结果，一周内出具绿色债券承销方案建议书及碳中和技术改造绿色信贷预审方案。</li><li>整理PPP项目贷款展期与供应链金融（应收账款保理）具体方案，两周内提交客户。</li><li>持续跟进绿色债券承销意向书转正式协议事宜，明确时间表。</li><li>在信贷系统中更新客户KYC信息，并记录本次会谈承诺事项（口头承诺需标注意向层面）。</li></ol></details></div>
+<div class="chapter-foot"><span>访前包预览 | 静态预览</span><span>第 3 章 · 共 8 章</span><span class="mono">CH03 / P14</span></div>
+</section>
+<section class="chapter" id="ch04" aria-labelledby="h-ch04">
+<div class="chapter-banner"><span class="chapter-no">CH04</span><span class="chapter-name" id="h-ch04">第四章 R1 访前报告</span><span class="chapter-side">图 1 区<br>表 3 张</span></div>
+<h3 class="sec-title">北京绿源环保集团访前调研报告（R1）</h3>
+<p class="para">北京绿源环保集团为我行重点客户，2015年起合作，风险等级低，主营污水处理、固废处理与环境监测，为环保行业龙头且已上市。近12个月结算流水月均1.2亿元，同比+12%，授信项下无逾期欠息。当前存在绿色债券发行、碳中和技术改造5亿元投入、PPP项目贷款展期及供应链金融等业务机会，客户已表达绿色信贷优先使用意向并递交绿色债券承销意向书，但均未签署正式承诺文件。同时需关注：PPP项目投资总额口径不一致（客户口径8亿 vs 公开备案5亿）、5000万元大额他行转入用途待核实、最新一期经审计财报未提供、子公司及关联方信息未完整登记等KYC缺口。本次访前调研应重点核实上述缺口，并推动绿色债券承销、技术改造贷款、供应链金融等产品落地。</p>
+<section class="figure"><h3 class="figure-title">图 9 · 七条 KI 章节内容规模</h3><p class="figure-sub">按 skillSections.content 字符数统计；KERT 客户知识库检索完成（CUST-CORP-0003 命中 7 条 KI）。</p><div class="bar-chart"><div class="bar-row"><span class="bar-label">KI-009</span><div class="bar-track"><div class="bar-fill cite" style="width:56.23%"></div></div><span class="bar-value">185 字</span></div><div class="bar-row"><span class="bar-label">KI-FRONT-001</span><div class="bar-track"><div class="bar-fill cite" style="width:100.00%"></div></div><span class="bar-value">329 字</span></div><div class="bar-row"><span class="bar-label">KI-FRONT-002</span><div class="bar-track"><div class="bar-fill cite" style="width:58.66%"></div></div><span class="bar-value">193 字</span></div><div class="bar-row"><span class="bar-label">KI-FRONT-003</span><div class="bar-track"><div class="bar-fill cite" style="width:46.20%"></div></div><span class="bar-value">152 字</span></div><div class="bar-row"><span class="bar-label">KI-FRONT-004</span><div class="bar-track"><div class="bar-fill cite" style="width:33.13%"></div></div><span class="bar-value">109 字</span></div><div class="bar-row"><span class="bar-label">KI-FRONT-005</span><div class="bar-track"><div class="bar-fill cite" style="width:34.35%"></div></div><span class="bar-value">113 字</span></div><div class="bar-row"><span class="bar-label">KI-FRONT-006</span><div class="bar-track"><div class="bar-fill cite" style="width:50.15%"></div></div><span class="bar-value">165 字</span></div></div></section>
+<div class="table-wrap"><table class="data-table" aria-label="R1 访前报告 · KI 章节清单"><thead><tr><th scope="col">KI</th><th scope="col">heading</th><th scope="col">content 字符数</th></tr></thead><tbody><tr><td>KI-009</td><td>企业客户基本信息</td><td class="num">185</td></tr><tr><td>KI-FRONT-001</td><td>公司供应链图谱</td><td class="num">329</td></tr><tr><td>KI-FRONT-002</td><td>产业链八维研判</td><td class="num">193</td></tr><tr><td>KI-FRONT-003</td><td>行内变动行为</td><td class="num">152</td></tr><tr><td>KI-FRONT-004</td><td>事实承诺事项 / 沟通话术</td><td class="num">109</td></tr><tr><td>KI-FRONT-005</td><td>KYC 信息缺口</td><td class="num">113</td></tr><tr><td>KI-FRONT-006</td><td>产品候选组合</td><td class="num">165</td></tr></tbody></table></div><p class="table-source">数据来源：prepare-previsit · skillSections</p>
+<h3 class="sec-title">TASK-FRONT-001 访前准备任务</h3>
+<div class="callout info"><span class="callout-title">知识地图任务映射（逐字取自 P14）</span>KERT 按 customerId 取 KI；本页只展示 Skill 返回正文。装配轨迹为 Debug。</div>
+<div class="ki-card"><div class="ki-head"><span class="ki-id">KI-009</span><h4 class="ki-name">企业客户基本信息</h4><span class="ki-meta">185 字</span></div><p class="para">北京绿源环保集团（统一社会信用代码 91110000MA1FL8XX5N，成立于 2008-11-10，注册资本 1 亿元）为华北地区大型环保集团，重点客户层级，2015-09-01 起与我行建立合作，管户客户经理 张明远（RM-001），管辖行北京朝阳支行。主营污水处理、固废处理与环境监测，旗下 5 家子公司，环保行业龙头，已上市，PPP 项目经验丰富，风险等级低。</p></div>
+<div class="ki-card"><div class="ki-head"><span class="ki-id">KI-FRONT-001</span><h4 class="ki-name">公司供应链图谱</h4><span class="ki-meta">329 字</span></div><p class="para">上游供应商（按年采购额）：①北京碧水环保设备有限公司，年采购 6,500 万元、占比 32%、趋势上升、货到付款；②中冶京诚工程技术有限公司，年采购 5,200 万元、占比 26%、趋势持平、月结 60 天；③德国E+H集团（水质监测），年采购 3,800 万元、占比 19%、趋势上升、信用证结算。下游客户（按年收入）：①北京市水务局，年回款 2.4 亿元、占比 45%、趋势持平、财政拨款；②北京城市排水集团，年回款 1.6 亿元、占比 30%、趋势上升、账期 90 天；③北京首创环保集团，年回款 8,000 万元、占比 15%、趋势上升、账期 60 天。客户处于环保运营服务环节，上游设备供应商集中度 77%，下游以政府/国企客户为主，回款账期偏长。</p></div>
+<div class="ki-card"><div class="ki-head"><span class="ki-id">KI-FRONT-002</span><h4 class="ki-name">产业链八维研判</h4><span class="ki-meta">193 字</span></div><p class="para">①产业链位置：环保运营服务中游，承上启下；②需求景气：双碳目标驱动环保需求上行，PPP 项目储备充足；③供给格局：环保设备供给充裕，价格竞争加剧；④竞争格局：水务处理细分头部集中，公司市占率约 15%；⑤政策环境：绿色金融与碳中和专项扶持；⑥技术演进：智慧水务/碳中和技术改造升级中；⑦替代威胁：环保运营资质壁垒高，替代风险低；⑧经营趋势：营收稳中有升，但政府回款账期拉长，现金流承压。</p></div>
+<div class="ki-card"><div class="ki-head"><span class="ki-id">KI-FRONT-003</span><h4 class="ki-name">行内变动行为</h4><span class="ki-meta">152 字</span></div><p class="para">近 12 个月行内变动：①结算流水月均 1.2 亿元，同比 +12%，主要来自政府污水处理费回款；②现有项目贷款 3 亿元已提用 60%，出现绿色债券发行融资需求迹象；③6 月发生一笔 5,000 万元大额他行转入，用途待核实；④新增碳中和技术改造项目，计划投入 5 亿元；⑤授信项下无逾期、无欠息记录。</p></div>
+<div class="ki-card"><div class="ki-head"><span class="ki-id">KI-FRONT-004</span><h4 class="ki-name">事实承诺事项 / 沟通话术</h4><span class="ki-meta">109 字</span></div><p class="para">近期沟通记录与承诺：①8 月拜访中集团财务总监口头承诺碳中和技术改造优先使用我行绿色信贷；②已递交绿色债券承销意向书；③行长会谈提出 PPP 项目贷款展期与供应链金融需求；④尚未签署任何正式承诺文件，以上均为意向层面。</p></div>
+<div class="ki-card"><div class="ki-head"><span class="ki-id">KI-FRONT-005</span><h4 class="ki-name">KYC 信息缺口</h4><span class="ki-meta">113 字</span></div><p class="para">KYC 缺口：①PPP 项目投资总额口径不一致（客户口径 8 亿 vs 公开备案 5 亿）待核实；②旗下 5 家子公司经营状况与关联方清单未完整登记；③5,000 万元大额他行转入的资金用途待核实；④最新一期经审计财报未提供。</p></div>
+<div class="ki-card"><div class="ki-head"><span class="ki-id">KI-FRONT-006</span><h4 class="ki-name">产品候选组合</h4><span class="ki-meta">165 字</span></div><p class="para">产品候选组合：①绿色债券承销（匹配 PPP 项目融资需求，拟发行 5 亿）；②技术改造贷款（匹配碳中和技术改造 5 亿投入）；③供应链金融<span class="src">（以政府付费权/运营收入为还款来源的应收账款保理）</span>；④流动资金贷款增额（匹配政府回款账期拉长）；⑤并购贷（若推进固废处理横向并购）。匹配理由：环保龙头、绿色金融政策支持、PPP 项目储备充足。</p></div>
+<h3 class="sec-title">R1 字段全量</h3>
+<div class="table-wrap"><table class="data-table" aria-label="R1 访前报告 · 字段全量"><thead><tr><th scope="col">字段</th><th scope="col">值</th></tr></thead><tbody><tr><td>reportId</td><td>R1-0e629b58</td></tr><tr><td>customerId</td><td>CUST-CORP-0003</td></tr><tr><td>customerName</td><td class="num">—</td></tr><tr><td>rmName</td><td class="num">—</td></tr><tr><td>visitObjective</td><td>访前调研</td></tr><tr><td>customerOverview</td><td>null</td></tr><tr><td>kycGapSummary</td><td class="num">4 字段</td></tr><tr><td>productSchemes</td><td>[]</td></tr><tr><td>keyQuestions</td><td>[]</td></tr><tr><td>riskReminders</td><td>[]</td></tr><tr><td>visitStrategy</td><td>北京绿源环保集团为我行重点客户，2015年起合作，风险等级低，主营污水处理、固废处理与环境监测，为环保行业龙头且已上市。近12个月结算流水月均1.2亿元，同比+12%，授信项下无逾期欠息。当前存在绿色债券发行、碳中和技术改造5亿元投入、PPP项目贷款展期及供应链金融等业务机会，客户已表达绿色信贷优先使用意向并递交绿色债券承销意向书，但均未签署正式承诺文件。同时需关注：PPP项目投资总额口径不一致（客户口径8亿 vs 公开备案5亿）、5000万元大额他行转入用途待核实、最新一期经审计财报未提供、子公司及关联方信息未完整登记等KYC缺口。本次访前调研应重点核实上述缺口，并推动绿色债券承销、技术改造贷款、供应链金融等产品落地。</td></tr></tbody></table></div><p class="table-source">数据来源：POST /api/v1/engagement/journey/{journeyId}/prepare-previsit · previsitReport</p>
+<div class="table-wrap"><table class="data-table" aria-label="R1 · kycGapSummary 明细"><thead><tr><th scope="col">kycGapSummary 字段</th><th scope="col">值</th></tr></thead><tbody><tr><td>knownItems</td><td>[]</td></tr><tr><td>partialKnownItems</td><td>[]</td></tr><tr><td>unknownItems</td><td>[]</td></tr><tr><td>priorityQuestions</td><td>[]</td></tr></tbody></table></div><p class="table-source">数据来源：prepare-previsit · previsitReport.kycGapSummary</p>
+<div class="callout warn"><span class="callout-title">回包空态字段（如实呈现）</span>customerOverview=null；kycGapSummary 四类列表=[]；productSchemes=[]；keyQuestions=[]；riskReminders=[]。本页不补默认值、不推断。</div>
+<div class="chapter-body"><details class="unknowns"><summary>R1 访前报告与 KI 原文 · 8</summary><ol class="unknown-list"><li>北京绿源环保集团为我行重点客户，2015年起合作，风险等级低，主营污水处理、固废处理与环境监测，为环保行业龙头且已上市。近12个月结算流水月均1.2亿元，同比+12%，授信项下无逾期欠息。当前存在绿色债券发行、碳中和技术改造5亿元投入、PPP项目贷款展期及供应链金融等业务机会，客户已表达绿色信贷优先使用意向并递交绿色债券承销意向书，但均未签署正式承诺文件。同时需关注：PPP项目投资总额口径不一致（客户口径8亿 vs 公开备案5亿）、5000万元大额他行转入用途待核实、最新一期经审计财报未提供、子公司及关联方信息未完整登记等KYC缺口。本次访前调研应重点核实上述缺口，并推动绿色债券承销、技术改造贷款、供应链金融等产品落地。</li><li>KI-009 企业客户基本信息：北京绿源环保集团（统一社会信用代码 91110000MA1FL8XX5N，成立于 2008-11-10，注册资本 1 亿元）为华北地区大型环保集团，重点客户层级，2015-09-01 起与我行建立合作，管户客户经理 张明远（RM-001），管辖行北京朝阳支行。主营污水处理、固废处理与环境监测，旗下 5 家子公司，环保行业龙头，已上市，PPP 项目经验丰富，风险等级低。</li><li>KI-FRONT-001 公司供应链图谱：上游供应商（按年采购额）：①北京碧水环保设备有限公司，年采购 6,500 万元、占比 32%、趋势上升、货到付款；②中冶京诚工程技术有限公司，年采购 5,200 万元、占比 26%、趋势持平、月结 60 天；③德国E+H集团（水质监测），年采购 3,800 万元、占比 19%、趋势上升、信用证结算。下游客户（按年收入）：①北京市水务局，年回款 2.4 亿元、占比 45%、趋势持平、财政拨款；②北京城市排水集团，年回款 1.6 亿元、占比 30%、趋势上升、账期 90 天；③北京首创环保集团，年回款 8,000 万元、占比 15%、趋势上升、账期 60 天。客户处于环保运营服务环节，上游设备供应商集中度 77%，下游以政府/国企客户为主，回款账期偏长。</li><li>KI-FRONT-002 产业链八维研判：①产业链位置：环保运营服务中游，承上启下；②需求景气：双碳目标驱动环保需求上行，PPP 项目储备充足；③供给格局：环保设备供给充裕，价格竞争加剧；④竞争格局：水务处理细分头部集中，公司市占率约 15%；⑤政策环境：绿色金融与碳中和专项扶持；⑥技术演进：智慧水务/碳中和技术改造升级中；⑦替代威胁：环保运营资质壁垒高，替代风险低；⑧经营趋势：营收稳中有升，但政府回款账期拉长，现金流承压。</li><li>KI-FRONT-003 行内变动行为：近 12 个月行内变动：①结算流水月均 1.2 亿元，同比 +12%，主要来自政府污水处理费回款；②现有项目贷款 3 亿元已提用 60%，出现绿色债券发行融资需求迹象；③6 月发生一笔 5,000 万元大额他行转入，用途待核实；④新增碳中和技术改造项目，计划投入 5 亿元；⑤授信项下无逾期、无欠息记录。</li><li>KI-FRONT-004 事实承诺事项 / 沟通话术：近期沟通记录与承诺：①8 月拜访中集团财务总监口头承诺碳中和技术改造优先使用我行绿色信贷；②已递交绿色债券承销意向书；③行长会谈提出 PPP 项目贷款展期与供应链金融需求；④尚未签署任何正式承诺文件，以上均为意向层面。</li><li>KI-FRONT-005 KYC 信息缺口：KYC 缺口：①PPP 项目投资总额口径不一致（客户口径 8 亿 vs 公开备案 5 亿）待核实；②旗下 5 家子公司经营状况与关联方清单未完整登记；③5,000 万元大额他行转入的资金用途待核实；④最新一期经审计财报未提供。</li><li>KI-FRONT-006 产品候选组合：产品候选组合：①绿色债券承销（匹配 PPP 项目融资需求，拟发行 5 亿）；②技术改造贷款（匹配碳中和技术改造 5 亿投入）；③供应链金融<span class="src">（以政府付费权/运营收入为还款来源的应收账款保理）</span>；④流动资金贷款增额（匹配政府回款账期拉长）；⑤并购贷（若推进固废处理横向并购）。匹配理由：环保龙头、绿色金融政策支持、PPP 项目储备充足。</li></ol></details></div>
+<div class="chapter-foot"><span>访前包预览 | 静态预览</span><span>第 4 章 · 共 8 章</span><span class="mono">CH04 / P14</span></div>
+</section>
+<section class="chapter" id="ch05" aria-labelledby="h-ch05">
+<div class="chapter-banner"><span class="chapter-no">CH05</span><span class="chapter-name" id="h-ch05">第五章 公司供应链图谱</span><span class="chapter-side">图 2 区<br>表 3 张</span></div>
+<p class="para">上游供应商（按年采购额）：①北京碧水环保设备有限公司，年采购 6,500 万元、占比 32%、趋势上升、货到付款；②中冶京诚工程技术有限公司，年采购 5,200 万元、占比 26%、趋势持平、月结 60 天；③德国E+H集团（水质监测），年采购 3,800 万元、占比 19%、趋势上升、信用证结算。下游客户（按年收入）：①北京市水务局，年回款 2.4 亿元、占比 45%、趋势持平、财政拨款；②北京城市排水集团，年回款 1.6 亿元、占比 30%、趋势上升、账期 90 天；③北京首创环保集团，年回款 8,000 万元、占比 15%、趋势上升、账期 60 天。客户处于环保运营服务环节，上游设备供应商集中度 77%，下游以政府/国企客户为主，回款账期偏长。</p>
+<section class="figure"><h3 class="figure-title">图 10 · 供应链节点金额</h3><p class="figure-sub">按 supply-chain-graph.result.nodes.annualAmount 统计，单位 CNY 元；本企业节点金额为 0。</p><div class="bar-chart"><div class="bar-row"><span class="bar-label"><span class="bar-code">customer</span>北京市水务局</span><div class="bar-track"><div class="bar-fill cite" style="width:100.00%"></div></div><span class="bar-value">24,000 万元</span></div><div class="bar-row"><span class="bar-label"><span class="bar-code">customer</span>北京城市排水集团</span><div class="bar-track"><div class="bar-fill cite" style="width:66.67%"></div></div><span class="bar-value">16,000 万元</span></div><div class="bar-row"><span class="bar-label"><span class="bar-code">customer</span>北京首创环保集团</span><div class="bar-track"><div class="bar-fill cite" style="width:33.33%"></div></div><span class="bar-value">8,000 万元</span></div><div class="bar-row"><span class="bar-label"><span class="bar-code">supplier</span>北京碧水环保设备有限公司</span><div class="bar-track"><div class="bar-fill cite" style="width:27.08%"></div></div><span class="bar-value">6,500 万元</span></div><div class="bar-row"><span class="bar-label"><span class="bar-code">supplier</span>中冶京诚工程技术有限公司</span><div class="bar-track"><div class="bar-fill cite" style="width:21.67%"></div></div><span class="bar-value">5,200 万元</span></div><div class="bar-row"><span class="bar-label"><span class="bar-code">supplier</span>德国E+H集团</span><div class="bar-track"><div class="bar-fill cite" style="width:15.83%"></div></div><span class="bar-value">3,800 万元</span></div></div></section>
+<section class="figure"><h3 class="figure-title">图 11 · 上游 / 下游集中度</h3><p class="figure-sub">按 interpretation.concentrationRisk 的前三大合计占比展示；仅使用回包中出现的两个数值。</p><div class="bar-chart"><div class="bar-row"><span class="bar-label"><span class="bar-code">supplier</span>上游前三大合计</span><div class="bar-track"><div class="bar-fill cite" style="width:77.00%"></div></div><span class="bar-value">77%</span></div><div class="bar-row"><span class="bar-label"><span class="bar-code">customer</span>下游前三大合计</span><div class="bar-track"><div class="bar-fill cite" style="width:90.00%"></div></div><span class="bar-value">90%</span></div></div><p class="figure-note">77% / 90% 逐字取自 interpretation.concentrationRisk；单条占比见节点表 share 列。</p></section>
+<div class="table-wrap"><table class="data-table" aria-label="供应链图谱 · 节点 7 个"><thead><tr><th scope="col">name</th><th scope="col">layer</th><th scope="col">type</th><th scope="col">annualAmount</th><th scope="col">share</th><th scope="col">trend</th><th scope="col">dataSource</th><th scope="col">verifyStatus</th></tr></thead><tbody><tr><td>北京绿源环保集团</td><td>enterprise</td><td>enterprise</td><td class="num">0</td><td class="num">100%</td><td>unknown</td><td>KERT</td><td>VERIFIED</td></tr><tr><td>北京市水务局</td><td>customer</td><td>CUSTOMER</td><td class="num">240,000,000</td><td class="num">45%</td><td>flat</td><td>T-CORE-001</td><td>VERIFIED</td></tr><tr><td>北京城市排水集团</td><td>customer</td><td>CUSTOMER</td><td class="num">160,000,000</td><td class="num">30%</td><td>up</td><td>T-CORE-001</td><td>VERIFIED</td></tr><tr><td>北京首创环保集团</td><td>customer</td><td>CUSTOMER</td><td class="num">80,000,000</td><td class="num">15%</td><td>up</td><td>T-CORE-001</td><td>VERIFIED</td></tr><tr><td>北京碧水环保设备有限公司</td><td>supplier</td><td>SUPPLIER</td><td class="num">65,000,000</td><td class="num">32%</td><td>up</td><td>T-CORE-001</td><td>VERIFIED</td></tr><tr><td>中冶京诚工程技术有限公司</td><td>supplier</td><td>SUPPLIER</td><td class="num">52,000,000</td><td class="num">26%</td><td>flat</td><td>T-CORE-001</td><td>VERIFIED</td></tr><tr><td>德国E+H集团</td><td>supplier</td><td>SUPPLIER</td><td class="num">38,000,000</td><td class="num">19%</td><td>up</td><td>T-CORE-001</td><td>VERIFIED</td></tr></tbody></table></div><p class="table-source">数据来源：POST /api/v1/engagement/supply-chain-graph · result.nodes</p>
+<div class="table-wrap"><table class="data-table" aria-label="供应链图谱 · 关系边 6 条"><thead><tr><th scope="col">source</th><th scope="col">target</th><th scope="col">relation</th><th scope="col">direction</th><th scope="col">annualAmount</th><th scope="col">share</th><th scope="col">settlement</th></tr></thead><tbody><tr><td>CUST-CORP-0003</td><td>CUS-LV001</td><td>sale</td><td>out</td><td class="num">240,000,000</td><td class="num">45%</td><td>财政拨款</td></tr><tr><td>CUST-CORP-0003</td><td>CUS-LV002</td><td>sale</td><td>out</td><td class="num">160,000,000</td><td class="num">30%</td><td>账期 90 天</td></tr><tr><td>CUST-CORP-0003</td><td>CUS-LV003</td><td>sale</td><td>out</td><td class="num">80,000,000</td><td class="num">15%</td><td>账期 60 天</td></tr><tr><td>SUP-LV001</td><td>CUST-CORP-0003</td><td>purchase</td><td>in</td><td class="num">65,000,000</td><td class="num">32%</td><td>货到付款</td></tr><tr><td>SUP-LV002</td><td>CUST-CORP-0003</td><td>purchase</td><td>in</td><td class="num">52,000,000</td><td class="num">26%</td><td>月结 60 天</td></tr><tr><td>SUP-LV003</td><td>CUST-CORP-0003</td><td>purchase</td><td>in</td><td class="num">38,000,000</td><td class="num">19%</td><td>信用证结算</td></tr></tbody></table></div><p class="table-source">数据来源：POST /api/v1/engagement/supply-chain-graph · result.edges</p>
+<h3 class="sec-title">关键判断</h3>
+<div class="table-wrap"><table class="data-table" aria-label="供应链图谱 · interpretation"><thead><tr><th scope="col">字段</th><th scope="col">值</th></tr></thead><tbody><tr><td>buildStatus</td><td>complete</td></tr><tr><td>overallAssessment</td><td>图谱规模 7 节点 / 6 边，构建状态 complete，供访前参考。</td></tr><tr><td>bargainingPower</td><td class="warn-v">对上游：前三大供应商合计 77%；对下游：前三大客户合计 90%。结算方式：—</td></tr><tr><td>supplyChainPosition</td><td class="pos-v">①产业链位置：环保运营服务中游，承上启下；②需求景气：双碳目标驱动环保需求上行，PPP 项目储备充足；③供给格局：环保设备供给充裕，价格竞争加剧；④竞争格局：水务处理细分头部集中，公司市占率约 15%；⑤政策环境：绿色金融与碳中和专项扶持；⑥技术演进：智慧水务/碳中和技术改造升级中；⑦替代威胁：环保运营资质壁垒高，替代风险低；⑧经营趋势：营收稳中有升，但政府回款账期拉长，现金流承压。</td></tr><tr><td>keyChanges</td><td>近 12 个月行内变动：①结算流水月均 1.2 亿元，同比 +12%，主要来自政府污水处理费回款；②现有项目贷款 3 亿元已提用 60%，出现绿色债券发行融资需求迹象；③6 月发生一笔 5,000 万元大额他行转入，用途待核实；④新增碳中和技术改造项目，计划投入 5 亿元；⑤授信项下无逾期、无欠息记录。</td></tr><tr><td>concentrationRisk</td><td>上游集中度：北京碧水环保设备有限公司 占采购 32%，前三大合计 77%；下游集中度：北京市水务局 占销售 45%，前三大合计 90%</td></tr><tr><td>followUpQuestions</td><td>[]</td></tr><tr><td>confidence</td><td>{"graph": "complete", "kis": 7}</td></tr></tbody></table></div><p class="table-source">数据来源：POST /api/v1/engagement/supply-chain-graph · result.interpretation</p>
+<div class="callout ok"><span class="callout-title">图谱规模（逐字取自 P14）</span>图谱规模 7 节点 / 6 边，构建状态 complete，供访前参考。</div>
+<div class="chapter-body"><details class="unknowns"><summary>供应链图谱原文 · 10</summary><ol class="unknown-list"><li>图谱规模 7 节点 / 6 边，构建状态 complete，供访前参考。</li><li>上游集中度：北京碧水环保设备有限公司 占采购 32%，前三大合计 77%</li><li>下游集中度：北京市水务局 占销售 45%，前三大合计 90%</li><li>北京绿源环保集团 · 0 万元</li><li>北京市水务局 · 24,000 万元</li><li>北京城市排水集团 · 16,000 万元</li><li>北京首创环保集团 · 8,000 万元</li><li>北京碧水环保设备有限公司 · 6,500 万元</li><li>中冶京诚工程技术有限公司 · 5,200 万元</li><li>德国E+H集团 · 3,800 万元</li></ol></details></div>
+<div class="chapter-foot"><span>访前包预览 | 静态预览</span><span>第 5 章 · 共 8 章</span><span class="mono">CH05 / P14</span></div>
+</section>
+<section class="chapter" id="ch06" aria-labelledby="h-ch06">
+<div class="chapter-banner"><span class="chapter-no">CH06</span><span class="chapter-name" id="h-ch06">第六章 60秒速战卡</span><span class="chapter-side">图 1 区<br>表 4 张</span></div>
+<p class="para">北京绿源环保集团 · 访前调研 · KEY · LOW</p>
+<h3 class="sec-title">要点（KI-009/002） · 2 条</h3>
+<div class="table-wrap"><table class="data-table" aria-label="R2 速战卡 · keyPoints"><thead><tr><th scope="col">#</th><th scope="col">要点（KI-009/002）</th></tr></thead><tbody><tr><td class="num">1</td><td>北京绿源环保集团（统一社会信用代码 91110000MA1FL8XX5N，成立于 2008-11-10，注册资本 1 亿元）为华北地区大型环保集团，重点客户层级，2015-09-01 起与我行建立合作，管户客户经理 张明远（RM-001），管辖行北京朝阳支行。主营污水处理、固废处理与环境监测，旗下 5 家子公司，环保行业龙头，已上市，PPP 项目经验丰富，风险等级低。</td></tr><tr><td class="num">2</td><td class="pos-v">①产业链位置：环保运营服务中游，承上启下；②需求景气：双碳目标驱动环保需求上行，PPP 项目储备充足；③供给格局：环保设备供给充裕，价格竞争加剧；④竞争格局：水务处理细分头部集中，公司市占率约 15%；⑤政策环境：绿色金融与碳中和专项扶持；⑥技术演进：智慧水务/碳中和技术改造升级中；⑦替代威胁：环保运营资质壁垒高，替代风险低；⑧经营趋势：营收稳中有升，但政府回款账期拉长，现金流承压。</td></tr></tbody></table></div><p class="table-source">数据来源：prepare-previsit · battleCard.keyPoints</p>
+<h3 class="sec-title">产品提示（KI-FRONT-006） · 1 条</h3>
+<div class="table-wrap"><table class="data-table" aria-label="R2 速战卡 · productHints"><thead><tr><th scope="col">#</th><th scope="col">产品提示（KI-FRONT-006）</th></tr></thead><tbody><tr><td class="num">1</td><td class="pos-v">产品候选组合：①绿色债券承销（匹配 PPP 项目融资需求，拟发行 5 亿）；②技术改造贷款（匹配碳中和技术改造 5 亿投入）；③供应链金融<span class="src">（以政府付费权/运营收入为还款来源的应收账款保理）</span>；④流动资金贷款增额（匹配政府回款账期拉长）；⑤并购贷（若推进固废处理横向并购）。匹配理由：环保龙头、绿色金融政策支持、PPP 项目储备充足。</td></tr></tbody></table></div><p class="table-source">数据来源：prepare-previsit · battleCard.productHints</p>
+<h3 class="sec-title">别忘了（KI-FRONT-004/005） · 2 条</h3>
+<div class="table-wrap"><table class="data-table" aria-label="R2 速战卡 · dontForget"><thead><tr><th scope="col">#</th><th scope="col">别忘了（KI-FRONT-004/005）</th></tr></thead><tbody><tr><td class="num">1</td><td>近期沟通记录与承诺：①8 月拜访中集团财务总监口头承诺碳中和技术改造优先使用我行绿色信贷；②已递交绿色债券承销意向书；③行长会谈提出 PPP 项目贷款展期与供应链金融需求；④尚未签署任何正式承诺文件，以上均为意向层面。</td></tr><tr><td class="num">2</td><td>KYC 缺口：①PPP 项目投资总额口径不一致（客户口径 8 亿 vs 公开备案 5 亿）待核实；②旗下 5 家子公司经营状况与关联方清单未完整登记；③5,000 万元大额他行转入的资金用途待核实；④最新一期经审计财报未提供。</td></tr></tbody></table></div><p class="table-source">数据来源：prepare-previsit · battleCard.dontForget</p>
+<section class="figure"><h3 class="figure-title">图 12 · 速战卡要点构成</h3><p class="figure-sub">按 battleCard 三个列表的条目数与字符数统计。</p><div class="stack100"><span class="part" style="width:49.41%;background:var(--c1)" title="要点 2 条 378">378</span><span class="part" style="width:21.57%;background:var(--c3)" title="产品提示 1 条 165">165</span><span class="part" style="width:29.02%;background:var(--c4)" title="别忘了 2 条 222">222</span></div><div class="legend"><span><i style="background:var(--c1)"></i>要点 2 条 378</span><span><i style="background:var(--c3)"></i>产品提示 1 条 165</span><span><i style="background:var(--c4)"></i>别忘了 2 条 222</span></div><p class="figure-note">色段按各列表字符数占比；图例数字为条目数。</p></section>
+<h3 class="sec-title">R2 字段全量</h3>
+<div class="table-wrap"><table class="data-table" aria-label="R2 速战卡 · 字段全量"><thead><tr><th scope="col">字段</th><th scope="col">值</th></tr></thead><tbody><tr><td>cardId</td><td>R2-5267d6d5</td></tr><tr><td>customerName</td><td>北京绿源环保集团</td></tr><tr><td>visitObjective</td><td>访前调研</td></tr><tr><td>customerTier</td><td>KEY</td></tr><tr><td>riskLevel</td><td>LOW</td></tr><tr><td>keyPoints</td><td class="num">2 项</td></tr><tr><td>productHints</td><td class="num">1 项</td></tr><tr><td>dontForget</td><td class="num">2 项</td></tr><tr><td>bottomLine</td><td class="num">—</td></tr></tbody></table></div><p class="table-source">数据来源：POST /api/v1/engagement/journey/{journeyId}/prepare-previsit · battleCard</p>
+<div class="callout warn"><span class="callout-title">底线（回包为空字符串）</span>bottomLine = —</div>
+<div class="chapter-body"><details class="unknowns"><summary>R2 速战卡原文 · 6</summary><ol class="unknown-list"><li>北京绿源环保集团 · 访前调研 KEY · LOW</li><li>北京绿源环保集团（统一社会信用代码 91110000MA1FL8XX5N，成立于 2008-11-10，注册资本 1 亿元）为华北地区大型环保集团，重点客户层级，2015-09-01 起与我行建立合作，管户客户经理 张明远（RM-001），管辖行北京朝阳支行。主营污水处理、固废处理与环境监测，旗下 5 家子公司，环保行业龙头，已上市，PPP 项目经验丰富，风险等级低。</li><li>①产业链位置：环保运营服务中游，承上启下；②需求景气：双碳目标驱动环保需求上行，PPP 项目储备充足；③供给格局：环保设备供给充裕，价格竞争加剧；④竞争格局：水务处理细分头部集中，公司市占率约 15%；⑤政策环境：绿色金融与碳中和专项扶持；⑥技术演进：智慧水务/碳中和技术改造升级中；⑦替代威胁：环保运营资质壁垒高，替代风险低；⑧经营趋势：营收稳中有升，但政府回款账期拉长，现金流承压。</li><li>产品候选组合：①绿色债券承销（匹配 PPP 项目融资需求，拟发行 5 亿）；②技术改造贷款（匹配碳中和技术改造 5 亿投入）；③供应链金融<span class="src">（以政府付费权/运营收入为还款来源的应收账款保理）</span>；④流动资金贷款增额（匹配政府回款账期拉长）；⑤并购贷（若推进固废处理横向并购）。匹配理由：环保龙头、绿色金融政策支持、PPP 项目储备充足。</li><li>近期沟通记录与承诺：①8 月拜访中集团财务总监口头承诺碳中和技术改造优先使用我行绿色信贷；②已递交绿色债券承销意向书；③行长会谈提出 PPP 项目贷款展期与供应链金融需求；④尚未签署任何正式承诺文件，以上均为意向层面。</li><li>KYC 缺口：①PPP 项目投资总额口径不一致（客户口径 8 亿 vs 公开备案 5 亿）待核实；②旗下 5 家子公司经营状况与关联方清单未完整登记；③5,000 万元大额他行转入的资金用途待核实；④最新一期经审计财报未提供。</li></ol></details></div>
+<div class="chapter-foot"><span>访前包预览 | 静态预览</span><span>第 6 章 · 共 8 章</span><span class="mono">CH06 / P14</span></div>
+</section>
+<section class="chapter" id="ch07" aria-labelledby="h-ch07">
+<div class="chapter-banner"><span class="chapter-no">CH07</span><span class="chapter-name" id="h-ch07">第七章 DSH Skill 装配轨迹</span><span class="chapter-side">图 2 区<br>表 1 张</span></div>
+<section class="figure"><h3 class="figure-title">图 13 · 装配轨迹阶段构成</h3><p class="figure-sub">按 assemblyTrace.phase 统计，共 15 步，status 均为 ok。</p><div class="stack100"><span class="part" style="width:60.00%;background:var(--c1)" title="evidence 9">9</span><span class="part" style="width:6.67%;background:var(--c2)" title="resolve 1"></span><span class="part" style="width:6.67%;background:var(--c3)" title="validate 1"></span><span class="part" style="width:6.67%;background:var(--c4)" title="kert 1"></span><span class="part" style="width:6.67%;background:var(--c5)" title="llm_redaction 1"></span><span class="part" style="width:6.67%;background:var(--c6)" title="model 1"></span><span class="part" style="width:6.67%;background:var(--c1)" title="compose 1"></span></div><div class="legend"><span><i style="background:var(--c1)"></i>evidence 9</span><span><i style="background:var(--c2)"></i>resolve 1</span><span><i style="background:var(--c3)"></i>validate 1</span><span><i style="background:var(--c4)"></i>kert 1</span><span><i style="background:var(--c5)"></i>llm_redaction 1</span><span><i style="background:var(--c6)"></i>model 1</span><span><i style="background:var(--c1)"></i>compose 1</span></div><p class="figure-note">阶段名逐字取自 assemblyTrace.phase，未做归并。</p></section>
+<section class="figure"><h3 class="figure-title">图 14 · KI 命中时序</h3><p class="figure-sub">按 assemblyTrace 中带 kiId 的步骤顺序展示，共 7 条 KI。</p><div class="bar-chart"><div class="bar-row"><span class="bar-label"><span class="bar-code">evidence</span>KI-009</span><div class="bar-track"><div class="bar-fill cite" style="width:14.29%"></div></div><span class="bar-value">#1</span></div><div class="bar-row"><span class="bar-label"><span class="bar-code">evidence</span>KI-FRONT-001</span><div class="bar-track"><div class="bar-fill cite" style="width:28.57%"></div></div><span class="bar-value">#2</span></div><div class="bar-row"><span class="bar-label"><span class="bar-code">evidence</span>KI-FRONT-002</span><div class="bar-track"><div class="bar-fill cite" style="width:42.86%"></div></div><span class="bar-value">#3</span></div><div class="bar-row"><span class="bar-label"><span class="bar-code">evidence</span>KI-FRONT-003</span><div class="bar-track"><div class="bar-fill cite" style="width:57.14%"></div></div><span class="bar-value">#4</span></div><div class="bar-row"><span class="bar-label"><span class="bar-code">evidence</span>KI-FRONT-004</span><div class="bar-track"><div class="bar-fill cite" style="width:71.43%"></div></div><span class="bar-value">#5</span></div><div class="bar-row"><span class="bar-label"><span class="bar-code">evidence</span>KI-FRONT-005</span><div class="bar-track"><div class="bar-fill cite" style="width:85.71%"></div></div><span class="bar-value">#6</span></div><div class="bar-row"><span class="bar-label"><span class="bar-code">evidence</span>KI-FRONT-006</span><div class="bar-track"><div class="bar-fill cite" style="width:100.00%"></div></div><span class="bar-value">#7</span></div></div></section>
+<div class="table-wrap"><table class="data-table" aria-label="DSH Skill 装配轨迹（Debug） · 15 步"><thead><tr><th scope="col">#</th><th scope="col">phase</th><th scope="col">status</th><th scope="col">kiId</th><th scope="col">message</th></tr></thead><tbody><tr><td class="num">1</td><td>resolve</td><td>ok</td><td class="num">—</td><td>skillId=skill-customer-previsit-report requestId=REQ-PREVISIT-2a50d78c-0c94-42e5-89b5-38cdee0885e2</td></tr><tr><td class="num">2</td><td>validate</td><td>ok</td><td class="num">—</td><td>请求校验通过</td></tr><tr><td class="num">3</td><td>evidence</td><td>ok</td><td class="num">—</td><td>按计划进入知识地图 KM-CORP-RM-PREVISIT@1.0.1，任务 PRE_VISIT_PREPARATION</td></tr><tr><td class="num">4</td><td>kert</td><td>ok</td><td class="num">—</td><td>KERT 客户知识库检索完成（CUST-CORP-0003 命中 7 条 KI）</td></tr><tr><td class="num">5</td><td>evidence</td><td>ok</td><td class="num">—</td><td>知识源能力读取完成（按控制面声明的读取契约取数）</td></tr><tr><td class="num">6</td><td>evidence</td><td>ok</td><td>KI-009</td><td>读取知识条目 KI-009（企业客户基本信息），取数完成：KERT 知识库命中</td></tr><tr><td class="num">7</td><td>evidence</td><td>ok</td><td>KI-FRONT-001</td><td>读取知识条目 KI-FRONT-001（公司供应链图谱），取数完成：KERT 知识库命中</td></tr><tr><td class="num">8</td><td>evidence</td><td>ok</td><td>KI-FRONT-002</td><td>读取知识条目 KI-FRONT-002（产业链八维研判），取数完成：KERT 知识库命中</td></tr><tr><td class="num">9</td><td>evidence</td><td>ok</td><td>KI-FRONT-003</td><td>读取知识条目 KI-FRONT-003（行内变动行为），取数完成：KERT 知识库命中</td></tr><tr><td class="num">10</td><td>evidence</td><td>ok</td><td>KI-FRONT-004</td><td>读取知识条目 KI-FRONT-004（事实承诺事项 / 沟通话术），取数完成：KERT 知识库命中</td></tr><tr><td class="num">11</td><td>evidence</td><td>ok</td><td>KI-FRONT-005</td><td>读取知识条目 KI-FRONT-005（KYC 信息缺口），取数完成：KERT 知识库命中</td></tr><tr><td class="num">12</td><td>evidence</td><td>ok</td><td>KI-FRONT-006</td><td>读取知识条目 KI-FRONT-006（产品候选组合），取数完成：KERT 知识库命中</td></tr><tr><td class="num">13</td><td>llm_redaction</td><td>ok</td><td class="num">—</td><td>出站提示词已脱敏：credit_code</td></tr><tr><td class="num">14</td><td>model</td><td>ok</td><td class="num">—</td><td>模型调用完成</td></tr><tr><td class="num">15</td><td>compose</td><td>ok</td><td class="num">—</td><td>结果组装完成</td></tr></tbody></table></div><p class="table-source">数据来源：prepare-previsit · assemblyTrace</p>
+<div class="callout ok"><span class="callout-title">KERT 检索结果（逐字取自回包）</span>KERT 客户知识库检索完成（CUST-CORP-0003 命中 7 条 KI）</div>
+<div class="callout info"><span class="callout-title">脱敏与模型步骤（逐字取自回包）</span>出站提示词已脱敏：credit_code ｜ 模型调用完成 ｜ 结果组装完成</div>
+<div class="chapter-body"><details class="unknowns"><summary>装配轨迹原文 · 15</summary><ol class="unknown-list"><li>resolve / ok · skillId=skill-customer-previsit-report requestId=REQ-PREVISIT-2a50d78c-0c94-42e5-89b5-38cdee0885e2</li><li>validate / ok · 请求校验通过</li><li>evidence / ok · 按计划进入知识地图 KM-CORP-RM-PREVISIT@1.0.1，任务 PRE_VISIT_PREPARATION</li><li>kert / ok · KERT 客户知识库检索完成（CUST-CORP-0003 命中 7 条 KI）</li><li>evidence / ok · 知识源能力读取完成（按控制面声明的读取契约取数）</li><li>evidence / ok · 读取知识条目 KI-009（企业客户基本信息），取数完成：KERT 知识库命中</li><li>evidence / ok · 读取知识条目 KI-FRONT-001（公司供应链图谱），取数完成：KERT 知识库命中</li><li>evidence / ok · 读取知识条目 KI-FRONT-002（产业链八维研判），取数完成：KERT 知识库命中</li><li>evidence / ok · 读取知识条目 KI-FRONT-003（行内变动行为），取数完成：KERT 知识库命中</li><li>evidence / ok · 读取知识条目 KI-FRONT-004（事实承诺事项 / 沟通话术），取数完成：KERT 知识库命中</li><li>evidence / ok · 读取知识条目 KI-FRONT-005（KYC 信息缺口），取数完成：KERT 知识库命中</li><li>evidence / ok · 读取知识条目 KI-FRONT-006（产品候选组合），取数完成：KERT 知识库命中</li><li>llm_redaction / ok · 出站提示词已脱敏：credit_code</li><li>model / ok · 模型调用完成</li><li>compose / ok · 结果组装完成</li></ol></details></div>
+<div class="chapter-foot"><span>访前包预览 | 静态预览</span><span>第 7 章 · 共 8 章</span><span class="mono">CH07 / P14</span></div>
+</section>
+<section class="chapter" id="ch08" aria-labelledby="h-ch08">
+<div class="chapter-banner"><span class="chapter-no">CH08</span><span class="chapter-name" id="h-ch08">第八章 数据口径与边界限制</span><span class="chapter-side">图 1 区<br>表 3 张</span></div>
+<div class="table-wrap"><table class="data-table" aria-label="prepare-previsit 回包 · 顶层字段"><thead><tr><th scope="col">顶层字段</th><th scope="col">类型</th><th scope="col">规模</th></tr></thead><tbody><tr><td>outreachScript</td><td>object</td><td class="num">13 字段</td></tr><tr><td>meetingScript</td><td>object</td><td class="num">13 字段</td></tr><tr><td>previsitReport</td><td>object</td><td class="num">11 字段</td></tr><tr><td>battleCard</td><td>object</td><td class="num">9 字段</td></tr><tr><td>supplyChainMarkdown</td><td>NoneType</td><td>null</td></tr><tr><td>assemblyTrace</td><td>array</td><td class="num">15 步</td></tr><tr><td>skillReportTitle</td><td>string</td><td>北京绿源环保集团访前调研报告（R1）</td></tr><tr><td>skillExecutiveSummary</td><td>string</td><td class="num">314 字</td></tr><tr><td>skillSections</td><td>array</td><td class="num">7 条 KI</td></tr></tbody></table></div><p class="table-source">数据来源：POST /api/v1/engagement/journey/{journeyId}/prepare-previsit（本次真实回包）</p>
+<section class="figure"><h3 class="figure-title">图 15 · 各产物条目规模</h3><p class="figure-sub">按回包数组字段条目数统计；空数组计 0。</p><div class="bar-chart"><div class="bar-row"><span class="bar-label"><span class="bar-code">OS</span>talkingPoints</span><div class="bar-track"><div class="bar-fill cite" style="width:20.00%"></div></div><span class="bar-value">3 条</span></div><div class="bar-row"><span class="bar-label"><span class="bar-code">MS</span>agendaItems</span><div class="bar-track"><div class="bar-fill cite" style="width:46.67%"></div></div><span class="bar-value">7 项</span></div><div class="bar-row"><span class="bar-label"><span class="bar-code">MS</span>kycQuestions</span><div class="bar-track"><div class="bar-fill cite" style="width:6.67%"></div></div><span class="bar-value">1 题</span></div><div class="bar-row"><span class="bar-label"><span class="bar-code">MS</span>riskPoints</span><div class="bar-track"><div class="bar-fill cite" style="width:40.00%"></div></div><span class="bar-value">6 条</span></div><div class="bar-row"><span class="bar-label"><span class="bar-code">R1</span>skillSections</span><div class="bar-track"><div class="bar-fill cite" style="width:46.67%"></div></div><span class="bar-value">7 条</span></div><div class="bar-row"><span class="bar-label"><span class="bar-code">Debug</span>assemblyTrace</span><div class="bar-track"><div class="bar-fill cite" style="width:100.00%"></div></div><span class="bar-value">15 步</span></div></div></section>
+<div class="table-wrap"><table class="data-table" aria-label="数据来源 · 端点清单"><thead><tr><th scope="col">方法</th><th scope="col">端点</th><th scope="col">用途</th></tr></thead><tbody><tr><td>POST</td><td>/api/v1/engagement/journey/{journeyId}/prepare-previsit</td><td>外联 + 会面 + R1 + R2 一次装配</td></tr><tr><td>POST</td><td>/api/v1/engagement/supply-chain-graph</td><td>供应链图谱（P14 图谱区块）</td></tr><tr><td>GET</td><td>/api/v1/engagement/journey/{journeyId}</td><td>互动对象字段</td></tr><tr><td>GET</td><td>/api/v1/engagement/customer/{customerId}/operating-view</td><td>客户与管户字段</td></tr><tr><td>GET</td><td>/api/v1/engagement/kyc/{customerId}/gap-profile</td><td>访前目标页 KYC 缺口（P12）</td></tr><tr><td>GET</td><td>/api/v1/engagement/customer/{customerId}/knowledge-map</td><td>知识地图报告（只读）</td></tr></tbody></table></div><p class="table-source">数据来源：P14 页面网络请求与同源只读端点</p>
+<div class="table-wrap"><table class="data-table" aria-label="静态预览边界"><thead><tr><th scope="col">项</th><th scope="col">口径</th></tr></thead><tbody><tr><td>页面范围</td><td>仅「经营 → 经营旅程 → 访前包预览」P14 的章节，不含旅程列表 / 工作区 / 访前目标等其它分页</td></tr><tr><td>业务文字</td><td>逐字取自 prepare-previsit 回包、supply-chain-graph 回包与 P14 页面可见文案</td></tr><tr><td>图表口径</td><td>按已返回字段计数 / 字符数 / 金额归一化；空数组与 null 如实呈现，不外推</td></tr><tr><td>空值表示</td><td class="warn-v">—（空字符串或缺失）；null / [] 按回包原样标注</td></tr><tr><td>静态边界</td><td>单文件 HTML，零 JS、零外部资源；不触发一键访前、不写入业务对象</td></tr><tr><td>时间口径</td><td>UTC+8（与工作台一致）；ISO 原始值见章内明细</td></tr></tbody></table></div><p class="table-source">数据来源：本文件生成时的取数口径</p>
+<div class="callout info"><span class="callout-title">来源链接</span><code>http://127.0.0.1:15173/engagement/previsit/pack?customerId=CUST-CORP-0003&amp;journeyId=44da4935-9483-4185-b3bf-2560dd34348a&amp;operatingCaseId=4e30483a-4f0f-445b-827f-c196ee6a235e&amp;rmId=RM-001</code></div>
+<div class="chapter-body"><details class="unknowns"><summary>数据源与字段字典 · 14</summary><ol class="unknown-list"><li>outreachScript → dict</li><li>meetingScript → dict</li><li>previsitReport → dict</li><li>battleCard → dict</li><li>supplyChainMarkdown → NoneType</li><li>assemblyTrace → list</li><li>skillReportTitle → str</li><li>skillExecutiveSummary → str</li><li>skillSections → list</li><li>outreachScript 字段：scriptId、customerId、rmId、operatingCaseId、journeyId、channel、objective、openingLine、talkingPoints、riskReminders、closingLine、followUpAction、createdAt</li><li>meetingScript 字段：scriptId、customerId、rmId、operatingCaseId、journeyId、meetingObjective、previsitSummary、agendaItems、kycQuestions、productDiscussions、riskPoints、closingSummary、createdAt</li><li>previsitReport 字段：reportId、customerId、customerName、rmName、visitObjective、customerOverview、kycGapSummary、productSchemes、keyQuestions、riskReminders、visitStrategy</li><li>battleCard 字段：cardId、customerName、visitObjective、customerTier、riskLevel、keyPoints、productHints、dontForget、bottomLine</li><li>supply-chain-graph 字段：requestId、customerId、customerName、generatedAt、status、reportUrl、result</li></ol></details></div>
+<div class="chapter-foot"><span>访前包预览 | 静态预览</span><span>第 8 章 · 共 8 章</span><span class="mono">CH08 / P14</span></div>
+</section>
+</div>
+<section class="annex" id="annex"><h2>附录 · 装配轨迹、KI 章节与页面文案</h2>
+<p class="annex-sub">以下条目逐字取自 prepare-previsit 回包字段与 P14 页面可见文案。</p>
+<h3>01 / 装配轨迹 · 15 步</h3>
+<details><summary>assemblyTrace · 15 步</summary><div class="inside"><ul class="cite-list">
+<li><span class="cid">resolve</span><span>skillId=skill-customer-previsit-report requestId=REQ-PREVISIT-2a50d78c-0c94-42e5-89b5-38cdee0885e2</span><span class="cmeta">ok · —</span></li>
+<li><span class="cid">validate</span><span>请求校验通过</span><span class="cmeta">ok · —</span></li>
+<li><span class="cid">evidence</span><span>按计划进入知识地图 KM-CORP-RM-PREVISIT@1.0.1，任务 PRE_VISIT_PREPARATION</span><span class="cmeta">ok · —</span></li>
+<li><span class="cid">kert</span><span>KERT 客户知识库检索完成（CUST-CORP-0003 命中 7 条 KI）</span><span class="cmeta">ok · —</span></li>
+<li><span class="cid">evidence</span><span>知识源能力读取完成（按控制面声明的读取契约取数）</span><span class="cmeta">ok · —</span></li>
+<li><span class="cid">evidence</span><span>读取知识条目 KI-009（企业客户基本信息），取数完成：KERT 知识库命中</span><span class="cmeta">ok · KI-009</span></li>
+<li><span class="cid">evidence</span><span>读取知识条目 KI-FRONT-001（公司供应链图谱），取数完成：KERT 知识库命中</span><span class="cmeta">ok · KI-FRONT-001</span></li>
+<li><span class="cid">evidence</span><span>读取知识条目 KI-FRONT-002（产业链八维研判），取数完成：KERT 知识库命中</span><span class="cmeta">ok · KI-FRONT-002</span></li>
+<li><span class="cid">evidence</span><span>读取知识条目 KI-FRONT-003（行内变动行为），取数完成：KERT 知识库命中</span><span class="cmeta">ok · KI-FRONT-003</span></li>
+<li><span class="cid">evidence</span><span>读取知识条目 KI-FRONT-004（事实承诺事项 / 沟通话术），取数完成：KERT 知识库命中</span><span class="cmeta">ok · KI-FRONT-004</span></li>
+<li><span class="cid">evidence</span><span>读取知识条目 KI-FRONT-005（KYC 信息缺口），取数完成：KERT 知识库命中</span><span class="cmeta">ok · KI-FRONT-005</span></li>
+<li><span class="cid">evidence</span><span>读取知识条目 KI-FRONT-006（产品候选组合），取数完成：KERT 知识库命中</span><span class="cmeta">ok · KI-FRONT-006</span></li>
+<li><span class="cid">llm_redaction</span><span>出站提示词已脱敏：credit_code</span><span class="cmeta">ok · —</span></li>
+<li><span class="cid">model</span><span>模型调用完成</span><span class="cmeta">ok · —</span></li>
+<li><span class="cid">compose</span><span>结果组装完成</span><span class="cmeta">ok · —</span></li>
+</ul></div></details>
+<h3>02 / KI 章节 · 7 条</h3>
+<details><summary>KI-009 企业客户基本信息</summary><div class="inside"><p class="para">北京绿源环保集团（统一社会信用代码 91110000MA1FL8XX5N，成立于 2008-11-10，注册资本 1 亿元）为华北地区大型环保集团，重点客户层级，2015-09-01 起与我行建立合作，管户客户经理 张明远（RM-001），管辖行北京朝阳支行。主营污水处理、固废处理与环境监测，旗下 5 家子公司，环保行业龙头，已上市，PPP 项目经验丰富，风险等级低。</p></div></details>
+<details><summary>KI-FRONT-001 公司供应链图谱</summary><div class="inside"><p class="para">上游供应商（按年采购额）：①北京碧水环保设备有限公司，年采购 6,500 万元、占比 32%、趋势上升、货到付款；②中冶京诚工程技术有限公司，年采购 5,200 万元、占比 26%、趋势持平、月结 60 天；③德国E+H集团（水质监测），年采购 3,800 万元、占比 19%、趋势上升、信用证结算。下游客户（按年收入）：①北京市水务局，年回款 2.4 亿元、占比 45%、趋势持平、财政拨款；②北京城市排水集团，年回款 1.6 亿元、占比 30%、趋势上升、账期 90 天；③北京首创环保集团，年回款 8,000 万元、占比 15%、趋势上升、账期 60 天。客户处于环保运营服务环节，上游设备供应商集中度 77%，下游以政府/国企客户为主，回款账期偏长。</p></div></details>
+<details><summary>KI-FRONT-002 产业链八维研判</summary><div class="inside"><p class="para">①产业链位置：环保运营服务中游，承上启下；②需求景气：双碳目标驱动环保需求上行，PPP 项目储备充足；③供给格局：环保设备供给充裕，价格竞争加剧；④竞争格局：水务处理细分头部集中，公司市占率约 15%；⑤政策环境：绿色金融与碳中和专项扶持；⑥技术演进：智慧水务/碳中和技术改造升级中；⑦替代威胁：环保运营资质壁垒高，替代风险低；⑧经营趋势：营收稳中有升，但政府回款账期拉长，现金流承压。</p></div></details>
+<details><summary>KI-FRONT-003 行内变动行为</summary><div class="inside"><p class="para">近 12 个月行内变动：①结算流水月均 1.2 亿元，同比 +12%，主要来自政府污水处理费回款；②现有项目贷款 3 亿元已提用 60%，出现绿色债券发行融资需求迹象；③6 月发生一笔 5,000 万元大额他行转入，用途待核实；④新增碳中和技术改造项目，计划投入 5 亿元；⑤授信项下无逾期、无欠息记录。</p></div></details>
+<details><summary>KI-FRONT-004 事实承诺事项 / 沟通话术</summary><div class="inside"><p class="para">近期沟通记录与承诺：①8 月拜访中集团财务总监口头承诺碳中和技术改造优先使用我行绿色信贷；②已递交绿色债券承销意向书；③行长会谈提出 PPP 项目贷款展期与供应链金融需求；④尚未签署任何正式承诺文件，以上均为意向层面。</p></div></details>
+<details><summary>KI-FRONT-005 KYC 信息缺口</summary><div class="inside"><p class="para">KYC 缺口：①PPP 项目投资总额口径不一致（客户口径 8 亿 vs 公开备案 5 亿）待核实；②旗下 5 家子公司经营状况与关联方清单未完整登记；③5,000 万元大额他行转入的资金用途待核实；④最新一期经审计财报未提供。</p></div></details>
+<details><summary>KI-FRONT-006 产品候选组合</summary><div class="inside"><p class="para">产品候选组合：①绿色债券承销（匹配 PPP 项目融资需求，拟发行 5 亿）；②技术改造贷款（匹配碳中和技术改造 5 亿投入）；③供应链金融<span class="src">（以政府付费权/运营收入为还款来源的应收账款保理）</span>；④流动资金贷款增额（匹配政府回款账期拉长）；⑤并购贷（若推进固废处理横向并购）。匹配理由：环保龙头、绿色金融政策支持、PPP 项目储备充足。</p></div></details>
+<h3>03 / P14 页面可见文案</h3><ul class="plain-list">
+<li>访前包预览</li>
+<li>互动 INTERACTION</li>
+<li>外联脚本</li>
+<li>会面脚本</li>
+<li>R1 访前报告 &amp; R2 速战卡</li>
+<li>TASK-FRONT-001</li>
+<li>访前准备任务</li>
+<li>60秒速战卡</li>
+<li>DSH Skill 装配轨迹（Debug）</li>
+<li>知识地图任务映射：KERT 按 customerId 取 KI；本页只展示 Skill 返回正文。装配轨迹为 Debug。</li>
+<li>只读消费既有 preparePrevisit 返回（唯一 KERT 入口）；无来源则空态，禁止无来源结论。</li>
+<li>移动端离线包发送为写操作且无本 Loop 合同</li>
+<li>需先在「访前知识证据装配」生成访前包</li>
+<li>尚未生成访前包。请先在「访前知识证据装配」点击「生成访前包」（KERT 一键访前）。</li>
+</ul>
+<p class="annex-sub">可用浏览器打印功能导出 A4 PDF；8 个目录锚点与全部折叠区均为原生 HTML，无需脚本。</p>
+</section>
+<footer class="page-foot"><span>访前包预览 · P14 静态预览</span><span>prepare-previsit · OS-c88cc1aa / R1-0e629b58</span><span class="mono">2026-12-10 15:16:39 (UTC+8)</span></footer>
+</main>
+</body>
+</html>

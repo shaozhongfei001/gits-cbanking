@@ -1,0 +1,36 @@
+{
+  "$id": "https://onto1.sim.invalid/l4/schema/ConsumerBinding.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "SIMULATION_ONLY / NOT_AUTHORITATIVE / SIM_DESIGN_ONLY / NOT_EFFECTIVE",
+  "examples": [
+    {
+      "bindingId": "SIM-CB-001",
+      "consumer": "GITS",
+      "publicationId": "SIM-CAP-001",
+      "simStatus": "SIMULATION_ONLY"
+    }
+  ],
+  "properties": {
+    "bindingId": {
+      "type": "string"
+    },
+    "consumer": {
+      "type": "string"
+    },
+    "publicationId": {
+      "type": "string"
+    },
+    "simStatus": {
+      "const": "SIMULATION_ONLY"
+    }
+  },
+  "required": [
+    "bindingId",
+    "consumer",
+    "publicationId",
+    "simStatus"
+  ],
+  "title": "ConsumerBinding",
+  "type": "object"
+}

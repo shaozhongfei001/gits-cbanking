@@ -1,0 +1,11 @@
+{
+  "executed": false,
+  "phases": [
+    "① 先钉新值",
+    "② 后切消费入口",
+    "③ 旧值只读 ≥1 发布周期"
+  ],
+  "rollback": "单提交 revert；基线 gits-core.owl.ttl 全程只读",
+  "status": "SIMULATION_ONLY / NOT_AUTHORITATIVE / SIM_REHEARSAL / NOT_EFFECTIVE",
+  "whyNotExecuted": "Wave 2 未通过；切换消费入口属 forbidden_now"
+}

@@ -1,0 +1,36 @@
+{
+  "$id": "https://onto1.sim.invalid/l4/schema/CapabilityPublication.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "SIMULATION_ONLY / NOT_AUTHORITATIVE / SIM_DESIGN_ONLY / NOT_EFFECTIVE",
+  "examples": [
+    {
+      "capability": "SIM-CAP-001",
+      "endpoint": "SIM-EP-001",
+      "publicationId": "SIM-CAP-001",
+      "simStatus": "SIMULATION_ONLY"
+    }
+  ],
+  "properties": {
+    "capability": {
+      "type": "string"
+    },
+    "endpoint": {
+      "type": "string"
+    },
+    "publicationId": {
+      "type": "string"
+    },
+    "simStatus": {
+      "const": "SIMULATION_ONLY"
+    }
+  },
+  "required": [
+    "publicationId",
+    "capability",
+    "endpoint",
+    "simStatus"
+  ],
+  "title": "CapabilityPublication",
+  "type": "object"
+}

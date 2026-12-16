@@ -1,0 +1,17 @@
+=== 最终全量复跑（W15-FINAL-retest，W15 交接落盘后核验） ===
+W15-FINAL-retest-W1-override-landing-test RC=0 W1-override-landing-test: PASS (14/14)
+W15-FINAL-retest-W10-independent-test RC=0 W10-independent-test: PASS (54/54)
+W15-FINAL-retest-W11-shacl-native-test RC=0 W11-shacl-native-test: PASS (55/55)
+W15-FINAL-retest-W12-contract-first-test RC=0 W12-contract-first-test: PASS (45/45)
+W15-FINAL-retest-W13-runtime-abox-test RC=0 W13-runtime-abox-test: PASS (37/37)
+W15-FINAL-retest-W14-independent-review-test RC=0 W14-independent-review-test: PASS (41/41)
+W15-FINAL-retest-W15-auth-proposal-test RC=0 W15-auth-proposal-test: PASS (46/46)
+W15-FINAL-retest-W2-readiness-test RC=0 W2-readiness-test: PASS (35/35)
+W15-FINAL-retest-W3-contract-chain-test RC=0 W3-contract-chain-test: PASS (29/29)
+W15-FINAL-retest-W4-layered-development-test RC=0 W4-layered-development-test: PASS (48/48)
+W15-FINAL-retest-W5-acceptance-test RC=0 W5-acceptance-test: PASS (65/65)
+W15-FINAL-retest-W6-consumption-test RC=0 W6-consumption-test: PASS (77/77)
+W15-FINAL-retest-W7-s4-test RC=0 W7-s4-test: PASS (47/47)
+W15-FINAL-retest-W8-scope-override-test RC=0 W8-scope-override-test: PASS (43/43)
+W15-FINAL-retest-W9-runtime-chain-test RC=0 W9-runtime-chain-test: PASS (36/36)
+EXIT_CODE=0

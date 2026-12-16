@@ -1,0 +1,14 @@
+{
+  "schema_version": "2.0",
+  "loop_id": "ONTO1-unattended-longhaul",
+  "status": "qa_pass",
+  "current_phase": "w21_closure_complete",
+  "baseline_commit": "b72b8bb2775237a3237346122cde28ebe790fbf7",
+  "implementation_actor": "tech_lead",
+  "qa_actor": "independent-qa-agent",
+  "completed_gates": [],
+  "next_action": "授权后生效侧 W16~W21 已按 ONTO1-FINAL-TARGET-EFFECTIVITY-AUTH-01 §5 顺序连续无人值守完成并收口：W16 授权落盘覆盖/正式回执/ADR 点名批准/KERT 方向裁决；W17 合同先行链（4 条 authority_source 改指 KERT 受控副本、4 条 migration_status → superseded_by_kert，generate/check/contract-verify 全绿）；W18 双侧钉值可执行门禁（10 具名码变异全检出）；W19 AGENT_ISSUED 独立判定（NO_S5_ACCEPTANCE、15 项 NOT_EVALUATED、F-08 如实披露）；W20 投影/KERT 权威实例 EFFECTIVE_WITHIN_AUTHORIZED_SCOPE 登记与消费方钉值重钉（EFFECTIVITY_VERIFY=PASS）；W21 F-06 边界与 F-07 门禁上限收口登记、AGENT_ISSUED 最终独立复核、20 波最终全量复跑全绿、W21-check exit 0。最终结论 FINAL_REVIEW_VERDICT=EFFECTIVITY_REGISTERED_WITHIN_AUTHORIZED_SCOPE_ACTIVATION_DEFERRED：授权范围内生效侧全部落盘，但 F-06 DEFERRED（四 Owner 分域激活签署与 owner_activated 解锁）未解锁，不构成生产激活或完整治理生效声明。停在 qa_pass / blocked=false 合法状态；下一 holder 第一件事：核验 F-06 是否由 Owner 本人签署页 14 或明确 §9 点名覆盖后再处理，不得由 AI 代签或自行解锁。红线：不代填人类签名字段、不冒充人类/委员会/四 Owner、不放宽 qa_attest.py 通道、不记 QA_PASS / ARCHITECTURE_COMMITTEE_APPROVED、不提升 gate_state.current 超 DESIGN_APPROVED、不解锁 owner_activated、不启用隔离资产、不手改 generated/、不宣称生产就绪。如实披露：semantic-consumption NOT_MET、gate-injection-tests INCONCLUSIVE、CQ/R 15 项 NOT_EVALUATED、NO_S5_ACCEPTANCE、运行时 A-Box 个体 0、人类 e2e-owner 复核 NOT_EVALUATED、owner_activated BLOCKED、生产就绪 NO、INDEX_ABSENT，一律不得计为通过。",
+  "blocked": false,
+  "blocking_reason": null,
+  "updated_at": "2026-12-16T15:26:55+00:00"
+}

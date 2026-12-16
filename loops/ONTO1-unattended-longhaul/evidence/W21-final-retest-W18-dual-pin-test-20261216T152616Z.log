@@ -1,0 +1,32 @@
+[PASS] W18 PLAN 已落盘  <- W18-PLAN.md
+[PASS] 双侧钉值门禁脚本已落  <- W18-dual-pin-gate.py
+[PASS] 门禁为可执行态（非 SIMULATION_ONLY）  <- W18-dual-pin-gate.py
+[PASS] 门禁覆盖 10 个具名拒绝码  <- W18-dual-pin-gate.py
+[PASS] 门禁读取双侧真实文件  <- W18-dual-pin-gate.py
+[PASS] 门禁不调用端点  <- W18-dual-pin-gate.py
+[PASS] 门禁命令证据（exit=0）  <- evidence/W18-dual-pin-gate-*.log
+[PASS] 正例空发现且为可执行模式  <- W18-dual-pin-gate
+[PASS] 10 项变异复验具名检出  <- W18-dual-pin-gate
+[PASS] 重放确定 / 回滚一致 / 无端点调用  <- W18-dual-pin-gate
+[PASS] W18 make check 证据（exit=0）  <- evidence/W18-check-*.log
+[PASS] W18 载体表已落  <- W18-DUAL-PIN-TABLE.md
+[PASS] W18 ITER 红测留证（exit=2）  <- evidence/W18-ITER-red-*.log
+[PASS] W18 红测先登记 FAILURES.md  <- FAILURES.md
+[PASS] W18 波次复跑留证存在  <- evidence/W18-ITER-green-*.log
+[PASS] 回执 F-04 GRANTED / F-06 DEFERRED / F-08 GRANTED  <- authorization-receipt.FINAL-TARGET.json
+[PASS] 回执人类签名字段仍为空  <- authorization-receipt.FINAL-TARGET.json
+[PASS] W17 四条落地态仍在  <- CONTRACT_INDEX.yaml
+[PASS] qa_attest.py 机读通道未放宽  <- scripts/qa_attest.py
+[PASS] EVIDENCE.json.independent_qa 未被改写  <- EVIDENCE.json
+[PASS] gate_state.current 未再提升（A-09 上限）  <- ontology-split/LOOP.yaml:19
+[PASS] owner_activated 仍 BLOCKED  <- ontology-split/LOOP.yaml:53-60
+[PASS] agent_must_not 原文保留  <- ontology-split/LOOP.yaml:70-76
+[PASS] 权威形状源哈希未变  <- l1-abox-authority.shacl.ttl
+[PASS] 形状哈希仍与 manifest 一致  <- generated/manifest.json
+[PASS] 基线本体哈希未漂移  <- gits-core.owl.ttl
+[PASS] 独立判定载体未被实现侧改写  <- evidence/gk-ke-semantic-consumption/observations.json
+[PASS] hard veto 第 36 行原文保留  <- 三方评审:36
+[PASS] hard veto 第 62 行原文保留  <- 三方评审:62
+[PASS] hard veto 第 79 行原文保留  <- 三方评审:79
+W18-dual-pin-test: PASS (30/30)
+EXIT_CODE=0

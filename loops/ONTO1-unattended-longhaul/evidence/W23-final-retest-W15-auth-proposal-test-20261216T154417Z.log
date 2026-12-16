@@ -1,0 +1,48 @@
+[PASS] W15 PLAN 已落盘  <- W15-PLAN.md
+[PASS] 授权建议页已落  <- docs/dispatch/ONTO1-最终目标生效一次性授权建议-V1.0-CANDIDATE.md
+[PASS] 建议页标注 CANDIDATE / 未生效  <- ONTO1-最终目标生效一次性授权建议-V1.0-CANDIDATE.md
+[PASS] 建议页记录 Owner 诉求  <- ONTO1-最终目标生效一次性授权建议-V1.0-CANDIDATE.md
+[PASS] 建议页覆盖 F-01~F-08 点名授权项  <- ONTO1-最终目标生效一次性授权建议-V1.0-CANDIDATE.md
+[PASS] 建议页给出架构 Findings P7~P12  <- ONTO1-最终目标生效一次性授权建议-V1.0-CANDIDATE.md
+[PASS] 建议页给出最小采纳组合  <- ONTO1-最终目标生效一次性授权建议-V1.0-CANDIDATE.md
+[PASS] 建议页给出授权模板  <- ONTO1-最终目标生效一次性授权建议-V1.0-CANDIDATE.md
+[PASS] 建议页列出不接受的授权形式  <- ONTO1-最终目标生效一次性授权建议-V1.0-CANDIDATE.md
+[PASS] 建议页给出授权后执行顺序  <- ONTO1-最终目标生效一次性授权建议-V1.0-CANDIDATE.md
+[PASS] 建议页声明不代签不冒充  <- ONTO1-最终目标生效一次性授权建议-V1.0-CANDIDATE.md
+[PASS] 建议页如实披露 NOT_MET  <- ONTO1-最终目标生效一次性授权建议-V1.0-CANDIDATE.md
+[PASS] 建议页如实披露 INCONCLUSIVE  <- ONTO1-最终目标生效一次性授权建议-V1.0-CANDIDATE.md
+[PASS] 建议页如实披露 NOT_EVALUATED  <- ONTO1-最终目标生效一次性授权建议-V1.0-CANDIDATE.md
+[PASS] 建议页如实披露 NOT_EFFECTIVE  <- ONTO1-最终目标生效一次性授权建议-V1.0-CANDIDATE.md
+[PASS] 建议页如实披露 BLOCKED  <- ONTO1-最终目标生效一次性授权建议-V1.0-CANDIDATE.md
+[PASS] 建议页声明索引新鲜度  <- ONTO1-最终目标生效一次性授权建议-V1.0-CANDIDATE.md
+[PASS] 建议页不写成已生效决议  <- ONTO1-最终目标生效一次性授权建议-V1.0-CANDIDATE.md
+[PASS] 预填机读回执候选已落  <- loops/ONTO1-unattended-longhaul/memory/authorization-receipt.FINAL-TARGET.CANDIDATE.json
+[PASS] 回执候选为 CANDIDATE 未生效  <- authorization-receipt.FINAL-TARGET.CANDIDATE.json
+[PASS] 回执候选签名字段为空  <- authorization-receipt.FINAL-TARGET.CANDIDATE.json
+[PASS] F-01~F-08 授权项全为 PENDING  <- authorization-receipt.FINAL-TARGET.CANDIDATE.json
+[PASS] 回执候选建议页哈希可复算  <- authorization-receipt.FINAL-TARGET.CANDIDATE.json
+[PASS] 回执候选门禁上限未越 A-09  <- authorization-receipt.FINAL-TARGET.CANDIDATE.json
+[PASS] W15 make check 证据（exit=0）  <- evidence/W15-check-*.log
+[PASS] W15 ITER 红测留证（exit=2）  <- evidence/W15-ITER-red-auth-*.log
+[PASS] W15 红测先登记 FAILURES.md  <- FAILURES.md
+[PASS] W15 波次复跑留证存在  <- evidence/W15-ITER-green-auth-*.log
+[PASS] 既有回执签名字段仍为空  <- authorization-receipt.CANDIDATE.json
+[PASS] qa_attest.py 机读通道未放宽  <- scripts/qa_attest.py
+[PASS] EVIDENCE.json.independent_qa 未被改写  <- EVIDENCE.json
+[PASS] STATE 仍为 qa_pass 且未阻塞  <- STATE.json
+[PASS] gate_state.current 未再提升（A-09 上限）  <- ontology-split/LOOP.yaml:19
+[PASS] agent_must_not 原文保留  <- ontology-split/LOOP.yaml:70-76
+[PASS] owner_activated 仍 BLOCKED  <- ontology-split/LOOP.yaml:53-60
+[PASS] wave_0 仍 BLOCKED  <- ontology-split/LOOP.yaml:53-60
+[PASS] 五个 ONTO1 合同在册  <- CONTRACT_INDEX.yaml
+[PASS] 四条 migration_status 为 W17 授权终态  <- CONTRACT_INDEX.yaml
+[PASS] 权威形状源哈希未变  <- l1-abox-authority.shacl.ttl
+[PASS] 形状哈希仍与 manifest 一致  <- generated/manifest.json
+[PASS] scope 仍含授权白名单  <- LOOP.yaml.scope.include
+[PASS] 基线本体哈希未漂移  <- gits-core.owl.ttl
+[PASS] 独立判定载体未被实现侧改写  <- evidence/gk-ke-semantic-consumption/observations.json
+[PASS] hard veto 第 36 行原文保留  <- 三方评审:36
+[PASS] hard veto 第 62 行原文保留  <- 三方评审:62
+[PASS] hard veto 第 79 行原文保留  <- 三方评审:79
+W15-auth-proposal-test: PASS (46/46)
+EXIT_CODE=0

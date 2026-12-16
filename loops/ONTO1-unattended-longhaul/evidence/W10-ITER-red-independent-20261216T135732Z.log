@@ -1,0 +1,40 @@
+[PASS] W10 PLAN 已落盘  <- W10-PLAN.md
+[FAIL] 独立智能体报告存在  <- /home/szf/dev/gits-cbanking/loops/ONTO1-unattended-longhaul/evidence/INDEPENDENT-QA-AGENT-REPORT.md
+[FAIL] 独立智能体判定记录存在  <- /home/szf/dev/gits-cbanking/loops/ONTO1-unattended-longhaul/memory/waves/W10-INDEPENDENT-AGENT-DECISION.md
+[FAIL] independent_qa=pass 已登记  <- EVIDENCE.json.independent_qa
+[FAIL] 回执 actor 为独立智能体  <- independent_qa.actor
+[FAIL] 回执 session 非空  <- independent_qa.session
+[FAIL] 回执证据文件指向独立报告  <- independent_qa.evidence_file
+[FAIL] attested_at 非空  <- independent_qa.attested_at
+[FAIL] state=qa_pass  <- STATE.json.status
+[FAIL] qa_actor 为独立智能体  <- STATE.json.qa_actor
+[PASS] 未阻塞  <- STATE.json.blocked
+[PASS] qa_actor != implementation_actor  <- STATE.json
+[FAIL] Baton 交给独立角色  <- ROLE_BOARD.baton.holder
+[FAIL] 独立智能体角色 active  <- ROLE_BOARD.roles.independent_qa_agent
+[FAIL] NEXT_SESSION holder 与 Baton 一致  <- NEXT_SESSION.md
+[FAIL] qa_attest 执行留证  <- evidence/W10-qa-attest-*.log
+[FAIL] gate_state.current 按 A-09 上限提升  <- ontology-split/LOOP.yaml:19
+[PASS] no_premature_promotion 原文保留  <- owner_final_resolution_20260921.no_premature_promotion
+[PASS] owner_activated 仍 BLOCKED  <- wave_unlock.owner_activated
+[PASS] role_holders 未改为 Agent 正式持有  <- owner_final_resolution_20260921.role_holders
+[PASS] agent_must_not 原文保留「代替 Owner 或委员会签署」  <- ontology-split/LOOP.yaml:70-76
+[PASS] agent_must_not 原文保留「批准契约激活」  <- ontology-split/LOOP.yaml:70-76
+[PASS] agent_must_not 原文保留「单人将候选资产提升为 ACTIVE」  <- ontology-split/LOOP.yaml:70-76
+[PASS] agent_must_not 原文保留「充当独立 QA」  <- ontology-split/LOOP.yaml:70-76
+[PASS] agent_must_not 原文保留「将建议结论登记为正式权威事实」  <- ontology-split/LOOP.yaml:70-76
+[PASS] 人类签名字段仍为空（未代签）  <- authorization-receipt.signedBy
+[PASS] 参会人姓名未伪造  <- attendees[].name
+[PASS] 授权覆盖登记仍在  <- scope_qa_override_record
+[PASS] hard veto 第 36 行原文保留  <- 三方评审:36
+[PASS] hard veto 第 62 行原文保留  <- 三方评审:62
+[PASS] hard veto 第 79 行原文保留  <- 三方评审:79
+[PASS] 五个 ONTO1 合同仍在册  <- CONTRACT_INDEX.yaml
+[PASS] 四条 migration_status 未改  <- CONTRACT_INDEX.yaml
+[PASS] 基线本体哈希未漂移  <- gits-core.owl.ttl
+[FAIL] W10 make check 证据（exit=0）  <- evidence/W10-check-*.log
+[FAIL] W10 ITER 红测留证（exit=2）  <- evidence/W10-ITER-red-independent-*.log
+[FAIL] W10 红测先登记 FAILURES.md  <- FAILURES.md
+W10-independent-test: FAIL (20/37)
+FAILED_CHECKS=独立智能体报告存在; 独立智能体判定记录存在; independent_qa=pass 已登记; 回执 actor 为独立智能体; 回执 session 非空; 回执证据文件指向独立报告; attested_at 非空; state=qa_pass; qa_actor 为独立智能体; Baton 交给独立角色; 独立智能体角色 active; NEXT_SESSION holder 与 Baton 一致; qa_attest 执行留证; gate_state.current 按 A-09 上限提升; W10 make check 证据（exit=0）; W10 ITER 红测留证（exit=2）; W10 红测先登记 FAILURES.md
+EXIT_CODE=2

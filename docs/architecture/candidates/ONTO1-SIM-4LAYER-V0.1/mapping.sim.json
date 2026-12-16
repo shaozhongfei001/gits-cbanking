@@ -1,0 +1,263 @@
+{
+  "counts": {
+    "kept": 19,
+    "remodeled_or_migrated": 10,
+    "retired": 0,
+    "total": 32,
+    "transformed": 3
+  },
+  "entries": [
+    {
+      "baseline": "Action",
+      "disposition": "保留原名",
+      "kind": "OWL 类",
+      "layer": "L3 GITS",
+      "target": "Action"
+    },
+    {
+      "baseline": "ActivationContract",
+      "disposition": "转换制品类型",
+      "kind": "JSON Schema 对象",
+      "layer": "L4 注册表",
+      "target": "ActivationContract"
+    },
+    {
+      "baseline": "Asset",
+      "disposition": "迁移改名",
+      "kind": "OWL 类",
+      "layer": "L2 KERT",
+      "target": "AssetDefinition"
+    },
+    {
+      "baseline": "AuditTraceEntry",
+      "disposition": "保留原名",
+      "kind": "OWL 类",
+      "layer": "L3 GITS",
+      "target": "AuditTraceEntry"
+    },
+    {
+      "baseline": "Capability",
+      "disposition": "转换制品类型+重构",
+      "kind": "JSON Schema 对象",
+      "layer": "L4 注册表",
+      "target": "CapabilityPublication"
+    },
+    {
+      "baseline": "Claim",
+      "disposition": "保留原名",
+      "kind": "OWL 类",
+      "layer": "L3 GITS",
+      "target": "Claim"
+    },
+    {
+      "baseline": "Commitment",
+      "disposition": "保留原名",
+      "kind": "OWL 类",
+      "layer": "L3 GITS",
+      "target": "Commitment"
+    },
+    {
+      "baseline": "CorporateGroup",
+      "disposition": "迁移改名",
+      "kind": "OWL 类",
+      "layer": "L1 公共",
+      "target": "EnterpriseGroup"
+    },
+    {
+      "baseline": "Customer",
+      "disposition": "迁移重构",
+      "kind": "OWL 类",
+      "layer": "L1 公共",
+      "target": "CustomerRole（+ 新增 Party/Organization/SourceIdentifier 配套）"
+    },
+    {
+      "baseline": "Evaluation",
+      "disposition": "保留原名",
+      "kind": "OWL 类",
+      "layer": "L3 GITS",
+      "target": "Evaluation"
+    },
+    {
+      "baseline": "Evidence",
+      "disposition": "保留原名",
+      "kind": "OWL 类",
+      "layer": "L3 GITS",
+      "target": "Evidence"
+    },
+    {
+      "baseline": "ExternalEvent",
+      "disposition": "保留原名",
+      "kind": "OWL 类",
+      "layer": "L3 GITS",
+      "target": "ExternalEvent"
+    },
+    {
+      "baseline": "GroupRelationship",
+      "disposition": "迁移重构",
+      "kind": "OWL 类",
+      "layer": "L1 公共",
+      "target": "GroupMembership（+来源/有效期/类型）"
+    },
+    {
+      "baseline": "HumanConfirmation",
+      "disposition": "保留原名",
+      "kind": "OWL 类",
+      "layer": "L3 GITS",
+      "target": "HumanConfirmation"
+    },
+    {
+      "baseline": "HumanGate",
+      "disposition": "保留原名",
+      "kind": "OWL 类",
+      "layer": "L3 GITS",
+      "target": "HumanGate"
+    },
+    {
+      "baseline": "Interaction",
+      "disposition": "保留原名",
+      "kind": "OWL 类",
+      "layer": "L3 GITS",
+      "target": "Interaction"
+    },
+    {
+      "baseline": "InteractionExtension",
+      "disposition": "保留原名",
+      "kind": "OWL 类",
+      "layer": "L3 GITS",
+      "target": "InteractionExtension"
+    },
+    {
+      "baseline": "KnowledgeMap",
+      "disposition": "迁移改名",
+      "kind": "OWL 类",
+      "layer": "L2 KERT",
+      "target": "KnowledgeMapDefinition"
+    },
+    {
+      "baseline": "KycGapProfile",
+      "disposition": "保留原名",
+      "kind": "OWL 类",
+      "layer": "L3 GITS",
+      "target": "KycGapProfile"
+    },
+    {
+      "baseline": "LegalEntity",
+      "disposition": "迁移（原名）",
+      "kind": "OWL 类",
+      "layer": "L1 公共",
+      "target": "LegalEntity"
+    },
+    {
+      "baseline": "OperatingCase",
+      "disposition": "保留原名",
+      "kind": "OWL 类",
+      "layer": "L3 GITS",
+      "target": "OperatingCase"
+    },
+    {
+      "baseline": "Opportunity",
+      "disposition": "保留原名",
+      "kind": "OWL 类",
+      "layer": "L3 GITS",
+      "target": "Opportunity"
+    },
+    {
+      "baseline": "OpportunitySignal",
+      "disposition": "保留原名",
+      "kind": "OWL 类",
+      "layer": "L3 GITS",
+      "target": "OpportunitySignal"
+    },
+    {
+      "baseline": "PolicyRule",
+      "disposition": "保留原名",
+      "kind": "OWL 类",
+      "layer": "L3 GITS",
+      "target": "PolicyRule"
+    },
+    {
+      "baseline": "Product",
+      "disposition": "迁移重构",
+      "kind": "OWL 类",
+      "layer": "L1 公共",
+      "target": "ProductOffering（身份/知识分离）"
+    },
+    {
+      "baseline": "ProductKnowledgeCard",
+      "disposition": "迁移（原名）",
+      "kind": "OWL 类",
+      "layer": "L2 KERT",
+      "target": "ProductKnowledgeCard"
+    },
+    {
+      "baseline": "ProductKnowledgeVersion",
+      "disposition": "迁移（原名）",
+      "kind": "OWL 类",
+      "layer": "L2 KERT",
+      "target": "ProductKnowledgeVersion"
+    },
+    {
+      "baseline": "Receipt",
+      "disposition": "保留原名",
+      "kind": "OWL 类",
+      "layer": "L3 GITS",
+      "target": "Receipt"
+    },
+    {
+      "baseline": "RelationshipReport",
+      "disposition": "保留原名",
+      "kind": "OWL 类",
+      "layer": "L3 GITS",
+      "target": "RelationshipReport"
+    },
+    {
+      "baseline": "Skill",
+      "disposition": "迁移改名",
+      "kind": "OWL 类",
+      "layer": "L2 KERT",
+      "target": "SkillDefinition"
+    },
+    {
+      "baseline": "Task",
+      "disposition": "保留原名",
+      "kind": "OWL 类",
+      "layer": "L3 GITS",
+      "target": "Task"
+    },
+    {
+      "baseline": "TaskType",
+      "disposition": "转换制品类型",
+      "kind": "SKOS 概念体系",
+      "layer": "L4 词表",
+      "target": "TaskTypeScheme"
+    }
+  ],
+  "equivalencePolicy": {
+    "保留原名": "owl:equivalentClass 候选",
+    "转换制品类型": "TRANSFORMED，经注册表 RDF 投影保持图查询",
+    "迁移重构/改名": "禁止 equivalentClass，SKOS closeMatch / REMODELED"
+  },
+  "netNew": {
+    "OWL 类 L1": [
+      "Party",
+      "Organization",
+      "SourceIdentifier"
+    ],
+    "OWL 类 L2": [
+      "KnowledgeItem",
+      "Segment",
+      "KnowledgeSource",
+      "ProductInterpretation",
+      "RuleBundle",
+      "EvidenceBundle",
+      "Projection"
+    ],
+    "Schema 对象 L4": [
+      "EndpointBinding",
+      "ConsumerBinding",
+      "ContractVersion"
+    ]
+  },
+  "source": "docs/review/ARCH-ONTO-2026-001-rereview-package/04-基线32项映射表.md",
+  "status": "SIMULATION_ONLY / NOT_AUTHORITATIVE / SIM_DESIGN_ONLY / NOT_EFFECTIVE"
+}

@@ -1,0 +1,5 @@
+LOOP=ONTO1-unattended-longhaul
+GATE=W3-contract-generate
+COMMIT=b72b8bb2775237a3237346122cde28ebe790fbf7
+contract-generate: PASS
+EXIT_CODE=0

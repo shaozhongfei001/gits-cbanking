@@ -1,0 +1,282 @@
+{
+  "attributeRegistry": [
+    {
+      "authority": "docs/review/ARCH-ONTO-2026-001-rereview-package/03-逐术语权威矩阵-22字段.csv",
+      "csvDomain": "ProductKnowledgeCard",
+      "csvRange": "ProductOffering",
+      "disposition": "NOT_CONFIRMED / SIM_TEMPORARY_INTERPRETATION",
+      "file": "tbox/l2-kert-metamodel.sim.ttl",
+      "layer": "L2",
+      "note": "",
+      "simDomain": "ProductKnowledgeCard",
+      "simRange": "ProductOffering",
+      "status": "MATCH",
+      "term": "describesProduct"
+    },
+    {
+      "authority": "docs/review/ARCH-ONTO-2026-001-rereview-package/03-逐术语权威矩阵-22字段.csv",
+      "csvDomain": "KnowledgeItem",
+      "csvRange": "Segment",
+      "disposition": "NOT_CONFIRMED / SIM_TEMPORARY_INTERPRETATION",
+      "file": "tbox/l2-kert-metamodel.sim.ttl",
+      "layer": "L2",
+      "note": "待裁定：03 CSV:77 为 KnowledgeItem→Segment，SIM T-Box 为 Segment→KnowledgeItem；KERT 两流水线方向相反（Leibniz-KERT/src/kert/application/extract.py:248 对 scripts/seed_customer_knowledge.py:355），不得由 TL 裁定或冻结",
+      "simDomain": "Segment",
+      "simRange": "KnowledgeItem",
+      "status": "PENDING_RULING",
+      "term": "segmentOf"
+    },
+    {
+      "authority": "docs/review/ARCH-ONTO-2026-001-rereview-package/03-逐术语权威矩阵-22字段.csv",
+      "csvDomain": "KnowledgeItem",
+      "csvRange": "KnowledgeSource",
+      "disposition": "NOT_CONFIRMED / SIM_TEMPORARY_INTERPRETATION",
+      "file": "tbox/l2-kert-metamodel.sim.ttl",
+      "layer": "L2",
+      "note": "",
+      "simDomain": "KnowledgeItem",
+      "simRange": "KnowledgeSource",
+      "status": "MATCH",
+      "term": "sourcedFrom"
+    },
+    {
+      "authority": "docs/review/ARCH-ONTO-2026-001-rereview-package/03-逐术语权威矩阵-22字段.csv",
+      "csvDomain": "ProductInterpretation",
+      "csvRange": "ProductOffering",
+      "disposition": "NOT_CONFIRMED / SIM_TEMPORARY_INTERPRETATION",
+      "file": "tbox/l2-kert-metamodel.sim.ttl",
+      "layer": "L2",
+      "note": "",
+      "simDomain": "ProductInterpretation",
+      "simRange": "ProductOffering",
+      "status": "MATCH",
+      "term": "interprets"
+    },
+    {
+      "authority": "docs/review/ARCH-ONTO-2026-001-rereview-package/03-逐术语权威矩阵-22字段.csv",
+      "csvDomain": "RuleBundle",
+      "csvRange": "ProductOffering",
+      "disposition": "NOT_CONFIRMED / SIM_TEMPORARY_INTERPRETATION",
+      "file": "tbox/l2-kert-metamodel.sim.ttl",
+      "layer": "L2",
+      "note": "",
+      "simDomain": "RuleBundle",
+      "simRange": "ProductOffering",
+      "status": "MATCH",
+      "term": "rulesFor"
+    },
+    {
+      "authority": "docs/review/ARCH-ONTO-2026-001-rereview-package/03-逐术语权威矩阵-22字段.csv",
+      "csvDomain": "Projection",
+      "csvRange": "服务版本",
+      "disposition": "NOT_CONFIRMED / SIM_TEMPORARY_INTERPRETATION",
+      "file": "tbox/l2-kert-metamodel.sim.ttl",
+      "layer": "L2",
+      "note": "03 CSV:81 的 range 为『服务版本』（非 03 CSV 的 OWL 类）；SIM 暂指 KnowledgeMapDefinition",
+      "simDomain": "Projection",
+      "simRange": "KnowledgeMapDefinition",
+      "status": "DEVIATION_REGISTERED",
+      "term": "projectionOf"
+    },
+    {
+      "authority": "docs/review/ARCH-ONTO-2026-001-rereview-package/03-逐术语权威矩阵-22字段.csv",
+      "csvDomain": "EvidenceBundle",
+      "csvRange": "目标对象",
+      "disposition": "NOT_CONFIRMED / SIM_TEMPORARY_INTERPRETATION",
+      "file": "tbox/l2-kert-metamodel.sim.ttl",
+      "layer": "L2",
+      "note": "03 CSV:82 的 range 为『目标对象』（未指定类型）；SIM 暂指 KnowledgeItem",
+      "simDomain": "EvidenceBundle",
+      "simRange": "KnowledgeItem",
+      "status": "DEVIATION_REGISTERED",
+      "term": "evidenceOf"
+    },
+    {
+      "authority": "docs/review/ARCH-ONTO-2026-001-rereview-package/03-逐术语权威矩阵-22字段.csv",
+      "csvDomain": "Party",
+      "csvRange": "EnterpriseGroup",
+      "disposition": "NOT_CONFIRMED / SIM_TEMPORARY_INTERPRETATION",
+      "file": "tbox/l1-public-core.sim.ttl",
+      "layer": "L1",
+      "note": "03 CSV:66 与 04 表:60 为 Party；设计附录 A:322 写 LegalEntity，SIM 暂用 LegalEntity",
+      "simDomain": "LegalEntity",
+      "simRange": "EnterpriseGroup",
+      "status": "DEVIATION_REGISTERED",
+      "term": "memberOfGroup"
+    },
+    {
+      "authority": "docs/review/ARCH-ONTO-2026-001-rereview-package/03-逐术语权威矩阵-22字段.csv",
+      "csvDomain": "GroupMembership",
+      "csvRange": "EnterpriseGroup",
+      "disposition": "NOT_CONFIRMED / SIM_TEMPORARY_INTERPRETATION",
+      "file": "tbox/l1-public-core.sim.ttl",
+      "layer": "L1",
+      "note": "",
+      "simDomain": "GroupMembership",
+      "simRange": "EnterpriseGroup",
+      "status": "MATCH",
+      "term": "relatesToGroup"
+    },
+    {
+      "authority": "docs/review/ARCH-ONTO-2026-001-rereview-package/03-逐术语权威矩阵-22字段.csv",
+      "csvDomain": "GroupMembership",
+      "csvRange": "Party",
+      "disposition": "NOT_CONFIRMED / SIM_TEMPORARY_INTERPRETATION",
+      "file": "tbox/l1-public-core.sim.ttl",
+      "layer": "L1",
+      "note": "03 CSV:68 为 Party；SIM 暂用 LegalEntity",
+      "simDomain": "GroupMembership",
+      "simRange": "LegalEntity",
+      "status": "DEVIATION_REGISTERED",
+      "term": "connectsFrom"
+    },
+    {
+      "authority": "docs/review/ARCH-ONTO-2026-001-rereview-package/03-逐术语权威矩阵-22字段.csv",
+      "csvDomain": "GroupMembership",
+      "csvRange": "Party",
+      "disposition": "NOT_CONFIRMED / SIM_TEMPORARY_INTERPRETATION",
+      "file": "tbox/l1-public-core.sim.ttl",
+      "layer": "L1",
+      "note": "03 CSV:69 为 Party；SIM 暂用 LegalEntity",
+      "simDomain": "GroupMembership",
+      "simRange": "LegalEntity",
+      "status": "DEVIATION_REGISTERED",
+      "term": "connectsTo"
+    }
+  ],
+  "builder": "build_sim_artifacts.py",
+  "counts": {
+    "groupIndividuals": 0,
+    "modelAssets": 45,
+    "owlClasses": 39,
+    "owlDatatypeProperties": 0,
+    "owlObjectProperties": 36,
+    "quarantinedRelationInstances": 0,
+    "schemaObjects": 5,
+    "simCustomerRoles": 3,
+    "simKnowledgeCards": 13,
+    "simProductOfferings": 13,
+    "skosConceptSchemes": 1,
+    "skosConcepts": 3,
+    "sourceIdentifierIndividuals": 0
+  },
+  "decisions": {
+    "D1_framework_stack": "方向保留：Jena 6.2.0 (arq+shacl) + rdflib 7.6 + jsonschema；Wave 2 前拟引入官方 LinkML 运行时；不引入 owlready2/OWLAPI/HermiT/Openllet/RDF4J/Fuseki/TDB2/ROBOT/skosify。pySHACL 与 Kuzu 在本仓未安装未使用 ⇒ 未验证（仅 KERT 侧声明 pySHACL 0.40.1 / Kuzu 0.11.3）",
+    "D2_model_baseline": "NOT_CONFIRMED（Owner 不予确认）：45 项口径与 L1/L2/L3 SIM T-Box、L2 新增 7 条属性 domain/range 不作冻结；逐条差异见 README §5 对照表",
+    "D3_refersToCustomer": "方向保留：domain=LegalEntity、range=CustomerRole，登记 REMODELED；不使用 owl:equivalentClass",
+    "D4_missing_authorization": "方向保留：authorizationBasis 缺失 ⇒ 零 SourceIdentifier 个体 + 具名拒绝；不发明授权依据",
+    "D5_delivery_strategy": "NOT_CONFIRMED（Owner 不予确认）：不得称『技术设计基线定型』；本批次仅为未越界的沙箱演练，只改现有文件、不新增候选文档",
+    "D6_skos_and_shapes": "方向保留：SKOS 词表用 rdflib 编写 + SHACL 形状校验；Shape 按 publish/ingest/runtime 三场景，废止每类一 Shape",
+    "authorization": "Owner 2026-12-11 授权 TL 基于演示数据与需求自行建议和决策；独立只读评审后 Owner 对 D2/D5 不予确认"
+  },
+  "externalDependencies": [
+    "D3 正式根域 / D2 产品分类 / D4 A-Box 会签：需 Owner 数据或签署，TL 不代签",
+    "独立 QA 与四 Owner 分域激活：按定义不得由 TL/AI 代做"
+  ],
+  "gateStateUnchanged": "RETURN_TO_HLD / Wave 0~3 + owner_activated BLOCKED",
+  "indexFreshness": "INDEX_ABSENT",
+  "inputFacts": {
+    "productRelations": {
+      "formalRelationRelease": "NOT_AUTHORIZED",
+      "quarantinedAliases": 0,
+      "relationInstancesInUnresolved": 30,
+      "simProductRelationInstances": 30,
+      "unresolvedReferences": 10
+    }
+  },
+  "inputs": {
+    "baseline_owl": {
+      "path": "specs/semantic/gits-core.owl.ttl",
+      "sha256": "705578d6324abd0c1bd2bd670e6f3c0ffd8e04c358d0134246c89a3acfc38d00"
+    },
+    "customer_seed": {
+      "path": "demo-bootstrap/bundle/gits/db-migration/h2/V018__customer_seed_data.sql",
+      "sha256": "7dcef62b2b761d37184000645a041e87888f734c25d9e1648bb4e6d17baa84da"
+    },
+    "mapping_table": {
+      "path": "docs/review/ARCH-ONTO-2026-001-rereview-package/04-基线32项映射表.md",
+      "sha256": "c4f00811701216acf4bbe15a598f7c18c7be006b92391729675d18aad3e6d505"
+    },
+    "product_instances": {
+      "path": "specs/knowledge-architecture/instances/product/products.ttl",
+      "sha256": "e1b6e09e57d5834aa8c9b33ad016d91a5e59295480ade5ba55bba843f107c514"
+    },
+    "projection_config": {
+      "path": "specs/knowledge-architecture/instances/product/projection-config.json",
+      "sha256": "50989536392dbefce42df56c197ffd626fd784a39f400a84afc17f57b376db08"
+    },
+    "sim_product_relations": {
+      "path": "specs/knowledge-architecture/instances/product/sim/product-relations.SIM.ttl",
+      "sha256": "d63f504ba4ab64181be2d01736455f2253347129174fd2a925b70cd547acdc5d"
+    },
+    "task_seed": {
+      "path": "scenario/seed/06_interactions/tasks.jsonl",
+      "sha256": "52572c1c0a924545a6f013b1b67783d0c06b41fa1943f47b0a6c61472a773f0c"
+    },
+    "unresolved_references": {
+      "path": "specs/knowledge-architecture/instances/product/UNRESOLVED.json",
+      "sha256": "4ccde4aed0d9468a01193d54c97471864abb78f9e92f5c5c7cf165f76e4f40f4"
+    }
+  },
+  "layers": {
+    "L1": {
+      "file": "tbox/l1-public-core.sim.ttl",
+      "owlClasses": 8,
+      "owlObjectProperties": 4
+    },
+    "L2": {
+      "file": "tbox/l2-kert-metamodel.sim.ttl",
+      "owlClasses": 12,
+      "owlObjectProperties": 13
+    },
+    "L3": {
+      "file": "tbox/l3-gits-operational.sim.ttl",
+      "owlClasses": 19,
+      "owlObjectProperties": 19
+    },
+    "L4": {
+      "files": [
+        "l4/tasktype-scheme.skos.ttl",
+        "l4/schema/*.schema.json"
+      ],
+      "schemaObjects": 5,
+      "skosConceptSchemes": 1
+    }
+  },
+  "mappingCounts": {
+    "kept": 19,
+    "remodeled": 10,
+    "total": 32,
+    "transformed": 3
+  },
+  "namedRejections": [
+    {
+      "code": "MISSING_SOURCE_IDENTIFIER",
+      "reason": "演示数据无 authorizationBasis；不发明授权依据，故本 SIM 目录零 SourceIdentifier 个体，fail_closed=true",
+      "subCode": "MISSING_AUTHORIZATION_BASIS"
+    },
+    {
+      "code": "SIM_FORMAL_RELATION_RELEASE_NOT_AUTHORIZED",
+      "reason": "30 条 SIM 已批准关系实例在 product-relations.SIM.ttl（simulationOnly=true, formalRelationRelease=NOT_AUTHORIZED）；UNRESOLVED.json 记 30 实例 / 10 未解析（8 PENDING_PRODUCT_CARD + 2 VOID_BY_OWNER_DECISION）；LOOP.yaml:136-141 的 12 为旧配置口径（28 投影 / 12 隔离 = 40 引用），projection-config.json 的 quarantinedAliases 现为空集；本 SIM 目录 A-Box 未投影关系实例"
+    }
+  ],
+  "notDone": [
+    "未改 specs/",
+    "未改 generated/",
+    "未改 CONTRACT_INDEX.yaml",
+    "未改冻结复审包 01~14",
+    "未切换消费入口",
+    "未标 ACTIVE / DESIGN_APPROVED / QA_PASS",
+    "未记任何门禁结论（含 DEV_SELF_CHECK_PASS），亦未记 QA_PASS / DESIGN_APPROVED / ARCHITECTURE_COMMITTEE_APPROVED"
+  ],
+  "sourceIdentifierSixRequired": [
+    "sourceSystem",
+    "objectType",
+    "originalId",
+    "validFrom",
+    "extractedAt",
+    "authorizationBasis"
+  ],
+  "status": "SIMULATION_ONLY / NOT_AUTHORITATIVE / SIM_DESIGN_ONLY / NOT_EFFECTIVE",
+  "version": "0.1.0-SIM"
+}

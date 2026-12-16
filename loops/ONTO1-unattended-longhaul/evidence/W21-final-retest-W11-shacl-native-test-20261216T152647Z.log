@@ -1,0 +1,57 @@
+[PASS] W11 PLAN 已落盘  <- W11-PLAN.md
+[PASS] CTR-ONTO1-SHACL-001 已注册  <- CONTRACT_INDEX.yaml
+[PASS] 五个 ONTO1 合同在册  <- CONTRACT_INDEX.yaml
+[PASS] 形状声明目标类  <- l1-abox-authority.shacl.ttl
+[PASS] 权威/承载仓不混同  <- l1-abox-authority.shacl.ttl
+[PASS] 形状封闭边界  <- l1-abox-authority.shacl.ttl
+[PASS] 承载仓限定选项 B  <- l1-abox-authority.shacl.ttl
+[PASS] 形状含 4 个 NodeShape  <- l1-abox-authority.shacl.ttl
+[PASS] JUnit 原生验证测试已落  <- adapters/semantic-jena/src/test/java/com/gien/gits/adapter/jena/Onto1L1AboxShapeValidationTest.java
+[PASS] 使用真实 Jena ShaclValidator  <- Onto1L1AboxShapeValidationTest.java
+[PASS] 解析权威形状  <- Onto1L1AboxShapeValidationTest.java
+[PASS] 目标节点数非空转守卫  <- Onto1L1AboxShapeValidationTest.java
+[PASS] conforms 判定  <- Onto1L1AboxShapeValidationTest.java
+[PASS] 生产 adapter 路径一致  <- Onto1L1AboxShapeValidationTest.java
+[PASS] 测试断言具名拒绝码  <- Onto1L1AboxShapeValidationTest.java
+[PASS] 测试读取 spec 权威形状  <- Onto1L1AboxShapeValidationTest.java
+[PASS] 正例数据图资源存在  <- adapters/semantic-jena/src/test/resources/onto1-l1-abox/l1-abox-positive.ttl
+[PASS] 正例资源头回源到权威夹具  <- l1-abox-positive.ttl
+[PASS] 正例资源头记录源 sha256  <- l1-abox-positive.ttl
+[PASS] 正例数据图声明目标类实例  <- l1-abox-positive.ttl
+[PASS] 正例数据图与 JSON 夹具逐字段一致  <- l1-abox-positive.ttl vs l1-abox-positive.json
+[PASS] 负例数据图资源存在  <- adapters/semantic-jena/src/test/resources/onto1-l1-abox/l1-abox-negative.ttl
+[PASS] 负例资源头回源到权威夹具  <- l1-abox-negative.ttl
+[PASS] 负例资源头记录源 sha256  <- l1-abox-negative.ttl
+[PASS] 负例数据图声明目标类实例  <- l1-abox-negative.ttl
+[PASS] 负例数据图与 JSON 夹具逐字段一致  <- l1-abox-negative.ttl vs l1-abox-negative.json
+[PASS] 负例数据图含自造字段  <- l1-abox-negative.ttl
+[PASS] JUnit TDD 红测留证  <- evidence/W11-ITER-red-junit-*.log
+[PASS] JUnit 红测为非零退出  <- W11-ITER-red-junit-20261216T141712Z.log
+[PASS] JUnit 复跑绿留证  <- evidence/W11-ITER-green-junit-*.log
+[PASS] JUnit 绿且 exit=0  <- W11-ITER-green-junit-20261216T141953Z.log
+[PASS] JUnit 测试无失败  <- W11-ITER-green-junit-20261216T141953Z.log
+[PASS] W11 make check 证据（exit=0）  <- evidence/W11-check-*.log
+[PASS] W11 ITER 红测留证（exit=2）  <- evidence/W11-ITER-red-shacl-*.log
+[PASS] W11 红测先登记 FAILURES.md  <- FAILURES.md
+[PASS] W11 波次复跑留证存在  <- evidence/W11-ITER-green-shacl-*.log
+[PASS] 原生验证证据载体表已落  <- W11-SHACL-NATIVE-TABLE.md
+[PASS] 载体表登记目标数  <- W11-SHACL-NATIVE-TABLE.md
+[PASS] 载体表声明不代替独立 QA 判定  <- W11-SHACL-NATIVE-TABLE.md
+[PASS] 载体表如实披露 NOT_EVALUATED  <- W11-SHACL-NATIVE-TABLE.md
+[PASS] 载体表如实披露 INCONCLUSIVE  <- W11-SHACL-NATIVE-TABLE.md
+[PASS] 载体表如实披露 NOT_EFFECTIVE  <- W11-SHACL-NATIVE-TABLE.md
+[PASS] scope 仍含运行时授权白名单  <- LOOP.yaml.scope.include
+[PASS] QA_PASS 仅由独立智能体记录  <- EVIDENCE.json
+[PASS] 人类签名字段仍为空  <- authorization-receipt.signedBy
+[PASS] gate_state.current 为历史态或 A-09 上限  <- ontology-split/LOOP.yaml:19
+[PASS] agent_must_not 原文保留  <- ontology-split/LOOP.yaml:70-76
+[PASS] owner_activated 仍 BLOCKED  <- ontology-split/LOOP.yaml:53-60
+[PASS] wave_0 仍 BLOCKED  <- ontology-split/LOOP.yaml:53-60
+[PASS] 基线本体哈希未漂移  <- gits-core.owl.ttl
+[PASS] 四条 migration_status 为 W17 授权终态  <- CONTRACT_INDEX.yaml
+[PASS] 独立判定载体未被实现侧改写  <- evidence/gk-ke-semantic-consumption/observations.json
+[PASS] hard veto 第 36 行原文保留  <- 三方评审:36
+[PASS] hard veto 第 62 行原文保留  <- 三方评审:62
+[PASS] hard veto 第 79 行原文保留  <- 三方评审:79
+W11-shacl-native-test: PASS (55/55)
+EXIT_CODE=0

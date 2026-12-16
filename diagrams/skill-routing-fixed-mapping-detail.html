@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill 路由（当前=固定映射）细化图：以产品推荐为例</title>
+  <style>
+    :root {
+      --bg: #f5f7fb; --panel: #fff; --lane: #eef2f8; --ink: #162033;
+      --muted: #5b6b82; --line: #c7d2e2; --green: #147d64; --amber: #b47612;
+      --red: #b4232b; --blue: #2f6fd0; --gray: #7b8797;
+      --shadow: 0 8px 24px rgba(15,23,42,.08);
+    }
+    [data-theme="dark"] {
+      --bg: #0e1420; --panel: #151d2b; --lane: #111a28; --ink: #e8eef7;
+      --muted: #9bacc2; --line: #2c3a4f; --green: #4fd1a5; --amber: #f0b75a;
+      --red: #ff7a83; --blue: #79b0ff; --gray: #94a3b8;
+      --shadow: 0 10px 28px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; padding:24px; background:var(--bg); color:var(--ink);
+      font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif; }
+    h1 { margin:0 0 6px; font-size:22px; }
+    .sub { margin:0; color:var(--muted); font-size:13px; line-height:1.6; }
+    .bar { display:flex; flex-wrap:wrap; gap:18px; align-items:center; max-width:1600px; margin:12px auto 18px; font-size:13px; color:var(--muted); }
+    .bar i { display:inline-block; width:34px; margin-right:7px; vertical-align:middle; border-top:3px solid var(--green); }
+    .bar i.amber { border-color:var(--amber); border-top-style:dashed; }
+    .bar i.red { border-color:var(--red); border-top-style:dotted; }
+    .bar button { margin-left:auto; background:var(--panel); color:var(--ink);
+      border:1px solid var(--line); border-radius:8px; padding:6px 12px; cursor:pointer; }
+    figure { max-width:1600px; margin:0 auto; background:var(--panel); border:1px solid var(--line);
+      border-radius:14px; box-shadow:var(--shadow); overflow:hidden; }
+    svg { display:block; width:100%; height:auto; }
+    .notes { max-width:1600px; margin:18px auto 0; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px; box-shadow:var(--shadow); }
+    .card h2 { margin:0 0 8px; font-size:16px; }
+    .card p, .card li { font-size:13px; line-height:1.65; color:var(--muted); }
+    .card ul { margin:8px 0 0; padding-left:20px; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; color:var(--ink); }
+    @media(max-width:900px){ .notes{grid-template-columns:1fr} }
+  </style>
+</head>
+<body>
+
+<h1>Skill 路由（当前=固定映射）细化图</h1>
+<p class="sub">典型场景：客户经理查询「CUST-CORP-0003 可推荐哪些产品，依据是什么？」。本图放大上一张图中的“Skill 路由”节点：它当前是源码常量与请求对象，不是数据库路由表，也不是知识图谱查询。HEAD <code>b72b8bb</code> · CANDIDATE 级示意，非 Gate 结论。</p>
+
+<div class="bar">
+  <span><i></i>固定映射的实际数据流</span>
+  <span><i class="amber"></i>配置决定执行器</span>
+  <span><i class="red"></i>明确不是的形态 / 未用于本场景</span>
+  <button id="themeBtn" type="button">切换深色</button>
+</div>
+
+<figure>
+<svg viewBox="0 0 1600 1060" role="img" aria-label="固定映射 Skill 路由的表现形式与存储形态">
+  <defs>
+    <marker id="ag" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#147d64"/></marker>
+    <marker id="aa" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b47612"/></marker>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b4232b"/></marker>
+    <style>
+      .lane{fill:var(--lane);stroke:var(--line);stroke-width:1.2}
+      .lane-title{font-size:12px;font-weight:700;fill:var(--muted);letter-spacing:.08em}
+      .node rect{fill:var(--panel);stroke:var(--line);stroke-width:1.6;rx:10}
+      .node.blue rect{stroke:var(--blue);stroke-width:2}
+      .node.green rect{stroke:var(--green);stroke-width:2}
+      .node.amber rect{stroke:var(--amber);stroke-width:2}
+      .node.red rect{stroke:var(--red);stroke-width:2;stroke-dasharray:4 3}
+      .t1{font-size:15px;font-weight:700;fill:var(--ink)}
+      .t2{font-size:12px;fill:var(--muted)}
+      .t3{font-size:10.5px;fill:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+      .warn{font-size:11px;fill:var(--red);font-weight:700}
+      .edge-green{fill:none;stroke:var(--green);stroke-width:2.4;marker-end:url(#ag)}
+      .edge-amber{fill:none;stroke:var(--amber);stroke-width:2.2;stroke-dasharray:7 4;marker-end:url(#aa)}
+      .edge-red{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:3 4;marker-end:url(#ar)}
+      .k{font-size:11px;fill:var(--amber);font-weight:700}
+    </style>
+  </defs>
+
+  <!-- lanes -->
+  <rect class="lane" x="36" y="88" width="1090" height="132" rx="14"/>
+  <text class="lane-title" x="54" y="110">1 · 业务场景 / 输入</text>
+  <rect class="lane" x="36" y="248" width="1090" height="212" rx="14"/>
+  <text class="lane-title" x="54" y="270">2 · 固定映射的表现形式：源码常量（不是路由表）</text>
+  <rect class="lane" x="36" y="488" width="1090" height="230" rx="14"/>
+  <text class="lane-title" x="54" y="510">3 · 内存形态：不可变命令对象 + request.context</text>
+  <rect class="lane" x="36" y="746" width="1090" height="238" rx="14"/>
+  <text class="lane-title" x="54" y="768">4 · 线协议与外部/持久化形态</text>
+
+  <!-- right explanatory panel -->
+  <rect class="lane" x="1150" y="248" width="414" height="736" rx="14"/>
+  <text class="lane-title" x="1170" y="272">对照 / 排除项</text>
+
+  <!-- LANE 1 -->
+  <g class="node blue" transform="translate(56,120)">
+    <rect width="320" height="82" rx="10"/>
+    <text class="t1" x="14" y="26">典型业务场景</text>
+    <text class="t2" x="14" y="48">客户经理：CUST-CORP-0003 可推荐什么？</text>
+    <text class="t3" x="14" y="68">对公访前准备 / 推荐解释</text>
+  </g>
+  <g class="node blue" transform="translate(426,120)">
+    <rect width="330" height="82" rx="10"/>
+    <text class="t1" x="14" y="26">意图字段（禁止空泛）</text>
+    <text class="t2" x="14" y="48">customerId · needVersionIds · objective</text>
+    <text class="t3" x="14" y="68">requestedProductDomains · asOf · idempotencyKey</text>
+  </g>
+  <g class="node blue" transform="translate(806,120)">
+    <rect width="300" height="82" rx="10"/>
+    <text class="t1" x="14" y="26">API 入口</text>
+    <text class="t2" x="14" y="48">POST /api/v1/product-recommendation-runs</text>
+    <text class="t3" x="14" y="68">ProductRecommendationController.createRun</text>
+  </g>
+
+  <!-- LANE 2 -->
+  <g class="node green" transform="translate(56,292)">
+    <rect width="330" height="146" rx="10"/>
+    <text class="t1" x="14" y="26">映射 1：Skill ID 常量</text>
+    <text class="t2" x="14" y="50">public static final String KERT_SKILL_ID</text>
+    <text class="t3" x="14" y="72">= "SP-15";</text>
+    <text class="t3" x="14" y="96">ProductRecommendationApplicationService.java:47-48</text>
+    <text class="t3" x="14" y="118">KERT 运行平台的 skillId，写死在源码</text>
+  </g>
+  <g class="node green" transform="translate(426,292)">
+    <rect width="330" height="146" rx="10"/>
+    <text class="t1" x="14" y="26">映射 2：激活合同常量</text>
+    <text class="t2" x="14" y="50">ACTIVATION_CONTRACT_PRODUCT_RECOMMEND</text>
+    <text class="t3" x="14" y="72">= "AC-PRODUCT-RECOMMEND-001";</text>
+    <text class="t3" x="14" y="96">同文件 :50-51；缺省回填 :235-238</text>
+    <text class="t3" x="14" y="118">request.context.activationContract 固定值</text>
+  </g>
+  <g class="node green" transform="translate(806,292)">
+    <rect width="300" height="146" rx="10"/>
+    <text class="t1" x="14" y="26">映射 3：无动态查找</text>
+    <text class="t2" x="14" y="50">没有查 DB / RDF / 知识地图</text>
+    <text class="t3" x="14" y="72">没有 ActivationContractPort.find()</text>
+    <text class="t3" x="14" y="74"></text>
+    <text class="t3" x="14" y="96">没有 SkillDescriptor 注册表查询</text>
+    <text class="t3" x="14" y="118">没有 RoutePolicyEvaluator 参与</text>
+  </g>
+
+  <!-- LANE 3 -->
+  <g class="node amber" transform="translate(56,536)">
+    <rect width="320" height="160" rx="10"/>
+    <text class="t1" x="14" y="26">executeKert() 组装</text>
+    <text class="t2" x="14" y="50">attemptId = UUID.randomUUID()</text>
+    <text class="t3" x="14" y="72">kertRequestId = "KERT-PR-" + runId + "-" + attemptId</text>
+    <text class="t3" x="14" y="94">new SkillExecutionCommand(</text>
+    <text class="t3" x="14" y="116">  KERT_SKILL_ID, kertRequestId, customerId, request)</text>
+    <text class="t3" x="14" y="140">Service.java:159-168</text>
+  </g>
+  <g class="node amber" transform="translate(426,536)">
+    <rect width="330" height="160" rx="10"/>
+    <text class="t1" x="14" y="26">内存形态：record</text>
+    <text class="t2" x="14" y="50">SkillExecutionCommand（不可变）</text>
+    <text class="t3" x="14" y="72">skillId · requestId · customerId · request</text>
+    <text class="t3" x="14" y="94">async=false · context={}</text>
+    <text class="t3" x="14" y="116">Map.copyOf(request) / Map.copyOf(context)</text>
+    <text class="t3" x="14" y="140">scenario/execute/.../port/SkillExecutionCommand.java:17-35</text>
+  </g>
+  <g class="node amber" transform="translate(806,536)">
+    <rect width="300" height="160" rx="10"/>
+    <text class="t1" x="14" y="26">request.context 内容</text>
+    <text class="t2" x="14" y="50">schemaVersion · runId · callerId · customerId</text>
+    <text class="t3" x="14" y="72">needVersionIds · objective · productDomains · asOf</text>
+    <text class="t3" x="14" y="94">customerFactSnapshotId · productKnowledgeSnapshotRef</text>
+    <text class="t3" x="14" y="116">ruleBundleRef · permissionDecisionId · activationContract</text>
+    <text class="t3" x="14" y="140">Service.java:182-223 · defaultedContextRefs 标注演示缺省</text>
+  </g>
+
+  <!-- LANE 4 -->
+  <g class="node green" transform="translate(56,794)">
+    <rect width="320" height="168" rx="10"/>
+    <text class="t1" x="14" y="26">执行器选择（配置形态）</text>
+    <text class="t2" x="14" y="50">@Bean skillExecutionPort</text>
+    <text class="t3" x="14" y="72">mode=fallback 或 dsh.base-url 为空</text>
+    <text class="t3" x="14" y="94">→ FallbackSkillExecutionAdapter（fail-closed）</text>
+    <text class="t3" x="14" y="116">否则 → DshHttpSkillExecutionAdapter</text>
+    <text class="t3" x="14" y="142">EngagementConfig.java:155-178</text>
+  </g>
+  <g class="node green" transform="translate(426,794)">
+    <rect width="330" height="168" rx="10"/>
+    <text class="t1" x="14" y="26">线协议形态：HTTP JSON</text>
+    <text class="t2" x="14" y="50">POST {dsh.base-url}/api/skill/execute</text>
+    <text class="t3" x="14" y="72">{ skillId: "SP-15", requestId: "...",</text>
+    <text class="t3" x="14" y="94">  request: { context: {...}, customerId: "..." } }</text>
+    <text class="t3" x="14" y="116">async 缺省 false；Dsh 侧执行真实 SP-15</text>
+    <text class="t3" x="14" y="142">DshHttpSkillExecutionAdapter.java:97-109,162-183</text>
+  </g>
+  <g class="node green" transform="translate(806,794)">
+    <rect width="300" height="168" rx="10"/>
+    <text class="t1" x="14" y="26">持久化形态：只存痕迹/结果</text>
+    <text class="t2" x="14" y="50">不存“路由规则表”</text>
+    <text class="t3" x="14" y="72">product_recommendation_run（状态/快照）</text>
+    <text class="t3" x="14" y="94">product_recommendation_attempt（kert_request_id）</text>
+    <text class="t3" x="14" y="116">recommendation_proposal_version（payload/content_hash）</text>
+    <text class="t3" x="14" y="142">V020__product_recommendation.sql:8-48；Service.java:267-293</text>
+  </g>
+
+  <!-- RIGHT PANEL: exclusions -->
+  <g class="node red" transform="translate(1170,294)">
+    <rect width="374" height="300" rx="10"/>
+    <text class="t1" x="14" y="26">明确“不是”的存储形态</text>
+    <text class="t2" x="14" y="56">✗ 数据库 skill_route 表</text>
+    <text class="t2" x="14" y="82">✗ RDF / OWL 三元组</text>
+    <text class="t2" x="14" y="108">✗ KnowledgeMap / AssetManifest 节点</text>
+    <text class="t2" x="14" y="134">✗ ActivationContractPort 动态读取</text>
+    <text class="t2" x="14" y="160">✗ SkillDescriptor 注册中心查询</text>
+    <text class="t2" x="14" y="186">✗ RoutePolicyEvaluator 决策结果</text>
+    <text class="t3" x="14" y="220">SkillDescriptor 只有 schema：</text>
+    <text class="t3" x="14" y="242">CTR-SKILL-002（CONTRACT_INDEX.yaml:352-364）</text>
+    <text class="warn" x="14" y="274">当前“路由”= 2 个字符串常量 + 1 个请求对象</text>
+  </g>
+
+  <!-- RIGHT PANEL: contrast -->
+  <g class="node red" transform="translate(1170,622)">
+    <rect width="374" height="342" rx="10"/>
+    <text class="t1" x="14" y="26">对照：另一套通用路由</text>
+    <text class="t2" x="14" y="54">scenario/execute 中真实存在，</text>
+    <text class="t2" x="14" y="76">但本产品推荐场景未调用它</text>
+    <text class="t3" x="14" y="106">SkillExecutionRouter.route(spIds, request, requestId)</text>
+    <text class="t3" x="14" y="128">:49-65 · 遍历 SP-* 列表串行执行</text>
+    <text class="t3" x="14" y="156">SkillIdMapper.resolve(spId)</text>
+    <text class="t3" x="14" y="178">:47-70 · override Map &gt; 默认规则</text>
+    <text class="t3" x="14" y="200">默认规则也是 Java 常量：</text>
+    <text class="t3" x="14" y="222">OUTREACH / MEETING / PREVISIT / VISIT</text>
+    <text class="t3" x="14" y="244">:25-28 · 不是 DB 或图谱</text>
+    <text class="warn" x="14" y="282">即：两套路由都是“源码/内存形态”</text>
+    <text class="warn" x="14" y="308">区别只在本场景绕过了通用 router</text>
+  </g>
+
+  <!-- edges -->
+  <path class="edge-green" d="M376 161 H426"/>
+  <path class="edge-green" d="M756 161 H806"/>
+  <path class="edge-green" d="M956 202 V292 H221"/>
+  <path class="edge-green" d="M386 438 H426"/>
+  <path class="edge-green" d="M756 438 H806"/>
+  <path class="edge-green" d="M221 438 V536"/>
+  <path class="edge-green" d="M591 438 V536"/>
+  <path class="edge-green" d="M956 438 V536"/>
+  <path class="edge-green" d="M376 616 H426"/>
+  <path class="edge-green" d="M756 616 H806"/>
+  <path class="edge-green" d="M956 696 V794 H591"/>
+  <path class="edge-green" d="M216 962 H426"/>
+  <path class="edge-green" d="M756 878 H806"/>
+
+  <!-- config edge -->
+  <path class="edge-amber" d="M1150 878 H1128"/>
+  <text class="k" x="1120" y="930">engagement.skill.mode / dsh.base-url</text>
+
+  <!-- bottom caption -->
+  <text class="t3" x="56" y="1020">一句话：当前 Skill 路由不“存储”为可查询资产；它以源码常量存在，运行时变成 SkillExecutionCommand 内存对象，再以 JSON 发送到 KERT。落库的是 attempt/version/result，不是路由规则。</text>
+</svg>
+</figure>
+
+<section class="notes">
+  <div class="card">
+    <h2>表现形式：三层形态</h2>
+    <ul>
+      <li><strong>源码形态</strong>：<code>KERT_SKILL_ID = "SP-15"</code> 与 <code>ACTIVATION_CONTRACT_PRODUCT_RECOMMEND = "AC-PRODUCT-RECOMMEND-001"</code> 是 <code>static final</code> 常量，见 <code>ProductRecommendationApplicationService.java:47-51</code>。</li>
+      <li><strong>内存形态</strong>：<code>SkillExecutionCommand</code> 是不可变 record，含 <code>skillId/requestId/customerId/request/async/context</code>，见 <code>SkillExecutionCommand.java:17-35</code>。</li>
+      <li><strong>线协议形态</strong>：HTTP JSON <code>{skillId, requestId, request}</code>，其中 <code>activationContract</code> 位于 <code>request.context</code>，见 <code>DshHttpSkillExecutionAdapter.java:162-183</code>。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>存储形态：路由不入库</h2>
+    <ul>
+      <li>路由规则本身没有 DB 行、没有 RDF 三元组、没有知识地图节点，也不查 <code>ActivationContractPort</code> 或 <code>SkillDescriptor</code> 注册表。</li>
+      <li>执行器由配置决定：<code>engagement.skill.mode</code> 与 <code>dsh.base-url</code> 决定走 <code>DshHttpSkillExecutionAdapter</code> 还是 fail-closed 的 <code>FallbackSkillExecutionAdapter</code>（<code>EngagementConfig.java:155-178</code>）。</li>
+      <li>真正落库的是调用痕迹与结果：<code>product_recommendation_attempt.kert_request_id</code>、<code>recommendation_proposal_version.payload/content_hash</code>、run 状态与快照引用（V020 SQL :8-48；Service.java:267-293）。</li>
+      <li>KERT 侧 <code>SP-15</code> 的真实技能实现/注册表在外部系统，本仓只持有固定 ID 与调用契约。</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  const btn = document.getElementById('themeBtn');
+  btn.addEventListener('click', () => {
+    const root = document.documentElement;
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    btn.textContent = next === 'dark' ? '切换浅色' : '切换深色';
+  });
+</script>
+</body>
+</html>

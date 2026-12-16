@@ -1,0 +1,43 @@
+[PASS] W12 PLAN 已落盘  <- W12-PLAN.md
+[FAIL] 形状源补 EvidenceRef 目标类  <- l1-abox-authority.shacl.ttl
+[PASS] 原权威定义目标类保留  <- l1-abox-authority.shacl.ttl
+[PASS] 仍为 4 个 NodeShape  <- l1-abox-authority.shacl.ttl
+[PASS] 封闭边界保留  <- l1-abox-authority.shacl.ttl
+[PASS] 权威/承载仓不混同保留  <- l1-abox-authority.shacl.ttl
+[PASS] 嵌套具名码保留  <- l1-abox-authority.shacl.ttl
+[PASS] 不引入新状态词汇  <- l1-abox-authority.shacl.ttl
+[FAIL] 合同注册表 note 同步 W11 原生执行  <- CONTRACT_INDEX.yaml:1133
+[FAIL] 合同注册表 note 同步 W12 修复  <- CONTRACT_INDEX.yaml:1133
+[FAIL] 过时不可用表述已移除  <- CONTRACT_INDEX.yaml:1133
+[PASS] 仍声明不得计为通过  <- CONTRACT_INDEX.yaml:1133
+[PASS] 合同字段未私改  <- CONTRACT_INDEX.yaml:1122-1133
+[PASS] 五个 ONTO1 合同在册  <- CONTRACT_INDEX.yaml
+[PASS] 形状源哈希经 make generate 入 manifest  <- generated/manifest.json
+[FAIL] W12 make generate 证据（exit=0）  <- evidence/W12-generate-*.log
+[FAIL] W12 make check 证据（exit=0）  <- evidence/W12-check-*.log
+[PASS] JUnit sha256 守卫与新源一致  <- Onto1L1AboxShapeValidationTest.java
+[PASS] JUnit 断言嵌套具名码进入报告  <- Onto1L1AboxShapeValidationTest.java
+[FAIL] JUnit root shape 口径同步  <- Onto1L1AboxShapeValidationTest.java
+[FAIL] 正例数据图声明 EvidenceRef 目标类型  <- l1-abox-positive.ttl
+[FAIL] 负例数据图声明 EvidenceRef 目标类型  <- l1-abox-negative.ttl
+[FAIL] W12 JUnit 复跑绿留证  <- evidence/W12-ITER-green-junit-*.log
+[FAIL] W12 ITER 红测留证（exit=2）  <- evidence/W12-ITER-red-contract-*.log
+[FAIL] W12 红测先登记 FAILURES.md  <- FAILURES.md
+[FAIL] W12 波次复跑留证存在  <- evidence/W12-ITER-green-contract-*.log
+[FAIL] 合同先行证据载体表已落  <- W12-CONTRACT-FIRST-TABLE.md
+[PASS] scope 仍含授权白名单  <- LOOP.yaml.scope.include
+[PASS] QA_PASS 仅由独立智能体记录  <- EVIDENCE.json
+[PASS] 人类签名字段仍为空  <- authorization-receipt.signedBy
+[PASS] gate_state.current 为历史态或 A-09 上限  <- ontology-split/LOOP.yaml:19
+[PASS] agent_must_not 原文保留  <- ontology-split/LOOP.yaml:70-76
+[PASS] owner_activated 仍 BLOCKED  <- ontology-split/LOOP.yaml:53-60
+[PASS] wave_0 仍 BLOCKED  <- ontology-split/LOOP.yaml:53-60
+[PASS] 基线本体哈希未漂移  <- gits-core.owl.ttl
+[PASS] 四条 migration_status 未改  <- CONTRACT_INDEX.yaml
+[PASS] 独立判定载体未被实现侧改写  <- evidence/gk-ke-semantic-consumption/observations.json
+[PASS] hard veto 第 36 行原文保留  <- 三方评审:36
+[PASS] hard veto 第 62 行原文保留  <- 三方评审:62
+[PASS] hard veto 第 79 行原文保留  <- 三方评审:79
+W12-contract-first-test: FAIL (26/40)
+FAILED_CHECKS=形状源补 EvidenceRef 目标类; 合同注册表 note 同步 W11 原生执行; 合同注册表 note 同步 W12 修复; 过时不可用表述已移除; W12 make generate 证据（exit=0）; W12 make check 证据（exit=0）; JUnit root shape 口径同步; 正例数据图声明 EvidenceRef 目标类型; 负例数据图声明 EvidenceRef 目标类型; W12 JUnit 复跑绿留证; W12 ITER 红测留证（exit=2）; W12 红测先登记 FAILURES.md; W12 波次复跑留证存在; 合同先行证据载体表已落
+EXIT_CODE=2

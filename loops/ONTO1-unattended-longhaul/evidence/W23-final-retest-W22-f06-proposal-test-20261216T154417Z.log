@@ -1,0 +1,59 @@
+[PASS] W22 PLAN 已落盘  <- W22-PLAN.md
+[PASS] F-06 方案建议页已落  <- docs/dispatch/ONTO1-F-06分域激活解锁方案建议-V1.0-CANDIDATE.md
+[PASS] 建议页标注 CANDIDATE / 未生效 / 待授权  <- ONTO1-F-06分域激活解锁方案建议-V1.0-CANDIDATE.md
+[PASS] 建议页解释 F-06 作用为控制面治理激活  <- ONTO1-F-06分域激活解锁方案建议-V1.0-CANDIDATE.md
+[PASS] 建议页列出三条候选路线  <- ONTO1-F-06分域激活解锁方案建议-V1.0-CANDIDATE.md
+[PASS] 建议页明确路线②不等于人类签署页  <- ONTO1-F-06分域激活解锁方案建议-V1.0-CANDIDATE.md
+[PASS] 建议页给出 wave_unlock 逐项点名范围模板  <- ONTO1-F-06分域激活解锁方案建议-V1.0-CANDIDATE.md
+[PASS] 建议页回源 KERT D4 与 V1~V9 状态不清  <- ONTO1-F-06分域激活解锁方案建议-V1.0-CANDIDATE.md
+[PASS] 建议页给出最小采纳组合  <- ONTO1-F-06分域激活解锁方案建议-V1.0-CANDIDATE.md
+[PASS] 建议页给出授权模板  <- ONTO1-F-06分域激活解锁方案建议-V1.0-CANDIDATE.md
+[PASS] 建议页列出不接受的授权形式  <- ONTO1-F-06分域激活解锁方案建议-V1.0-CANDIDATE.md
+[PASS] 建议页声明不代签不冒充  <- ONTO1-F-06分域激活解锁方案建议-V1.0-CANDIDATE.md
+[PASS] 建议页声明 qa_attest.py 通道不放宽  <- ONTO1-F-06分域激活解锁方案建议-V1.0-CANDIDATE.md
+[PASS] 建议页声明门禁上限不越 A-09  <- ONTO1-F-06分域激活解锁方案建议-V1.0-CANDIDATE.md
+[PASS] 建议页如实披露 NOT_MET  <- ONTO1-F-06分域激活解锁方案建议-V1.0-CANDIDATE.md
+[PASS] 建议页如实披露 INCONCLUSIVE  <- ONTO1-F-06分域激活解锁方案建议-V1.0-CANDIDATE.md
+[PASS] 建议页如实披露 NOT_EVALUATED  <- ONTO1-F-06分域激活解锁方案建议-V1.0-CANDIDATE.md
+[PASS] 建议页如实披露 NOT_EFFECTIVE  <- ONTO1-F-06分域激活解锁方案建议-V1.0-CANDIDATE.md
+[PASS] 建议页如实披露 BLOCKED  <- ONTO1-F-06分域激活解锁方案建议-V1.0-CANDIDATE.md
+[PASS] 建议页声明索引新鲜度  <- ONTO1-F-06分域激活解锁方案建议-V1.0-CANDIDATE.md
+[PASS] 建议页不写成已生效决议  <- ONTO1-F-06分域激活解锁方案建议-V1.0-CANDIDATE.md
+[PASS] 预填机读回执候选已落  <- loops/ONTO1-unattended-longhaul/memory/authorization-receipt.F-06.CANDIDATE.json
+[PASS] 回执候选为 CANDIDATE 未生效  <- authorization-receipt.F-06.CANDIDATE.json
+[PASS] 回执候选人类签名字段为空  <- authorization-receipt.F-06.CANDIDATE.json
+[PASS] 回执候选不等同于签署页 14  <- authorization-receipt.F-06.CANDIDATE.json
+[PASS] 回执候选三条路线全 PENDING  <- authorization-receipt.F-06.CANDIDATE.json
+[PASS] 回执候选 wave_unlock 逐项点名未预填  <- authorization-receipt.F-06.CANDIDATE.json
+[PASS] 回执候选建议页哈希可复算  <- authorization-receipt.F-06.CANDIDATE.json
+[PASS] 回执候选门禁上限未越 A-09  <- authorization-receipt.F-06.CANDIDATE.json
+[PASS] W22 make check 证据（exit=0）  <- evidence/W22-check-*.log
+[PASS] W22 ITER 红测留证（exit=2）  <- evidence/W22-ITER-red-*.log
+[PASS] W22 红测先登记 FAILURES.md  <- FAILURES.md
+[PASS] W22 波次复跑留证存在  <- evidence/W22-ITER-green-*.log
+[PASS] 正式回执 F-06 仍 DEFERRED / F-07 GRANTED  <- authorization-receipt.FINAL-TARGET.json
+[PASS] 正式回执签名字段仍为空  <- authorization-receipt.FINAL-TARGET.json
+[PASS] 正式回执门禁上限未变  <- authorization-receipt.FINAL-TARGET.json
+[PASS] STATE 仍为 qa_pass / W21 相位 / 未阻塞  <- STATE.json
+[PASS] ROLE_BOARD Baton 未交接  <- ROLE_BOARD.yaml
+[PASS] gate_state.current 未再提升（A-09 上限）  <- ontology-split/LOOP.yaml:19
+[PASS] owner_activated 仍 BLOCKED  <- ontology-split/LOOP.yaml:53-60
+[PASS] wave_unlock 6 项仍 BLOCKED  <- ontology-split/LOOP.yaml:53-60
+[PASS] agent_must_not 原文保留  <- ontology-split/LOOP.yaml:67-75
+[PASS] exit_criteria.owner 四域激活原文保留  <- ontology-split/LOOP.yaml:719
+[PASS] KERT D4 前置原文保留  <- onto1-owner-decision-2026-12-15.yaml:74-77
+[PASS] qa_attest.py 机读通道未放宽  <- scripts/qa_attest.py
+[PASS] EVIDENCE.json.independent_qa 未被改写  <- EVIDENCE.json
+[PASS] W21 收口登记仍在  <- W21 收口载体
+[PASS] W20 生效登记载体仍在  <- W20 登记载体
+[PASS] 合同实例未发明字段 / 状态  <- projection-L1-GITS.json
+[PASS] W17 四条落地态仍在  <- CONTRACT_INDEX.yaml
+[PASS] 权威形状源哈希未变  <- l1-abox-authority.shacl.ttl
+[PASS] 形状哈希仍与 manifest 一致  <- generated/manifest.json
+[PASS] 基线本体哈希未漂移  <- gits-core.owl.ttl
+[PASS] 独立判定载体未被实现侧改写  <- evidence/gk-ke-semantic-consumption/observations.json
+[PASS] hard veto 第 36 行原文保留  <- 三方评审:36
+[PASS] hard veto 第 62 行原文保留  <- 三方评审:62
+[PASS] hard veto 第 79 行原文保留  <- 三方评审:79
+W22-f06-proposal-test: PASS (57/57)
+EXIT_CODE=0

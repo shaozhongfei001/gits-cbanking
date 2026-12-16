@@ -1,0 +1,49 @@
+[PASS] W16 PLAN 已落盘  <- W16-PLAN.md
+[PASS] 授权文档 §10 决议段已落  <- ONTO1-一次性授权请求与AI主导本体设计建议-V1.0-CANDIDATE.md
+[PASS] 决议段含授权 marker  <- ONTO1-一次性授权请求与AI主导本体设计建议-V1.0-CANDIDATE.md
+[PASS] 决议段含 Owner 原话  <- ONTO1-一次性授权请求与AI主导本体设计建议-V1.0-CANDIDATE.md
+[PASS] 决议段为落盘覆盖且原文保留  <- ONTO1-一次性授权请求与AI主导本体设计建议-V1.0-CANDIDATE.md
+[PASS] 决议段给出点名授权范围  <- ONTO1-一次性授权请求与AI主导本体设计建议-V1.0-CANDIDATE.md
+[PASS] 决议段声明不代签  <- ONTO1-一次性授权请求与AI主导本体设计建议-V1.0-CANDIDATE.md
+[PASS] 既有 §6/§9 覆盖段仍保留  <- ONTO1-一次性授权请求与AI主导本体设计建议-V1.0-CANDIDATE.md
+[PASS] 正式授权回执已落  <- loops/ONTO1-unattended-longhaul/memory/authorization-receipt.FINAL-TARGET.json
+[PASS] 回执 verdict=APPROVED  <- authorization-receipt.FINAL-TARGET.json
+[PASS] 回执状态为 Owner 授权态  <- authorization-receipt.FINAL-TARGET.json
+[PASS] 七个授权项 GRANTED  <- authorization-receipt.FINAL-TARGET.json
+[PASS] F-06 保持 DEFERRED  <- authorization-receipt.FINAL-TARGET.json
+[PASS] 回执不代填人类签名字段  <- authorization-receipt.FINAL-TARGET.json
+[PASS] 回执门禁上限未越 A-09  <- authorization-receipt.FINAL-TARGET.json
+[PASS] 回执建议页哈希可复算  <- authorization-receipt.FINAL-TARGET.json
+[PASS] 回执登记授权来源  <- authorization-receipt.FINAL-TARGET.json
+[PASS] 回执列明人类签署条件  <- authorization-receipt.FINAL-TARGET.json
+[PASS] 回执如实披露 INCONCLUSIVE/NOT_MET  <- authorization-receipt.FINAL-TARGET.json
+[PASS] 预填候选回执原文保留  <- authorization-receipt.FINAL-TARGET.CANDIDATE.json
+[PASS] ADR 登记 Owner 点名批准  <- ADR-ONTO1-L1-ABOX-AUTHORITY-KERT.md
+[PASS] ADR 签署栏仍空（AI 不代签）  <- ADR-ONTO1-L1-ABOX-AUTHORITY-KERT.md
+[PASS] KERT 侧裁决登记页已落  <- KERT OWNER-AUTHORIZATION-LANDING.md
+[PASS] 裁决页点名选项 B 优先  <- OWNER-AUTHORIZATION-LANDING.md
+[PASS] 裁决页含授权 marker  <- OWNER-AUTHORIZATION-LANDING.md
+[PASS] 裁决页声明原文保留  <- OWNER-AUTHORIZATION-LANDING.md
+[PASS] 裁决页不改写既有只读副本  <- OWNER-AUTHORIZATION-LANDING.md
+[FAIL] STATE 相位同步 W16 且仍在 qa_pass  <- STATE.json
+[PASS] W16 make check 证据（exit=0）  <- evidence/W16-check-*.log
+[PASS] W16 ITER 红测留证（exit=2）  <- evidence/W16-ITER-red-*.log
+[PASS] W16 红测先登记 FAILURES.md  <- FAILURES.md
+[PASS] W16 波次复跑留证存在  <- evidence/W16-ITER-green-*.log
+[PASS] qa_attest.py 机读通道未放宽  <- scripts/qa_attest.py
+[PASS] EVIDENCE.json.independent_qa 未被改写  <- EVIDENCE.json
+[PASS] gate_state.current 未再提升（A-09 上限）  <- ontology-split/LOOP.yaml:19
+[PASS] agent_must_not 原文保留  <- ontology-split/LOOP.yaml:70-76
+[PASS] owner_activated 仍 BLOCKED  <- ontology-split/LOOP.yaml:53-60
+[PASS] 五个 ONTO1 合同在册  <- CONTRACT_INDEX.yaml
+[PASS] migration_status 为历史态或授权终态  <- CONTRACT_INDEX.yaml
+[PASS] 权威形状源哈希未变  <- l1-abox-authority.shacl.ttl
+[PASS] 形状哈希仍与 manifest 一致  <- generated/manifest.json
+[PASS] 基线本体哈希未漂移  <- gits-core.owl.ttl
+[PASS] 独立判定载体未被实现侧改写  <- evidence/gk-ke-semantic-consumption/observations.json
+[PASS] hard veto 第 36 行原文保留  <- 三方评审:36
+[PASS] hard veto 第 62 行原文保留  <- 三方评审:62
+[PASS] hard veto 第 79 行原文保留  <- 三方评审:79
+W16-authorization-landing-test: FAIL (45/46)
+FAILED_CHECKS=STATE 相位同步 W16 且仍在 qa_pass
+EXIT_CODE=2

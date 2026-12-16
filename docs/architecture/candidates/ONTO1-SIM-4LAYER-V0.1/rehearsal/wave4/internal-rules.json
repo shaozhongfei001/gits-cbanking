@@ -1,0 +1,71 @@
+{
+  "frozenModelingRulesR1R9": {
+    "R1": {
+      "executed": false,
+      "reason": "冻结 R1~R9 的门禁判据（R7 元数据完备性 / R8 版本可追溯与影响面 / R9 引用完整性与 import closure）在沙箱未执行；内部形态检查不得折算为 8/9",
+      "source": "docs/architecture/ONTO1-L1-建模规则R1-R9修订版-DRAFT.md",
+      "verdict": "NOT_EVALUATED"
+    },
+    "R2": {
+      "executed": false,
+      "reason": "冻结 R1~R9 的门禁判据（R7 元数据完备性 / R8 版本可追溯与影响面 / R9 引用完整性与 import closure）在沙箱未执行；内部形态检查不得折算为 8/9",
+      "source": "docs/architecture/ONTO1-L1-建模规则R1-R9修订版-DRAFT.md",
+      "verdict": "NOT_EVALUATED"
+    },
+    "R3": {
+      "executed": false,
+      "reason": "冻结 R1~R9 的门禁判据（R7 元数据完备性 / R8 版本可追溯与影响面 / R9 引用完整性与 import closure）在沙箱未执行；内部形态检查不得折算为 8/9",
+      "source": "docs/architecture/ONTO1-L1-建模规则R1-R9修订版-DRAFT.md",
+      "verdict": "NOT_EVALUATED"
+    },
+    "R4": {
+      "executed": false,
+      "reason": "冻结 R1~R9 的门禁判据（R7 元数据完备性 / R8 版本可追溯与影响面 / R9 引用完整性与 import closure）在沙箱未执行；内部形态检查不得折算为 8/9",
+      "source": "docs/architecture/ONTO1-L1-建模规则R1-R9修订版-DRAFT.md",
+      "verdict": "NOT_EVALUATED"
+    },
+    "R5": {
+      "executed": false,
+      "reason": "冻结 R1~R9 的门禁判据（R7 元数据完备性 / R8 版本可追溯与影响面 / R9 引用完整性与 import closure）在沙箱未执行；内部形态检查不得折算为 8/9",
+      "source": "docs/architecture/ONTO1-L1-建模规则R1-R9修订版-DRAFT.md",
+      "verdict": "NOT_EVALUATED"
+    },
+    "R6": {
+      "executed": false,
+      "reason": "冻结 R1~R9 的门禁判据（R7 元数据完备性 / R8 版本可追溯与影响面 / R9 引用完整性与 import closure）在沙箱未执行；内部形态检查不得折算为 8/9",
+      "source": "docs/architecture/ONTO1-L1-建模规则R1-R9修订版-DRAFT.md",
+      "verdict": "NOT_EVALUATED"
+    },
+    "R7": {
+      "executed": false,
+      "reason": "冻结 R1~R9 的门禁判据（R7 元数据完备性 / R8 版本可追溯与影响面 / R9 引用完整性与 import closure）在沙箱未执行；内部形态检查不得折算为 8/9",
+      "source": "docs/architecture/ONTO1-L1-建模规则R1-R9修订版-DRAFT.md",
+      "verdict": "NOT_EVALUATED"
+    },
+    "R8": {
+      "executed": false,
+      "reason": "冻结 R1~R9 的门禁判据（R7 元数据完备性 / R8 版本可追溯与影响面 / R9 引用完整性与 import closure）在沙箱未执行；内部形态检查不得折算为 8/9",
+      "source": "docs/architecture/ONTO1-L1-建模规则R1-R9修订版-DRAFT.md",
+      "verdict": "NOT_EVALUATED"
+    },
+    "R9": {
+      "executed": false,
+      "reason": "冻结 R1~R9 的门禁判据（R7 元数据完备性 / R8 版本可追溯与影响面 / R9 引用完整性与 import closure）在沙箱未执行；内部形态检查不得折算为 8/9",
+      "source": "docs/architecture/ONTO1-L1-建模规则R1-R9修订版-DRAFT.md",
+      "verdict": "NOT_EVALUATED"
+    }
+  },
+  "frozenRulesVerdict": "NOT_EVALUATED (0/9 未执行)",
+  "sandboxChecks": {
+    "S1 唯一 IRI": true,
+    "S2 头元数据存在": true,
+    "S3 Turtle→JSON-LD 可往返": true,
+    "S4 场景 Shape 文件数=3": true,
+    "S5 兼容性矩阵文件存在": true,
+    "S6 PROVENANCE 文件存在": true,
+    "S7 无 versionIRI 且 import 单版本": true
+  },
+  "sandboxChecksPassed": 7,
+  "sandboxChecksTotal": 7,
+  "status": "SIMULATION_ONLY / NOT_AUTHORITATIVE / SIM_REHEARSAL / NOT_EFFECTIVE"
+}

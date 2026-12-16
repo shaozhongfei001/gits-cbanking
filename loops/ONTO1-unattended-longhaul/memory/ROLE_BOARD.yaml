@@ -1,0 +1,52 @@
+{
+  "schema_version": "2.0",
+  "loop_id": "ONTO1-unattended-longhaul",
+  "updated_at": "2026-12-16T15:26:55+00:00",
+  "updated_by": "independent-qa-agent",
+  "board_status": "IN_PROGRESS",
+  "baton": {
+    "holder": "independent_qa",
+    "packet": "ONTO1-unattended-longhaul",
+    "wave": "W21",
+    "blocked_note": "OWNER_OVERRIDE_20261216 已覆盖 T-8 前置；W3/W4 合同先行链与分层落地、W5 SHACL/夹具/判定表（65/65）、W6 授权投影合同与 S4 处置表（77/77）、W7 回滚预案可重放演练（47/47）已完成；W8~W10 授权扩 scope 与独立智能体判定已收口；W11 由 parallel_allowed 内 adapter-engineer 完成 Jena SHACL 原生验证证据载体（JUnit 5/5、55/55、W11-check exit 0）；W12 合同先行链完成嵌套具名码遮蔽修复（generate/check 各 2 次 exit 0、JUnit 5/5、45/45、12 波全量复跑全绿）；W13 运行时 A-Box 加载/计数/形状验证链完成（JUnit 4/4、ABOX_INDIVIDUAL_COUNT=2、37/37、13 波全量复跑全绿）；W14 独立智能体复核出具 AGENT_ISSUED 报告与判定记录（INDEPENDENT_REVIEW_VERDICT=NOT_EFFECTIVE、目标态未生效），14 波最终全量复跑全绿，Baton 未交接；hard veto 原文 PRESERVED；剩余最终目标项属 HUMAN_GATE / 独立角色或未闭合缺口，均未计为通过；W16~W21 授权后生效侧按 §5 顺序连续完成并收口（授权覆盖/合同先行链/双侧钉值门禁/独立判定/生效登记/边界与上限收口），最终独立复核 FINAL_REVIEW_VERDICT=EFFECTIVITY_REGISTERED_WITHIN_AUTHORIZED_SCOPE_ACTIVATION_DEFERRED，20 波最终全量复跑全绿；F-06 DEFERRED、owner_activated 仍 BLOCKED、生产就绪 NO，hard veto 原文 PRESERVED",
+    "parallel_allowed": [
+      "pilot-l1l4",
+      "pilot-l2",
+      "pilot-l3",
+      "pilot-pipeline",
+      "pilot-rules",
+      "pilot-cq",
+      "pilot-shacl",
+      "contract-steward",
+      "adapter-engineer",
+      "frontend-pilot",
+      "ontology-steward",
+      "evidence-steward",
+      "e2e-owner",
+      "independent-qa-agent"
+    ],
+    "dispatch_record": "docs/dispatch/ONTO1-长程无人值守开发流程提示词-V1.0-CANDIDATE.md"
+  },
+  "roles": {
+    "tech_lead": {
+      "responsibility": "implementation",
+      "status": "in_progress_w7_complete_human_gates_remaining"
+    },
+    "independent_qa": {
+      "responsibility": "gate_review",
+      "status": "unassigned"
+    },
+    "independent_qa_agent": {
+      "responsibility": "gate_review",
+      "status": "active",
+      "identity": "独立智能体会话；OWNER_OVERRIDE_20261216_SCOPE_QA 授权；以自身角色身份出具判定与回执，不冒充人类或委员会",
+      "authorization": "docs/dispatch/ONTO1-一次性授权请求与AI主导本体设计建议-V1.0-CANDIDATE.md §9"
+    },
+    "adapter_engineer": {
+      "responsibility": "implementation",
+      "status": "active_w13",
+      "identity": "parallel_allowed 内实现侧角色；W11 由 independent-qa-agent 判定角色显式切换，Baton holder 仍 independent_qa 未交接",
+      "scope": "adapters/**（W8 点名授权扩 scope）"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+[PASS] W9 PLAN 已落盘  <- W9-PLAN.md
+[PASS] JUnit 合同测试已落  <- /home/szf/dev/gits-cbanking/apps/api/src/test/java/com/gien/gits/api/config/SemanticQueryConfigTest.java
+[PASS] 测试引用待装配配置类  <- SemanticQueryConfigTest.java
+[PASS] 测试覆盖 5 条声明查询  <- SemanticQueryConfigTest.java
+[PASS] 测试含 fail-closed 负例  <- SemanticQueryConfigTest.java
+[FAIL] 生产装配配置类存在  <- /home/szf/dev/gits-cbanking/apps/api/src/main/java/com/gien/gits/api/config/SemanticQueryConfig.java
+[PASS] JUnit TDD 红测留证  <- evidence/W9-ITER-red-junit-*.log
+[PASS] 红测为非零退出（编译/测试失败）  <- W9-ITER-red-junit-20261216T135455Z.log
+[FAIL] JUnit 复跑绿留证  <- evidence/W9-ITER-green-junit-*.log
+[FAIL] W9 make check 证据（exit=0）  <- evidence/W9-check-*.log
+[FAIL] W9 ITER 红测留证（exit=2）  <- evidence/W9-ITER-red-runtime-*.log
+[FAIL] W9 红测先登记 FAILURES.md  <- FAILURES.md
+[PASS] scope 含 modules/semantic-runtime/**  <- LOOP.yaml.scope.include
+[PASS] scope 含 apps/api/**  <- LOOP.yaml.scope.include
+[PASS] scope 含 adapters/**  <- LOOP.yaml.scope.include
+[PASS] 合同注册表未因实现被私改  <- CONTRACT_INDEX.yaml
+[PASS] 归一化制品哈希与 manifest 一致  <- manifest.generated_hashes
+[PASS] qa_actor 仍为空  <- STATE.json.qa_actor
+[PASS] Loop 仍 in_progress 未阻塞  <- STATE.json
+[PASS] 未记 QA_PASS  <- EVIDENCE.json
+[PASS] 人类签名字段仍为空  <- authorization-receipt.signedBy
+[PASS] gate_state.current 本波未提升  <- ontology-split/LOOP.yaml:19
+[PASS] agent_must_not 原文保留  <- ontology-split/LOOP.yaml:70-76
+[PASS] 基线本体哈希未漂移  <- gits-core.owl.ttl
+[PASS] 四条 migration_status 未改  <- CONTRACT_INDEX.yaml
+[PASS] hard veto 第 36 行原文保留  <- 三方评审:36
+[PASS] hard veto 第 62 行原文保留  <- 三方评审:62
+[PASS] hard veto 第 79 行原文保留  <- 三方评审:79
+W9-runtime-chain-test: FAIL (23/28)
+FAILED_CHECKS=生产装配配置类存在; JUnit 复跑绿留证; W9 make check 证据（exit=0）; W9 ITER 红测留证（exit=2）; W9 红测先登记 FAILURES.md
+EXIT_CODE=2

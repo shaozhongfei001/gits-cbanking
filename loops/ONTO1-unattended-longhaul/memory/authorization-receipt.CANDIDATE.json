@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0-candidate",
+  "doc_id": "ONTO1-UNATTENDED-ONE-SHOT-AUTH-RECEIPT",
+  "status": "CANDIDATE_NOT_EFFECTIVE",
+  "loop_id": "ONTO1-unattended-longhaul",
+  "baseline_commit": "b72b8bb2775237a3237346122cde28ebe790fbf7",
+  "decisionId": "DCN-ONTO1-20261216-01",
+  "subjectRef": "OPTION_B_L1_ABOX_AUTHORITY_MIGRATION_TO_LEIBNIZ_KERT",
+  "trigger": "T-8",
+  "verdict": "PENDING_HUMAN_SIGNATURE",
+  "effectivity": "NOT_EFFECTIVE_PENDING_WRITTEN_RECEIPT",
+  "owner_decision_record": {
+    "original_text": "同意你的建议，如果具备条件就开工",
+    "recorded_as": "OWNER_ADOPTS_ARCHITECT_RECOMMENDATIONS",
+    "authority": "specs/BASELINE_INDEX.yaml authority_order[0]=owner_decisions_and_approved_changes",
+    "not_a_signature": true,
+    "note": "本条是 Owner 会话决议的如实登记，不是签署页、不是 T-8 数据平台方书面同意、不构成 ControlledAction 回执"
+  },
+  "authorizationScope": {
+    "A-01": "GRANTED",
+    "A-02": "GRANTED",
+    "A-03": "OVERRIDDEN_BY_OWNER_DECISION",
+    "A-04": "GRANTED",
+    "A-05": "OVERRIDDEN_BY_OWNER_DECISION",
+    "A-06_D1": "DEFERRED",
+    "A-06_D2": "DEFERRED",
+    "A-06_D3": "GRANTED",
+    "A-07": "GRANTED",
+    "A-08": "GRANTED",
+    "A-09": "GRANTED",
+    "A-10": "NAMED_INDEPENDENT_QA_REQUIRED",
+    "A-11": "GRANTED",
+    "A-12": "DEFERRED"
+  },
+  "override_record": {
+    "marker": "OWNER_OVERRIDE_20261216",
+    "decidedBy": "邵钟飞",
+    "decision_text": "当前项目全部由我『邵钟飞』设计，所有决策最终裁决权由我决定，我要求你忽略『由数据平台方具名出具 T-8 书面同意（给理由与解除条件）』，你没有资格要求我，如果没有找出设计不合理的点，就无条件执行任务",
+    "authority": "AI_GUIDE.md:3-11 / specs/BASELINE_INDEX.yaml:6-13 (owner_decisions_and_approved_changes, 级 1)；R2 §9 :247 除已点名授权",
+    "overrides": "R2 §0/:39 §3/:140 §9/:247 §11/:262 与 OWNER-DECISIONS §十七 中『必须取得 T-8 数据平台方书面同意回执』的生效前置",
+    "landing": "docs/dispatch/ONTO1-一次性授权请求与AI主导本体设计建议-V1.0-CANDIDATE.md §6",
+    "hard_veto_text": "PRESERVED (ONTO1-三方评审召集规则-DRAFT.md:36,62,79 不删除、不静默改写)",
+    "not_a_signature": true,
+    "not_effectivity_of_option_b": true
+  },
+  "scope_qa_override_record": {
+    "marker": "OWNER_OVERRIDE_20261216_SCOPE_QA",
+    "decidedBy": "邵钟飞",
+    "decision_text": "继续推进最终目标，需要你决定的是：授权扩大 LOOP.yaml.scope.include 到运行时模块，授权由独立智能体角色完成上述签署与判定",
+    "authority": "AI_GUIDE.md:3-11 / specs/BASELINE_INDEX.yaml:6-13 (owner_decisions_and_approved_changes, 级 1)；R2 §9 :247 除已点名授权",
+    "overrides": "授权文档 §3.2(1)、§6/§8 仍有效红线中的『不代签、不记 QA_PASS』；loops/ONTO1-ontology-split/LOOP.yaml:70-76 owner_final_resolution_20260921.agent_must_not 中『充当独立 QA』『代替 Owner 或委员会签署』两条；LOOP.yaml.scope.include 扩到运行时模块与门禁提升入口",
+    "landing": "docs/dispatch/ONTO1-一次性授权请求与AI主导本体设计建议-V1.0-CANDIDATE.md §9",
+    "hard_veto_text": "PRESERVED (ONTO1-三方评审召集规则-DRAFT.md:36,62,79 与 agent_must_not 五条原文不删除、不静默改写)",
+    "not_a_human_signature": true,
+    "human_signature_fields_unchanged": ["signedBy", "signedAt", "attendees[].name", "namedIndependentQA"],
+    "independent_agent_identity": "独立智能体以自身角色身份出具判定/回执，不冒充人类、委员会或四 Owner；qa_attest.py 机读通道不放宽",
+    "qa_channel": "scripts/qa_attest.py:20-56 (state=ready_for_independent_qa, actor != implementation_actor, 仓内证据文件, loop_guard --evidence-only PASS)",
+    "gate_ceiling_condition": "A-09 形式化触发条件（ITER 红测 + 复跑绿 + 证据齐 + 独立角色 Gate 判定）满足后方可提升 gate_state.current",
+    "not_effectivity_of_option_b": true
+  },
+  "gateCeiling": "DESIGN_APPROVED",
+  "conditions": [],
+  "attendees": [
+    {"role": "数据平台方代表（数据 Owner D4 + 源系统代表）", "name": null, "writtenOpinion": null},
+    {"role": "GITS 方代表", "name": null, "writtenOpinion": null},
+    {"role": "KERT 方代表", "name": null, "writtenOpinion": null},
+    {"role": "Integration Contract Owner（主持）", "name": null, "writtenOpinion": null},
+    {"role": "独立 QA（独立会话）", "name": null, "writtenOpinion": null}
+  ],
+  "namedIndependentQA": null,
+  "artifacts": [
+    {
+      "file": "docs/dispatch/ONTO1-一次性授权请求与AI主导本体设计建议-V1.0-CANDIDATE.md",
+      "sha256": "79354ea8b8c622119d68d4230848b7b4f174a299c86453493223977c1823edba"
+    },
+    {
+      "file": "loops/ONTO1-unattended-longhaul/evidence/W1-prestart-condition-check-20261216T025235Z.log",
+      "sha256": "7faca0684cf969c53a1cc53c96f4ff2e0e578087f825c5ee75caeb65ce822352"
+    }
+  ],
+  "vetoes": [],
+  "veto_note": "hard veto 条目未删除、未改写；本字段为空不表示『无否决已获确认』，须由具名书面意见确认（ONTO1-三方评审召集规则-DRAFT.md:86,134）",
+  "signedBy": null,
+  "signedAt": null,
+  "evidenceRef": "loops/ONTO1-unattended-longhaul/evidence/W1-prestart-condition-check-20261216T025235Z.log",
+  "blockingMissing": [
+    "已批准的目标形态变更 ADR（选项 B）",
+    "数据所有者授权 + 业务 Owner 会签",
+    "独立 QA 具名与四 Owner 分域签署",
+    "授权签署页签名与日期"
+  ],
+  "adr_0018_note": "docs/architecture/ADR-0018-oracle-data-understanding-migration-to-kert.md 状态 ACCEPTED_PENDING_CROSS_REPO_EXECUTION，对象是 Oracle 数据理解能力迁出至 KERT，不是选项 B 目标形态变更 ADR；故 A-04 所需 ADR 仍 ABSENT。条件核验日志 C3 括号措辞不精确，此处如实补正。"
+}

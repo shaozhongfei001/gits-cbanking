@@ -1,0 +1,20 @@
+LOOP=ONTO1-unattended-longhaul
+GATE=W1-ITER-red
+COMMIT=b72b8bb2775237a3237346122cde28ebe790fbf7
+[FAIL] §6 决议登记含 OWNER_OVERRIDE_20261216  <- /home/szf/dev/gits-cbanking/docs/dispatch/ONTO1-一次性授权请求与AI主导本体设计建议-V1.0-CANDIDATE.md
+[FAIL] §6 决议登记含 邵钟飞  <- /home/szf/dev/gits-cbanking/docs/dispatch/ONTO1-一次性授权请求与AI主导本体设计建议-V1.0-CANDIDATE.md
+[PASS] §6 决议登记含 不删除  <- /home/szf/dev/gits-cbanking/docs/dispatch/ONTO1-一次性授权请求与AI主导本体设计建议-V1.0-CANDIDATE.md
+[FAIL] §6 决议登记含 不代签  <- /home/szf/dev/gits-cbanking/docs/dispatch/ONTO1-一次性授权请求与AI主导本体设计建议-V1.0-CANDIDATE.md
+[PASS] §6 决议登记含 不记 `QA_PASS`  <- /home/szf/dev/gits-cbanking/docs/dispatch/ONTO1-一次性授权请求与AI主导本体设计建议-V1.0-CANDIDATE.md
+[FAIL] 回执 A-03 已按 Owner 决议覆盖  <- authorizationScope.A-03
+[FAIL] 回执含 override_record  <- override_record
+[PASS] 回执未伪造签名  <- signedBy
+[FAIL] Loop 已解除阻塞  <- STATE.json.status/blocked
+[PASS] qa_actor 仍为空（不代签独立 QA）  <- STATE.json.qa_actor
+[PASS] hard veto 第 36 行原文保留  <- docs/governance/ONTO1-三方评审召集规则-DRAFT.md:36
+[PASS] hard veto 第 62 行原文保留  <- docs/governance/ONTO1-三方评审召集规则-DRAFT.md:62
+[PASS] hard veto 第 79 行原文保留  <- docs/governance/ONTO1-三方评审召集规则-DRAFT.md:79
+[PASS] 未自造 migration_status 词汇  <- specs/CONTRACT_INDEX.yaml
+W1-override-landing-test: FAIL (8/14)
+FAILED_CHECKS=§6 决议登记含 OWNER_OVERRIDE_20261216; §6 决议登记含 邵钟飞; §6 决议登记含 不代签; 回执 A-03 已按 Owner 决议覆盖; 回执含 override_record; Loop 已解除阻塞
+EXIT_CODE=2

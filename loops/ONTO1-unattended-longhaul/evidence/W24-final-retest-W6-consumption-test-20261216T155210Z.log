@@ -1,0 +1,79 @@
+[PASS] W6 PLAN 已落盘  <- W6-PLAN.md
+[PASS] CTR-ONTO1-PROJECTION-001 已注册  <- CONTRACT_INDEX.yaml
+[PASS] 投影合同 authority_source 指向源  <- authority_source
+[PASS] 投影合同 kind=json_schema  <- kind
+[PASS] 投影合同归一化目标唯一  <- generated
+[PASS] 投影合同复用 CANDIDATE  <- status
+[PASS] 投影合同 explicit_migration  <- compatibility
+[PASS] 投影合同 consumers 非空  <- consumers
+[PASS] 投影合同注记不宣称生效  <- note
+[PASS] 投影合同源存在  <- /home/szf/dev/gits-cbanking/specs/ontology/l1-abox-projection.schema.json
+[PASS] 投影源 $schema=2020-12  <- $schema
+[PASS] 投影源根为 object 且封闭  <- type/additionalProperties
+[PASS] 投影源必填项完整  <- required
+[PASS] projectionOf 锚定权威定义合同  <- projectionOf
+[PASS] GITS 侧只持授权投影  <- hostingRepo.enum
+[PASS] status 仅 CANDIDATE（不造状态词汇）  <- status.enum
+[PASS] knowledgeState 九态复用  <- knowledgeState.enum
+[PASS] contentHash 为 64 位十六进制  <- contentHash
+[PASS] versionIRI 为 uri  <- versionIRI
+[PASS] asOf 为 date-time  <- asOf
+[PASS] 合同源无 NOT_EFFECTIVE 状态值  <- l1-abox-projection.schema.json
+[PASS] 归一化制品存在  <- /home/szf/dev/gits-cbanking/generated/ontology/l1-abox-projection.schema.json
+[PASS] 制品哈希入 manifest  <- manifest.generated_hashes
+[PASS] 投影源哈希入 manifest  <- manifest.source_hashes
+[PASS] 投影合同入 contract-catalog  <- contract-catalog.json
+[PASS] 投影正例夹具存在  <- /home/szf/dev/gits-cbanking/specs/ontology/examples/l1-abox-projection-positive.json
+[PASS] 投影负例夹具存在  <- /home/szf/dev/gits-cbanking/specs/ontology/examples/l1-abox-projection-negative.json
+[PASS] GITS 侧投影实例存在  <- /home/szf/dev/gits-cbanking/specs/ontology/instances/projection-L1-GITS.json
+[PASS] 投影正例 0 校验错误  <- jsonschema positive
+[PASS] 投影实例 0 校验错误  <- jsonschema instance
+[PASS] 投影负例 >0 校验错误（门禁有牙齿）  <- jsonschema negative
+[PASS] 负例自造字段被 additionalProperties 拦  <- negative
+[PASS] 负例越权承载仓被 enum 拦  <- negative
+[PASS] 负例错误锚点被 const 拦  <- negative
+[PASS] 负例伪造钉值被 pattern 拦  <- negative
+[PASS] 正例权威实体与承载仓分列  <- authorityEntity/hostingRepo
+[PASS] 正例 knowledgeState=UNKNOWN（fail-safe）  <- knowledgeState
+[PASS] 正例/实例均为 CANDIDATE  <- status
+[PASS] 实例锚定权威定义  <- projectionOf
+[PASS] S4 消费切换处置表存在  <- /home/szf/dev/gits-cbanking/loops/ONTO1-unattended-longhaul/memory/waves/W6-S4-CONSUMPTION-TABLE.md
+[PASS] 处置表含 EndpointBinding  <- W6-S4-CONSUMPTION-TABLE.md
+[PASS] 处置表含 ConsumerBinding  <- W6-S4-CONSUMPTION-TABLE.md
+[PASS] 处置表含双侧钉值 versionIRI  <- W6-S4-CONSUMPTION-TABLE.md
+[PASS] 处置表含双侧钉值 contentHash  <- W6-S4-CONSUMPTION-TABLE.md
+[PASS] 处置表含回滚预案  <- W6-S4-CONSUMPTION-TABLE.md
+[PASS] 处置表披露 HUMAN_GATE  <- W6-S4-CONSUMPTION-TABLE.md
+[PASS] 处置表声明候选未生效  <- W6-S4-CONSUMPTION-TABLE.md
+[PASS] 处置表披露语义消费缺口  <- W6-S4-CONSUMPTION-TABLE.md
+[PASS] 处置表声明 owner_activated 仍 BLOCKED  <- W6-S4-CONSUMPTION-TABLE.md
+[PASS] 处置表声明不得当通过  <- W6-S4-CONSUMPTION-TABLE.md
+[PASS] 处置表声明 INCONCLUSIVE 口径  <- W6-S4-CONSUMPTION-TABLE.md
+[PASS] 处置表无证据项一律 NOT_EVALUATED  <- W6-S4-CONSUMPTION-TABLE.md
+[PASS] 处置表无 QA_PASS 签署  <- W6-S4-CONSUMPTION-TABLE.md
+[PASS] 处置表不改独立判定  <- W6-S4-CONSUMPTION-TABLE.md
+[PASS] W6 夹具校验器留证  <- evidence/W6-projection-validator-*.log
+[PASS] 夹具校验器 PASS 且 exit=0  <- W6-projection-validator-20261216T134206Z.log
+[PASS] 留证含正例/实例 0 错  <- W6-projection-validator-20261216T134206Z.log
+[PASS] 留证含 NEGATIVE_ERRORS>0  <- W6-projection-validator-20261216T134206Z.log
+[PASS] W6 generate 证据（exit=0）  <- evidence/W6-generate-*.log
+[PASS] W6 check 证据（exit=0）  <- evidence/W6-check-*.log
+[PASS] W6 contract-verify 证据（exit=0）  <- evidence/W6-contract-verify-*.log
+[PASS] W6 ITER 红测留证（exit=2）  <- evidence/W6-ITER-red-consumption-*.log
+[PASS] W6 红测先登记 FAILURES.md  <- FAILURES.md
+[PASS] qa_actor 为空或经授权的独立智能体  <- STATE.json.qa_actor
+[PASS] Loop 状态合法且未阻塞  <- STATE.json
+[PASS] QA_PASS 仅由独立智能体记录  <- EVIDENCE.json
+[PASS] 未伪造签名  <- authorization-receipt.signedBy
+[PASS] gate_state.current 为历史态或 A-09 上限  <- ontology-split/LOOP.yaml:19
+[PASS] 基线本体哈希未漂移  <- gits-core.owl.ttl
+[PASS] 四条 migration_status 为 W17 授权终态  <- CONTRACT_INDEX.yaml
+[PASS] LOOP scope 为历史态或 W8 授权扩展态  <- LOOP.yaml.scope.include
+[PASS] W5 形状合同仍在册  <- CONTRACT_INDEX.yaml
+[PASS] W5 形状源仍在  <- shacl.ttl
+[PASS] W5 判定表仍在  <- W5-ACCEPTANCE-TABLE.md
+[PASS] hard veto 第 36 行原文保留  <- 三方评审:36
+[PASS] hard veto 第 62 行原文保留  <- 三方评审:62
+[PASS] hard veto 第 79 行原文保留  <- 三方评审:79
+W6-consumption-test: PASS (77/77)
+EXIT_CODE=0

@@ -1,0 +1,267 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.gien.gits:gits-kno-api >---------------------
+[INFO] Building gits-kno-api 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.2:enforce (enforce-toolchain) @ gits-kno-api ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ gits-kno-api ---
+[INFO] argLine set to -javaagent:/home/szf/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/szf/dev/gits-cbanking/apps/api/target/jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ gits-kno-api ---
+[INFO] Copying 6 resources from src/main/resources to target/classes
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ gits-kno-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ gits-kno-api ---
+[INFO] Copying 2 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ gits-kno-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ gits-kno-api ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.gien.gits.api.contract.ContractComplianceTest
+[INFO] Running Schema 契约验证
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.973 s -- in Schema 契约验证
+[INFO] Running DMN 契约验证
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.054 s -- in DMN 契约验证
+[INFO] Running OpenAPI 契约验证
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.106 s -- in OpenAPI 契约验证
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.203 s -- in com.gien.gits.api.contract.ContractComplianceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ gits-kno-api ---
+[INFO] Loading execution data file /home/szf/dev/gits-cbanking/apps/api/target/jacoco.exec
+[INFO] Analyzed bundle 'gits-kno-api' with 250 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.719 s
+[INFO] Finished at: 2026-12-16T21:36:00+08:00
+[INFO] ------------------------------------------------------------------------
+[  OK]  CONTRACT_INDEX.yaml exists
+[  OK]  authority_source exists: specs/openapi/gits-kno-api.openapi.json
+[  OK]  authority_source exists: specs/events/domain-events.asyncapi.json
+[  OK]  authority_source exists: specs/semantic/gits-core.linkml.yaml
+[  OK]  authority_source exists: specs/semantic/gits-core.owl.ttl
+[  OK]  authority_source exists: specs/rules/claim-reconciliation.dmn
+[  OK]  authority_source exists: specs/skills/context-assembly.skill.schema.json
+[  OK]  authority_source exists: specs/actions/controlled-action.schema.json
+[  OK]  authority_source exists: specs/data/source-contract.schema.json
+[  OK]  authority_source exists: specs/data/src-edwcrm-cust-base.v0.1.json
+[  OK]  authority_source exists: specs/evidence/evidence-bundle.schema.json
+[  OK]  authority_source exists: specs/evaluation/run-manifest.schema.json
+[  OK]  authority_source exists: specs/data/customer-source-mapping.r2rml.ttl
+[  OK]  authority_source exists: specs/data/src-oracle-metric-ontology.v0.1.json
+[  OK]  authority_source exists: specs/data/oracle-seed-claims.v0.1.json
+[  OK]  authority_source exists: specs/openapi/gits-kno-api.openapi.json
+[  OK]  authority_source exists: specs/openapi/gits-kno-api.openapi.json
+[  OK]  authority_source exists: specs/openapi/gits-kno-api.openapi.json
+[  OK]  authority_source exists: specs/openapi/gits-kno-api.openapi.json
+[  OK]  authority_source exists: specs/knowledge-architecture/schemas/knowledge-map.schema.json
+[  OK]  authority_source exists: specs/knowledge-architecture/schemas/asset-manifest.schema.json
+[  OK]  authority_source exists: specs/knowledge-architecture/schemas/activation-contract.schema.json
+[  OK]  authority_source exists: specs/knowledge-architecture/schemas/route-policy.schema.json
+[  OK]  authority_source exists: specs/knowledge-architecture/schemas/activation-plan.schema.json
+[  OK]  authority_source exists: specs/knowledge-architecture/schemas/skill-descriptor.schema.json
+[  OK]  authority_source exists: specs/knowledge-architecture/schemas/knowledge-element.schema.json
+[  OK]  authority_source exists: specs/openapi/product-recommendation.openapi.json
+[  OK]  authority_source exists: specs/product-recommendation/product-recommendation-run.schema.json
+[  OK]  authority_source exists: specs/product-recommendation/eligibility-result.schema.json
+[  OK]  authority_source exists: specs/product-recommendation/product-fit-result.schema.json
+[  OK]  authority_source exists: specs/product-recommendation/portfolio-candidate.schema.json
+[  OK]  authority_source exists: specs/product-recommendation/recommendation-result.schema.json
+[  OK]  authority_source exists: specs/product-recommendation/recommendation-human-decision.schema.json
+[  OK]  authority_source exists: specs/product-knowledge/product-taxonomy.yaml
+[  OK]  authority_source exists: specs/product-knowledge/evidence-ref.schema.json
+[  OK]  authority_source exists: specs/product-knowledge/evidence-span.schema.json
+[  OK]  authority_source exists: specs/product-knowledge/field-assertion.schema.json
+[  OK]  authority_source exists: specs/product-knowledge/conflict-case.schema.json
+[  OK]  authority_source exists: specs/product-knowledge/product-knowledge-release.schema.json
+[  OK]  authority_source exists: specs/product-knowledge/product-knowledge-changed.schema.json
+[  OK]  authority_source exists: specs/product-knowledge/interpretation-api.openapi.json
+[  OK]  authority_source exists: specs/product-knowledge/field-policy.schema.json
+[  OK]  authority_source exists: specs/gk-ke/v1/schemas/SemanticPackage.schema.json
+[  OK]  authority_source exists: specs/gk-ke/v1/schemas/AssetVersion.schema.json
+[  OK]  authority_source exists: specs/gk-ke/v1/schemas/KnowledgeMap.schema.json
+[  OK]  authority_source exists: specs/gk-ke/v1/schemas/Assertion.schema.json
+[  OK]  authority_source exists: specs/gk-ke/v1/schemas/ReviewDecision.schema.json
+[  OK]  authority_source exists: specs/gk-ke/v1/schemas/ReleaseManifest.schema.json
+[  OK]  authority_source exists: specs/gk-ke/v1/schemas/MetricDefinition.schema.json
+[  OK]  authority_source exists: specs/gk-ke/v1/schemas/SemanticRequest.schema.json
+[  OK]  authority_source exists: specs/gk-ke/v1/schemas/SemanticResult.schema.json
+[  OK]  authority_source exists: specs/gk-ke/v1/schemas/GraphRequest.schema.json
+[  OK]  authority_source exists: specs/gk-ke/v1/schemas/GraphResponse.schema.json
+[  OK]  authority_source exists: specs/gk-ke/v1/schemas/ActivationPlan.schema.json
+[  OK]  authority_source exists: specs/gk-ke/v1/schemas/EvidenceBundle.schema.json
+[  OK]  authority_source exists: specs/gk-ke/v1/schemas/ControlledAction.schema.json
+[  OK]  authority_source exists: specs/gk-ke/v1/schemas/MetricDefinition.full.schema.json
+[  OK]  authority_source exists: specs/gk-ke/v1/schemas/SourceVersion.schema.json
+[  OK]  authority_source exists: specs/gk-ke/v1/schemas/Capability.schema.json
+[  OK]  authority_source exists: specs/gk-ke/v1/schemas/QueryDefinition.schema.json
+[  OK]  authority_source exists: specs/gk-ke/v1/schemas/Release.schema.json
+[  OK]  authority_source exists: specs/gk-ke/v1/schemas/LegacyRagHit.schema.json
+[  OK]  authority_source exists: specs/openapi/gk-ke-v1.openapi.json
+[  OK]  authority_source exists: specs/product-center/product-center-api.openapi.json
+[  OK]  authority_source exists: specs/product-center/product-center-domain.schema.json
+[  OK]  authority_source exists: specs/ontology/l1-abox-authority.schema.json
+[  OK]  authority_source exists: specs/ontology/layer-publication.schema.json
+[  OK]  authority_source exists: specs/semantic/task-type-scheme.ttl
+[  OK]  authority_source exists: specs/ontology/shapes/l1-abox-authority.shacl.ttl
+[  OK]  generated artifact exists: generated/openapi/gits-kno-api.normalized.json
+[  OK]  generated artifact exists: generated/events/domain-events.normalized.json
+[  OK]  generated artifact exists: generated/semantic/gits-core.schema.json
+[  OK]  generated artifact exists: generated/semantic/gits-core.shacl.ttl
+[  OK]  generated artifact exists: generated/rules/claim-reconciliation.normalized.dmn
+[  OK]  generated artifact exists: generated/skills/context-assembly.skill.schema.json
+[  OK]  generated artifact exists: generated/actions/controlled-action.schema.json
+[  OK]  generated artifact exists: generated/data/source-contract.schema.json
+[  OK]  generated artifact exists: generated/data/src-edwcrm-cust-base.v0.1.json
+[  OK]  generated artifact exists: generated/evidence/evidence-bundle.schema.json
+[  OK]  generated artifact exists: generated/evaluation/run-manifest.schema.json
+[  OK]  generated artifact exists: generated/data/src-oracle-metric-ontology.v0.1.json
+[  OK]  generated artifact exists: generated/data/oracle-seed-claims.v0.1.json
+[  OK]  generated artifact exists: generated/openapi/gits-kno-api.normalized.json
+[  OK]  generated artifact exists: generated/openapi/gits-kno-api.normalized.json
+[  OK]  generated artifact exists: generated/openapi/gits-kno-api.normalized.json
+[  OK]  generated artifact exists: generated/openapi/gits-kno-api.normalized.json
+[  OK]  generated artifact exists: generated/knowledge-architecture/knowledge-map.schema.json
+[  OK]  generated artifact exists: generated/knowledge-architecture/asset-manifest.schema.json
+[  OK]  generated artifact exists: generated/knowledge-architecture/activation-contract.schema.json
+[  OK]  generated artifact exists: generated/knowledge-architecture/route-policy.schema.json
+[  OK]  generated artifact exists: generated/knowledge-architecture/activation-plan.schema.json
+[  OK]  generated artifact exists: generated/knowledge-architecture/skill-descriptor.schema.json
+[  OK]  generated artifact exists: generated/knowledge-architecture/knowledge-element.schema.json
+[  OK]  generated artifact exists: generated/openapi/product-recommendation.normalized.json
+[  OK]  generated artifact exists: generated/product-recommendation/product-recommendation-run.schema.json
+[  OK]  generated artifact exists: generated/product-recommendation/eligibility-result.schema.json
+[  OK]  generated artifact exists: generated/product-recommendation/product-fit-result.schema.json
+[  OK]  generated artifact exists: generated/product-recommendation/portfolio-candidate.schema.json
+[  OK]  generated artifact exists: generated/product-recommendation/recommendation-result.schema.json
+[  OK]  generated artifact exists: generated/product-recommendation/recommendation-human-decision.schema.json
+[  OK]  generated artifact exists: generated/product-knowledge/product-taxonomy.normalized.json
+[  OK]  generated artifact exists: generated/product-knowledge/evidence-ref.schema.json
+[  OK]  generated artifact exists: generated/product-knowledge/evidence-span.schema.json
+[  OK]  generated artifact exists: generated/product-knowledge/field-assertion.schema.json
+[  OK]  generated artifact exists: generated/product-knowledge/conflict-case.schema.json
+[  OK]  generated artifact exists: generated/product-knowledge/product-knowledge-release.schema.json
+[  OK]  generated artifact exists: generated/product-knowledge/product-knowledge-changed.schema.json
+[  OK]  generated artifact exists: generated/product-knowledge/interpretation-api.normalized.json
+[  OK]  generated artifact exists: generated/product-knowledge/field-policy.schema.json
+[  OK]  generated artifact exists: generated/gk-ke/v1/SemanticPackage.schema.json
+[  OK]  generated artifact exists: generated/gk-ke/v1/AssetVersion.schema.json
+[  OK]  generated artifact exists: generated/gk-ke/v1/KnowledgeMap.schema.json
+[  OK]  generated artifact exists: generated/gk-ke/v1/Assertion.schema.json
+[  OK]  generated artifact exists: generated/gk-ke/v1/ReviewDecision.schema.json
+[  OK]  generated artifact exists: generated/gk-ke/v1/ReleaseManifest.schema.json
+[  OK]  generated artifact exists: generated/gk-ke/v1/MetricDefinition.schema.json
+[  OK]  generated artifact exists: generated/gk-ke/v1/SemanticRequest.schema.json
+[  OK]  generated artifact exists: generated/gk-ke/v1/SemanticResult.schema.json
+[  OK]  generated artifact exists: generated/gk-ke/v1/GraphRequest.schema.json
+[  OK]  generated artifact exists: generated/gk-ke/v1/GraphResponse.schema.json
+[  OK]  generated artifact exists: generated/gk-ke/v1/ActivationPlan.schema.json
+[  OK]  generated artifact exists: generated/gk-ke/v1/EvidenceBundle.schema.json
+[  OK]  generated artifact exists: generated/gk-ke/v1/ControlledAction.schema.json
+[  OK]  generated artifact exists: generated/gk-ke/v1/MetricDefinition.full.schema.json
+[  OK]  generated artifact exists: generated/gk-ke/v1/SourceVersion.schema.json
+[  OK]  generated artifact exists: generated/gk-ke/v1/Capability.schema.json
+[  OK]  generated artifact exists: generated/gk-ke/v1/QueryDefinition.schema.json
+[  OK]  generated artifact exists: generated/gk-ke/v1/Release.schema.json
+[  OK]  generated artifact exists: generated/gk-ke/v1/LegacyRagHit.schema.json
+[  OK]  generated artifact exists: generated/openapi/gk-ke-v1.normalized.json
+[  OK]  generated artifact exists: generated/openapi/product-center.normalized.json
+[  OK]  generated artifact exists: generated/product-center/product-center-domain.schema.json
+[  OK]  generated artifact exists: generated/ontology/l1-abox-authority.schema.json
+[  OK]  generated artifact exists: generated/ontology/layer-publication.schema.json
+[  OK]  Valid JSON: specs/openapi/gits-kno-api.openapi.json
+[  OK]  Valid JSON: specs/events/domain-events.asyncapi.json
+[  OK]  Valid YAML: specs/semantic/gits-core.linkml.yaml
+[  OK]  Non-empty Turtle: specs/semantic/gits-core.owl.ttl
+[INFO]  xmllint not available, skipping XML validation: specs/rules/claim-reconciliation.dmn
+[  OK]  Valid JSON: specs/skills/context-assembly.skill.schema.json
+[  OK]  Valid JSON: specs/actions/controlled-action.schema.json
+[  OK]  Valid JSON: specs/data/source-contract.schema.json
+[  OK]  Valid JSON: specs/data/src-edwcrm-cust-base.v0.1.json
+[  OK]  Valid JSON: specs/evidence/evidence-bundle.schema.json
+[  OK]  Valid JSON: specs/evaluation/run-manifest.schema.json
+[  OK]  Non-empty Turtle: specs/data/customer-source-mapping.r2rml.ttl
+[  OK]  Valid JSON: specs/data/src-oracle-metric-ontology.v0.1.json
+[  OK]  Valid JSON: specs/data/oracle-seed-claims.v0.1.json
+[  OK]  Valid JSON: specs/openapi/gits-kno-api.openapi.json
+[  OK]  Valid JSON: specs/openapi/gits-kno-api.openapi.json
+[  OK]  Valid JSON: specs/openapi/gits-kno-api.openapi.json
+[  OK]  Valid JSON: specs/openapi/gits-kno-api.openapi.json
+[  OK]  Valid JSON: specs/knowledge-architecture/schemas/knowledge-map.schema.json
+[  OK]  Valid JSON: specs/knowledge-architecture/schemas/asset-manifest.schema.json
+[  OK]  Valid JSON: specs/knowledge-architecture/schemas/activation-contract.schema.json
+[  OK]  Valid JSON: specs/knowledge-architecture/schemas/route-policy.schema.json
+[  OK]  Valid JSON: specs/knowledge-architecture/schemas/activation-plan.schema.json
+[  OK]  Valid JSON: specs/knowledge-architecture/schemas/skill-descriptor.schema.json
+[  OK]  Valid JSON: specs/knowledge-architecture/schemas/knowledge-element.schema.json
+[  OK]  Valid JSON: specs/openapi/product-recommendation.openapi.json
+[  OK]  Valid JSON: specs/product-recommendation/product-recommendation-run.schema.json
+[  OK]  Valid JSON: specs/product-recommendation/eligibility-result.schema.json
+[  OK]  Valid JSON: specs/product-recommendation/product-fit-result.schema.json
+[  OK]  Valid JSON: specs/product-recommendation/portfolio-candidate.schema.json
+[  OK]  Valid JSON: specs/product-recommendation/recommendation-result.schema.json
+[  OK]  Valid JSON: specs/product-recommendation/recommendation-human-decision.schema.json
+[  OK]  Valid YAML: specs/product-knowledge/product-taxonomy.yaml
+[  OK]  Valid JSON: specs/product-knowledge/evidence-ref.schema.json
+[  OK]  Valid JSON: specs/product-knowledge/evidence-span.schema.json
+[  OK]  Valid JSON: specs/product-knowledge/field-assertion.schema.json
+[  OK]  Valid JSON: specs/product-knowledge/conflict-case.schema.json
+[  OK]  Valid JSON: specs/product-knowledge/product-knowledge-release.schema.json
+[  OK]  Valid JSON: specs/product-knowledge/product-knowledge-changed.schema.json
+[  OK]  Valid JSON: specs/product-knowledge/interpretation-api.openapi.json
+[  OK]  Valid JSON: specs/product-knowledge/field-policy.schema.json
+[  OK]  Valid JSON: specs/gk-ke/v1/schemas/SemanticPackage.schema.json
+[  OK]  Valid JSON: specs/gk-ke/v1/schemas/AssetVersion.schema.json
+[  OK]  Valid JSON: specs/gk-ke/v1/schemas/KnowledgeMap.schema.json
+[  OK]  Valid JSON: specs/gk-ke/v1/schemas/Assertion.schema.json
+[  OK]  Valid JSON: specs/gk-ke/v1/schemas/ReviewDecision.schema.json
+[  OK]  Valid JSON: specs/gk-ke/v1/schemas/ReleaseManifest.schema.json
+[  OK]  Valid JSON: specs/gk-ke/v1/schemas/MetricDefinition.schema.json
+[  OK]  Valid JSON: specs/gk-ke/v1/schemas/SemanticRequest.schema.json
+[  OK]  Valid JSON: specs/gk-ke/v1/schemas/SemanticResult.schema.json
+[  OK]  Valid JSON: specs/gk-ke/v1/schemas/GraphRequest.schema.json
+[  OK]  Valid JSON: specs/gk-ke/v1/schemas/GraphResponse.schema.json
+[  OK]  Valid JSON: specs/gk-ke/v1/schemas/ActivationPlan.schema.json
+[  OK]  Valid JSON: specs/gk-ke/v1/schemas/EvidenceBundle.schema.json
+[  OK]  Valid JSON: specs/gk-ke/v1/schemas/ControlledAction.schema.json
+[  OK]  Valid JSON: specs/gk-ke/v1/schemas/MetricDefinition.full.schema.json
+[  OK]  Valid JSON: specs/gk-ke/v1/schemas/SourceVersion.schema.json
+[  OK]  Valid JSON: specs/gk-ke/v1/schemas/Capability.schema.json
+[  OK]  Valid JSON: specs/gk-ke/v1/schemas/QueryDefinition.schema.json
+[  OK]  Valid JSON: specs/gk-ke/v1/schemas/Release.schema.json
+[  OK]  Valid JSON: specs/gk-ke/v1/schemas/LegacyRagHit.schema.json
+[  OK]  Valid JSON: specs/openapi/gk-ke-v1.openapi.json
+[  OK]  Valid JSON: specs/product-center/product-center-api.openapi.json
+[  OK]  Valid JSON: specs/product-center/product-center-domain.schema.json
+[  OK]  Valid JSON: specs/ontology/l1-abox-authority.schema.json
+[  OK]  Valid JSON: specs/ontology/layer-publication.schema.json
+[  OK]  Non-empty Turtle: specs/semantic/task-type-scheme.ttl
+[  OK]  Non-empty Turtle: specs/ontology/shapes/l1-abox-authority.shacl.ttl
+
+═══════════════════════════════════════
+Contract Verification Summary
+  Files checked: 133
+  Missing files: 0
+═══════════════════════════════════════
+Result: PASS
+contract-verify: PASS
+EXIT_CODE=0

@@ -1,0 +1,14 @@
+{
+  "conditions": {
+    "access_control": false,
+    "independent_owner": false,
+    "independent_repo": false,
+    "independent_version_line": false,
+    "publish_pipeline": false
+  },
+  "note": "沙箱副本不构成独立版本线；五条件未执行核验，不得记 1/5",
+  "satisfied": 0,
+  "status": "SIMULATION_ONLY / NOT_AUTHORITATIVE / SIM_REHEARSAL / NOT_EFFECTIVE",
+  "total": 5,
+  "verdict": "NOT_EVALUATED"
+}

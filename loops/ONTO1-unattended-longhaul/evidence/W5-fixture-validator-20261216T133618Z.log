@@ -1,0 +1,8 @@
+SCHEMA=generated/ontology/l1-abox-authority.schema.json
+POSITIVE_ERRORS=0
+NEGATIVE_ERRORS=3
+NEGATIVE_VIOLATION=[] :: Additional properties are not allowed ('migration_status' was unexpected)
+NEGATIVE_VIOLATION=['evidenceRef', 'authorityLevel'] :: 'PUBLIC_PLUS' is not one of ['PUBLIC', 'INTERNAL', 'SENSITIVE', 'RESTRICTED']
+NEGATIVE_VIOLATION=['sourceIdentifier'] :: 'authorizationBasis' is a required property
+W5-fixture-validator: PASS (正例须 0 错、负例须 >0 错)
+EXIT_CODE=0

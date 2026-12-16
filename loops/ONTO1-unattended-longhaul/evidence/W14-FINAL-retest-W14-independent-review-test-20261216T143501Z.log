@@ -1,0 +1,30 @@
+[PASS] W14 PLAN 已落盘  <- W14-PLAN.md
+[FAIL] 独立复核报告已落  <- loops/ONTO1-unattended-longhaul/evidence/W14-INDEPENDENT-REVIEW-REPORT.md
+[FAIL] 独立判定记录已落  <- loops/ONTO1-unattended-longhaul/memory/waves/W14-INDEPENDENT-DECISION.md
+[FAIL] 独立复核命令证据（exit=0）  <- evidence/W14-review-*.log
+[FAIL] 复核证据含 make check 结果  <- W14-review-20261216T143501Z.log
+[PASS] 复核证据含 14 波全量复跑  <- W14-review-20261216T143501Z.log
+[PASS] W14 ITER 红测留证（exit=2）  <- evidence/W14-ITER-red-independent-*.log
+[PASS] W14 红测先登记 FAILURES.md  <- FAILURES.md
+[FAIL] W14 波次复跑留证存在  <- evidence/W14-ITER-green-independent-*.log
+[PASS] qa_attest.py 机读通道未放宽  <- scripts/qa_attest.py
+[PASS] EVIDENCE.json.independent_qa 未被改写  <- EVIDENCE.json
+[PASS] STATE 仍为 qa_pass 且未阻塞  <- STATE.json
+[PASS] gate_state.current 未再提升（A-09 上限）  <- ontology-split/LOOP.yaml:19
+[PASS] agent_must_not 原文保留  <- ontology-split/LOOP.yaml:70-76
+[PASS] owner_activated 仍 BLOCKED  <- ontology-split/LOOP.yaml:53-60
+[PASS] wave_0 仍 BLOCKED  <- ontology-split/LOOP.yaml:53-60
+[PASS] 人类签名字段仍为空  <- authorization-receipt.CANDIDATE.json
+[PASS] 五个 ONTO1 合同在册  <- CONTRACT_INDEX.yaml
+[PASS] 四条 migration_status 未改  <- CONTRACT_INDEX.yaml
+[PASS] 权威形状源哈希未变  <- l1-abox-authority.shacl.ttl
+[PASS] 形状哈希仍与 manifest 一致  <- generated/manifest.json
+[PASS] scope 仍含授权白名单  <- LOOP.yaml.scope.include
+[PASS] 基线本体哈希未漂移  <- gits-core.owl.ttl
+[PASS] 独立判定载体未被实现侧改写  <- evidence/gk-ke-semantic-consumption/observations.json
+[PASS] hard veto 第 36 行原文保留  <- 三方评审:36
+[PASS] hard veto 第 62 行原文保留  <- 三方评审:62
+[PASS] hard veto 第 79 行原文保留  <- 三方评审:79
+W14-independent-review-test: FAIL (22/27)
+FAILED_CHECKS=独立复核报告已落; 独立判定记录已落; 独立复核命令证据（exit=0）; 复核证据含 make check 结果; W14 波次复跑留证存在
+EXIT_CODE=2

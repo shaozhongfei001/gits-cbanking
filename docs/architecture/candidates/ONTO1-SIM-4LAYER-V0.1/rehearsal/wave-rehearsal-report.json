@@ -1,0 +1,109 @@
+{
+  "authoritativeFilesUntouched": true,
+  "authoritativeHashesAfter": {
+    "baseline_owl": "705578d6324abd0c1bd2bd670e6f3c0ffd8e04c358d0134246c89a3acfc38d00",
+    "contract_index": "ef069a45eb70cbe5b2964c37f808f61d2e9cadaeb145fc06fa946e5691eebc4e",
+    "generated_manifest": "5f8a50de8fad514ef114f4f5d918737104a9b28bbc4f3c46246d9331274228c5",
+    "java_assembly": "2ace5f991fe95babd948339968495e6c5b33afcdcd8e93944cecbf65a31472c9",
+    "kert_pin": "653f3ac8050f66e45c73b95d818442c3d528e004c18f27c25b5fc97cbddc744e",
+    "loop_yaml": "b36579845d42768fedeb993f28dfa8eb81295e892360471b9865f31581faaf6b",
+    "signed_page": "df2933d1e183b9d50e98d784ab7f1c342a589b7e558f5202780f71601eb826c8"
+  },
+  "authoritativeHashesBefore": {
+    "baseline_owl": "705578d6324abd0c1bd2bd670e6f3c0ffd8e04c358d0134246c89a3acfc38d00",
+    "contract_index": "ef069a45eb70cbe5b2964c37f808f61d2e9cadaeb145fc06fa946e5691eebc4e",
+    "generated_manifest": "5f8a50de8fad514ef114f4f5d918737104a9b28bbc4f3c46246d9331274228c5",
+    "java_assembly": "2ace5f991fe95babd948339968495e6c5b33afcdcd8e93944cecbf65a31472c9",
+    "kert_pin": "653f3ac8050f66e45c73b95d818442c3d528e004c18f27c25b5fc97cbddc744e",
+    "loop_yaml": "b36579845d42768fedeb993f28dfa8eb81295e892360471b9865f31581faaf6b",
+    "signed_page": "df2933d1e183b9d50e98d784ab7f1c342a589b7e558f5202780f71601eb826c8"
+  },
+  "authoritativeLanding": 0,
+  "executionPlan": "docs/dispatch/ONTO-SPLIT-本体四层落地执行计划-V2.0.md",
+  "gateStateUnchanged": "RETURN_TO_HLD / Wave 0~3 + owner_activated BLOCKED",
+  "idealDesign": "docs/architecture/ONTOLOGY-SPLIT-DESIGN-V2.0-REVIEW.md",
+  "indexFreshness": "INDEX_ABSENT",
+  "scenarioAsOf": "2026-12-11",
+  "status": "SIMULATION_ONLY / NOT_AUTHORITATIVE / SIM_REHEARSAL / NOT_EFFECTIVE",
+  "technicalShapesDelivered": [
+    "wave0",
+    "wave1",
+    "wave2",
+    "wave3",
+    "wave4",
+    "wave5",
+    "g6"
+  ],
+  "waves": {
+    "g6": {
+      "blockedBy": "独立 QA + 全部 Owner 决议 + 分域激活签署",
+      "status": "BLOCKED",
+      "technicalShapeDelivered": true,
+      "transitions": {
+        "IMPLEMENTED": false,
+        "OWNER_ACTIVATED": false,
+        "QA_PASS": false
+      },
+      "verdict": "NOT_ATTAINED"
+    },
+    "wave0": {
+      "blockedBy": "A11 有效签署页 14 未回收；V1~V9 未判定",
+      "status": "BLOCKED",
+      "technicalShapeDelivered": true,
+      "wave0Checklist": "baseline-v2.sim.json"
+    },
+    "wave1": {
+      "activeFiveConditions": "0/5（未执行）",
+      "blockedBy": "Wave 0 未通过；A-1/A-2 未正式任命",
+      "status": "BLOCKED",
+      "technicalShapeDelivered": true
+    },
+    "wave2": {
+      "blockedBy": "D3 双 Owner 联签（真实根域）+ Wave 1 + 合同审批；specs/ 未改",
+      "checks": {
+        "equivalentClassForbidden": true,
+        "iriCollisions": 0,
+        "mappingCoverage": "32/32",
+        "owlClasses": 39,
+        "scenarioShapes": 3
+      },
+      "status": "BLOCKED",
+      "technicalShapeDelivered": true
+    },
+    "wave3": {
+      "blockedBy": "Wave 2 + D4 会签 + C-2 映射关闭",
+      "executed": false,
+      "planHash": "f0ba514369d5d243399471d07b38edc98e1dc071fb5e5ccdfce49d804432ed02",
+      "status": "BLOCKED",
+      "technicalShapeDelivered": true
+    },
+    "wave4": {
+      "blockedBy": "Wave 3；冻结 R1~R9 与 08 号 CQ4/5/6 未执行；无正式根域、CQ1~CQ3 无权威实例",
+      "frozenCQ": {
+        "CQ4_版本可重放": "NOT_EVALUATED",
+        "CQ5_能力可见与可执行": "NOT_EVALUATED",
+        "CQ6_动作与回执": "NOT_EVALUATED"
+      },
+      "frozenRules": "NOT_EVALUATED (0/9 未执行)",
+      "mutationCaught": true,
+      "negativeFixture": 0,
+      "sandboxChecks": "7/7",
+      "sandboxProbes": {
+        "P1_客户主体来源计数": "NOT_EVALUATED",
+        "P2_集团成员计数": "NOT_EVALUATED",
+        "P3_产品关系计数": "NOT_EVALUATED",
+        "P4_知识卡指向产品身份": "SANDBOX_PROBE_MEASURED",
+        "P5_受控词表概念数": "SANDBOX_PROBE_MEASURED",
+        "P6_import_closure 数量": "SANDBOX_PROBE_MEASURED"
+      },
+      "status": "BLOCKED",
+      "technicalShapeDelivered": true
+    },
+    "wave5": {
+      "blockedBy": "Wave 4 + 五条件签署",
+      "status": "BLOCKED",
+      "technicalShapeDelivered": true,
+      "verdict": "NOT_MET"
+    }
+  }
+}

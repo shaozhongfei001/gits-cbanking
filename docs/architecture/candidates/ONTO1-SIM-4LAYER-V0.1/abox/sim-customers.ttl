@@ -1,0 +1,32 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix simcard: <https://onto1.sim.invalid/abox/kcard/> .
+@prefix simcust: <https://onto1.sim.invalid/abox/customer/> .
+@prefix simfield: <https://onto1.sim.invalid/fields/> .
+@prefix siml1: <https://onto1.sim.invalid/l1#> .
+@prefix siml2: <https://onto1.sim.invalid/l2#> .
+@prefix siml3: <https://onto1.sim.invalid/l3#> .
+@prefix siml4: <https://onto1.sim.invalid/l4#> .
+@prefix simprod: <https://onto1.sim.invalid/abox/product/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# SIM candidate ontology. SIMULATION_ONLY / NOT_AUTHORITATIVE / SIM_DESIGN_ONLY / NOT_EFFECTIVE
+# IRI policy: PENDING:{NS-L1}#X — no authoritative root domain, no versionIRI pin.
+
+
+# SIM A-Box 载体：SIM-CUSTOMER-MASTER（3 条客户主档，源自 V018 seed）
+# legal_entity / group_relationship 零种子行 ⇒ 无 EnterpriseGroup / GroupMembership 个体；group_flag 布尔不构成实例。
+
+simcust:CUST-CORP-0001 a siml1:CustomerRole ;
+  rdfs:label "华东精工装备集团有限公司"@zh ;
+  simfield:simCarrier "SIM-CUSTOMER-MASTER" .
+
+simcust:CUST-CORP-0002 a siml1:CustomerRole ;
+  rdfs:label "深圳创新科技有限公司"@zh ;
+  simfield:simCarrier "SIM-CUSTOMER-MASTER" .
+
+simcust:CUST-CORP-0003 a siml1:CustomerRole ;
+  rdfs:label "北京绿源环保集团"@zh ;
+  simfield:simCarrier "SIM-CUSTOMER-MASTER" .

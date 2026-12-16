@@ -1,0 +1,67 @@
+[PASS] W5 PLAN 已落盘  <- W5-PLAN.md
+[PASS] CTR-ONTO1-SHACL-001 已注册  <- CONTRACT_INDEX.yaml
+[PASS] SHACL 权威源指向形状源  <- authority_source
+[PASS] SHACL 合同 kind=turtle  <- kind
+[PASS] SHACL 合同 generated=[]  <- generated
+[PASS] SHACL 合同复用 CANDIDATE  <- status
+[PASS] SHACL 合同 explicit_migration  <- compatibility
+[PASS] SHACL 合同 consumers 非空  <- consumers
+[PASS] SHACL 形状源存在  <- /home/szf/dev/gits-cbanking/specs/ontology/shapes/l1-abox-authority.shacl.ttl
+[PASS] 形状前缀声明齐（sh/gits/xsd）  <- shacl.ttl @prefix
+[PASS] 形状含 NodeShape  <- shacl.ttl
+[PASS] 形状含 targetClass  <- shacl.ttl
+[PASS] 形状含 minCount  <- shacl.ttl
+[PASS] 形状含 disjoint（权威实体≠承载仓）  <- shacl.ttl
+[PASS] 形状含具名 message  <- shacl.ttl
+[PASS] 形状含枚举约束 sh:in  <- shacl.ttl
+[PASS] 形状枚举限定 CANDIDATE  <- shacl.ttl sh:in
+[PASS] 形状无 PENDING 占位  <- shacl.ttl
+[PASS] Turtle 终止句点  <- shacl.ttl
+[PASS] SHACL 形状 Turtle 可解析  <- rdflib.Graph.parse
+[PASS] NodeShape 三元组非空转  <- rdflib rdf:type sh:NodeShape
+[PASS] 正例夹具存在  <- /home/szf/dev/gits-cbanking/specs/ontology/examples/l1-abox-positive.json
+[PASS] 负例夹具存在  <- /home/szf/dev/gits-cbanking/specs/ontology/examples/l1-abox-negative.json
+[PASS] 正例 0 校验错误  <- jsonschema positive
+[PASS] 负例 >0 校验错误（门禁有牙齿）  <- jsonschema negative
+[PASS] 负例自造字段被 additionalProperties 拦  <- negative
+[PASS] 负例六必填缺一被 required 拦  <- negative
+[PASS] 负例权威级别越界被 enum 拦  <- negative
+[PASS] 负例含权威/承载仓混同（sh:disjoint 目标）  <- authorityEntity/hostingRepo
+[PASS] 正例权威实体与承载仓分列  <- authorityEntity/hostingRepo
+[PASS] 正例 status=CANDIDATE  <- status
+[PASS] 正例 knowledgeState=UNKNOWN（fail-safe）  <- knowledgeState
+[PASS] 负例不引入新状态词汇  <- status
+[PASS] 夹具校验器留证  <- evidence/W5-fixture-validator-*.log
+[PASS] 夹具校验器 PASS 且 exit=0  <- W5-fixture-validator-20261216T133618Z.log
+[PASS] 留证含 POSITIVE_ERRORS=0  <- W5-fixture-validator-20261216T133618Z.log
+[PASS] 留证含 NEGATIVE_ERRORS>0  <- W5-fixture-validator-20261216T133618Z.log
+[PASS] W5 验收判定表存在  <- /home/szf/dev/gits-cbanking/loops/ONTO1-unattended-longhaul/memory/waves/W5-ACCEPTANCE-TABLE.md
+[PASS] CQ1~CQ6 逐项列出  <- ACCEPTANCE-TABLE
+[PASS] R1~R9 逐项列出  <- ACCEPTANCE-TABLE
+[PASS] CQ/R 判定一律 NOT_EVALUATED  <- ACCEPTANCE-TABLE
+[PASS] 判定表无 QA_PASS 签署  <- ACCEPTANCE-TABLE
+[PASS] 声明 NOT_EVALUATED 不得当通过  <- ACCEPTANCE-TABLE
+[PASS] 声明 INCONCLUSIVE ≠ 通过  <- ACCEPTANCE-TABLE
+[PASS] 披露 semantic-consumption 就绪缺口  <- ACCEPTANCE-TABLE
+[PASS] 披露 gate-injection-tests 无法判定  <- ACCEPTANCE-TABLE
+[PASS] Jena ShaclValidator 缺依赖声明 NOT_EVALUATED  <- ACCEPTANCE-TABLE
+[PASS] W5 generate 证据（exit=0）  <- evidence/W5-generate-*.log
+[PASS] W5 check 证据（exit=0）  <- evidence/W5-check-*.log
+[PASS] W5 contract-verify 证据（exit=0）  <- evidence/W5-contract-verify-*.log
+[PASS] W5 index-gate-tests 证据（exit=0）  <- evidence/W5-index-gate-tests-*.log
+[PASS] 形状源哈希入 manifest  <- manifest.source_hashes
+[PASS] 形状合同入 contract-catalog  <- contract-catalog.json
+[PASS] W5 ITER 红测留证（exit=2）  <- evidence/W5-ITER-red-acceptance-*.log
+[PASS] W5 红测先登记 FAILURES.md  <- FAILURES.md
+[PASS] qa_actor 为空或经授权的独立智能体  <- STATE.json.qa_actor
+[PASS] Loop 状态合法且未阻塞  <- STATE.json
+[PASS] QA_PASS 仅由独立智能体记录  <- EVIDENCE.json
+[PASS] 未伪造签名  <- authorization-receipt.signedBy
+[PASS] gate_state.current 为历史态或 A-09 上限  <- ontology-split/LOOP.yaml:19
+[PASS] 基线本体哈希未漂移  <- gits-core.owl.ttl
+[PASS] 四条 migration_status 为 W17 授权终态  <- CONTRACT_INDEX.yaml
+[PASS] hard veto 第 36 行原文保留  <- 三方评审:36
+[PASS] hard veto 第 62 行原文保留  <- 三方评审:62
+[PASS] hard veto 第 79 行原文保留  <- 三方评审:79
+W5-acceptance-test: PASS (65/65)
+EXIT_CODE=0

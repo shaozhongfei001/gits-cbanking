@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0-candidate",
+  "doc_id": "ONTO1-FINAL-TARGET-EFFECTIVITY-AUTH-RECEIPT",
+  "status": "CANDIDATE_NOT_EFFECTIVE",
+  "loop_id": "ONTO1-unattended-longhaul",
+  "baseline_commit": "b72b8bb2775237a3237346122cde28ebe790fbf7",
+  "decisionId": "DCN-ONTO1-20261216-02",
+  "subjectRef": "OPTION_B_L1_ABOX_AUTHORITY_MIGRATION_TO_LEIBNIZ_KERT_EFFECTIVITY",
+  "trigger": "OWNER_REQUEST_AI_PROVIDE_RECOMMENDATION_OWNER_AUTHORIZES",
+  "verdict": "PENDING_HUMAN_SIGNATURE",
+  "effectivity": "NOT_EFFECTIVE_PENDING_WRITTEN_RECEIPT",
+  "proposal": "docs/dispatch/ONTO1-最终目标生效一次性授权建议-V1.0-CANDIDATE.md",
+  "authorizationScope": {
+    "F-01": "PENDING",
+    "F-02": "PENDING",
+    "F-03": "PENDING",
+    "F-04": "PENDING",
+    "F-05": "PENDING",
+    "F-06": "PENDING",
+    "F-07": "PENDING",
+    "F-08": "PENDING"
+  },
+  "recommended_minimal_grant": {
+    "GRANTED": [
+      "F-01",
+      "F-02",
+      "F-03",
+      "F-04",
+      "F-05",
+      "F-07",
+      "F-08"
+    ],
+    "HUMAN_SIGNATURE_REQUIRED": [
+      "F-06"
+    ],
+    "DEFERRED": [
+      "REAL_LLM_CREDENTIALS_AND_OBSERVATION",
+      "QUARANTINED_ASSETS",
+      "INDEX_REFRESH_WINDOW",
+      "PRODUCTION_ACTIVATION",
+      "NATIONAL_STANDARD_CONFORMITY_STATEMENT"
+    ],
+    "gateCeiling": "DESIGN_APPROVED",
+    "F-08_option": "DISCLOSE_AS_KNOWN_NON_UNLOCKABLE_NOT_COUNTED_AS_EFFECTIVITY_CRITERION"
+  },
+  "suggested_marker_not_effective": "OWNER_OVERRIDE_20261216_FINAL",
+  "gateCeiling": "DESIGN_APPROVED",
+  "conditions": [],
+  "attendees": [
+    {
+      "role": "数据平台方代表（数据 Owner D4 + 源系统代表）",
+      "name": null,
+      "writtenOpinion": null
+    },
+    {
+      "role": "GITS 方代表",
+      "name": null,
+      "writtenOpinion": null
+    },
+    {
+      "role": "KERT 方代表",
+      "name": null,
+      "writtenOpinion": null
+    },
+    {
+      "role": "Integration Contract Owner（主持）",
+      "name": null,
+      "writtenOpinion": null
+    },
+    {
+      "role": "独立 QA（独立会话）",
+      "name": null,
+      "writtenOpinion": null
+    }
+  ],
+  "namedIndependentQA": null,
+  "artifacts": [
+    {
+      "file": "docs/dispatch/ONTO1-最终目标生效一次性授权建议-V1.0-CANDIDATE.md",
+      "sha256": "6b524ef056c00b26713a85228ce210d250c437f0a58ad2d65d0542e2b1b36c39"
+    },
+    {
+      "file": "loops/ONTO1-unattended-longhaul/evidence/W14-INDEPENDENT-REVIEW-REPORT.md",
+      "sha256": "3f56680cb51af43d1aaa156400d3605c4e3f6346f8e60dfaba66deea67cb8aa4"
+    }
+  ],
+  "vetoes": [],
+  "veto_note": "hard veto 条目未删除、未改写；本字段为空不表示『无否决已获确认』，须由具名书面意见确认（ONTO1-三方评审召集规则-DRAFT.md:86,134）",
+  "signedBy": null,
+  "signedAt": null,
+  "evidenceRef": "loops/ONTO1-unattended-longhaul/evidence/W14-INDEPENDENT-REVIEW-REPORT.md",
+  "blockingMissing": [
+    "Owner 点名授权与签名字段（signedBy / signedAt）",
+    "已批准的目标形态变更 ADR（选项 B）",
+    "架构方向冲突裁决（独立契约库 vs KERT 不建立第二份本体权威）",
+    "四 Owner 分域激活签署与 owner_activated 解锁",
+    "消费方钉值重钉与投影生效登记"
+  ],
+  "disclosure": {
+    "semantic-consumption": "NOT_MET",
+    "gate-injection-tests": "INCONCLUSIVE",
+    "CQ_R_15": "NOT_EVALUATED",
+    "projection": "NOT_EFFECTIVE",
+    "owner_activated": "BLOCKED",
+    "production_ready": "NO",
+    "index_freshness": "INDEX_ABSENT"
+  },
+  "non_claims": "预填候选回执；不构成已生效授权、已批准 ADR、委员会批准、生产激活、QA_PASS 或任何人类签署页；F-01~F-08 在 Owner 点名前一律 PENDING；不填人类姓名、不放宽 scripts/qa_attest.py 通道、不提升 gate_state.current 超 A-09 上限、不解锁 owner_activated、不宣称选项 B 生效"
+}

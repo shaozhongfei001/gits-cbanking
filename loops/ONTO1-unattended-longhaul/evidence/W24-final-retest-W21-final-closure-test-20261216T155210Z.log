@@ -1,0 +1,41 @@
+[PASS] W21 PLAN 已落盘  <- W21-PLAN.md
+[PASS] 收口登记载体已落  <- W21-CLOSURE-REGISTRATION.md
+[PASS] 收口登记含 F-06 DEFERRED 与未解锁口径  <- W21-CLOSURE-REGISTRATION.md
+[PASS] 收口登记含 F-07 门禁上限  <- W21-CLOSURE-REGISTRATION.md
+[PASS] 最终独立复核已落  <- W21-FINAL-INDEPENDENT-REVIEW.md
+[PASS] 复核为 AGENT_ISSUED 且给出结论  <- W21-FINAL-INDEPENDENT-REVIEW.md
+[PASS] 复核覆盖 W16~W20  <- W21-FINAL-INDEPENDENT-REVIEW.md
+[PASS] 复核如实披露 NO_S5_ACCEPTANCE / 生产就绪 NO  <- W21-FINAL-INDEPENDENT-REVIEW.md
+[PASS] 20 波全量复跑汇总已落  <- W21-final-retest-summary-*.log
+[PASS] 20 波全部 RC=0  <- W21-final-retest-summary-20261216T152647Z.log
+[PASS] 汇总末行 EXIT_CODE=0  <- W21-final-retest-summary-20261216T152647Z.log
+[PASS] 20 个波次日志落盘  <- W21-final-retest-*
+[PASS] W21 make check 证据（exit=0）  <- evidence/W21-check-*.log
+[PASS] W21 载体表已落  <- W21-CLOSURE-TABLE.md
+[PASS] STATE 相位同步 W21 且仍在 qa_pass  <- STATE.json
+[PASS] ROLE_BOARD Baton 同步 W21 且 holder 不变  <- ROLE_BOARD.yaml
+[PASS] W21 ITER 红测留证（exit=2）  <- evidence/W21-ITER-red-*.log
+[PASS] W21 红测先登记 FAILURES.md  <- FAILURES.md
+[PASS] W21 波次复跑留证存在  <- evidence/W21-ITER-green-*.log
+[PASS] 回执 F-06 DEFERRED / F-07 GRANTED / 上限未变  <- authorization-receipt.FINAL-TARGET.json
+[PASS] 回执人类签名字段仍为空  <- authorization-receipt.FINAL-TARGET.json
+[PASS] 合同实例未发明字段 / 状态  <- projection-L1-GITS.json
+[PASS] W20 登记载体仍在  <- W20 登记载体
+[PASS] W19 独立判定仍在  <- W19-INDEPENDENT-JUDGEMENT-REPORT.md
+[PASS] W18 门禁证据未被改写  <- W18-dual-pin-gate
+[PASS] W17 四条落地态仍在  <- CONTRACT_INDEX.yaml
+[PASS] qa_attest.py 机读通道未放宽  <- scripts/qa_attest.py
+[PASS] EVIDENCE.json.independent_qa 未被改写  <- EVIDENCE.json
+[PASS] gate_state.current 未再提升（A-09 上限）  <- ontology-split/LOOP.yaml:19
+[PASS] owner_activated 仍 BLOCKED  <- ontology-split/LOOP.yaml:53-60
+[PASS] wave_0 仍 BLOCKED  <- ontology-split/LOOP.yaml:53-60
+[PASS] agent_must_not 原文保留  <- ontology-split/LOOP.yaml:70-76
+[PASS] 权威形状源哈希未变  <- l1-abox-authority.shacl.ttl
+[PASS] 形状哈希仍与 manifest 一致  <- generated/manifest.json
+[PASS] 基线本体哈希未漂移  <- gits-core.owl.ttl
+[PASS] 独立判定载体未被实现侧改写  <- evidence/gk-ke-semantic-consumption/observations.json
+[PASS] hard veto 第 36 行原文保留  <- 三方评审:36
+[PASS] hard veto 第 62 行原文保留  <- 三方评审:62
+[PASS] hard veto 第 79 行原文保留  <- 三方评审:79
+W21-final-closure-test: PASS (39/39)
+EXIT_CODE=0

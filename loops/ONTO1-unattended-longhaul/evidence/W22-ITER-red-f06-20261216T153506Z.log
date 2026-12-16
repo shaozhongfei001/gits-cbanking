@@ -1,0 +1,34 @@
+[PASS] W22 PLAN 已落盘  <- W22-PLAN.md
+[FAIL] F-06 方案建议页已落  <- docs/dispatch/ONTO1-F-06分域激活解锁方案建议-V1.0-CANDIDATE.md
+[FAIL] 预填机读回执候选已落  <- loops/ONTO1-unattended-longhaul/memory/authorization-receipt.F-06.CANDIDATE.json
+[FAIL] W22 make check 证据（exit=0）  <- evidence/W22-check-*.log
+[FAIL] W22 ITER 红测留证（exit=2）  <- evidence/W22-ITER-red-*.log
+[FAIL] W22 红测先登记 FAILURES.md  <- FAILURES.md
+[FAIL] W22 波次复跑留证存在  <- evidence/W22-ITER-green-*.log
+[PASS] 正式回执 F-06 仍 DEFERRED / F-07 GRANTED  <- authorization-receipt.FINAL-TARGET.json
+[PASS] 正式回执签名字段仍为空  <- authorization-receipt.FINAL-TARGET.json
+[PASS] 正式回执门禁上限未变  <- authorization-receipt.FINAL-TARGET.json
+[PASS] STATE 仍为 qa_pass / W21 相位 / 未阻塞  <- STATE.json
+[PASS] ROLE_BOARD Baton 未交接  <- ROLE_BOARD.yaml
+[PASS] gate_state.current 未再提升（A-09 上限）  <- ontology-split/LOOP.yaml:19
+[PASS] owner_activated 仍 BLOCKED  <- ontology-split/LOOP.yaml:53-60
+[PASS] wave_unlock 6 项仍 BLOCKED  <- ontology-split/LOOP.yaml:53-60
+[PASS] agent_must_not 原文保留  <- ontology-split/LOOP.yaml:67-75
+[PASS] exit_criteria.owner 四域激活原文保留  <- ontology-split/LOOP.yaml:719
+[PASS] KERT D4 前置原文保留  <- onto1-owner-decision-2026-12-15.yaml:74-77
+[PASS] qa_attest.py 机读通道未放宽  <- scripts/qa_attest.py
+[PASS] EVIDENCE.json.independent_qa 未被改写  <- EVIDENCE.json
+[PASS] W21 收口登记仍在  <- W21 收口载体
+[PASS] W20 生效登记载体仍在  <- W20 登记载体
+[PASS] 合同实例未发明字段 / 状态  <- projection-L1-GITS.json
+[PASS] W17 四条落地态仍在  <- CONTRACT_INDEX.yaml
+[PASS] 权威形状源哈希未变  <- l1-abox-authority.shacl.ttl
+[PASS] 形状哈希仍与 manifest 一致  <- generated/manifest.json
+[PASS] 基线本体哈希未漂移  <- gits-core.owl.ttl
+[PASS] 独立判定载体未被实现侧改写  <- evidence/gk-ke-semantic-consumption/observations.json
+[PASS] hard veto 第 36 行原文保留  <- 三方评审:36
+[PASS] hard veto 第 62 行原文保留  <- 三方评审:62
+[PASS] hard veto 第 79 行原文保留  <- 三方评审:79
+W22-f06-proposal-test: FAIL (25/31)
+FAILED_CHECKS=F-06 方案建议页已落; 预填机读回执候选已落; W22 make check 证据（exit=0）; W22 ITER 红测留证（exit=2）; W22 红测先登记 FAILURES.md; W22 波次复跑留证存在
+EXIT_CODE=2

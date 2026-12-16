@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "doc_id": "ONTO1-F06-ACTIVATION-AUTH-RECEIPT-CANDIDATE",
+  "status": "CANDIDATE_NOT_EFFECTIVE",
+  "loop_id": "ONTO1-unattended-longhaul",
+  "baseline_commit": "b72b8bb2775237a3237346122cde28ebe790fbf7",
+  "decisionId": null,
+  "subjectRef": "F-06_FOUR_OWNER_DOMAIN_ACTIVATION_SIGNATURE_AND_OWNER_ACTIVATED_UNLOCK",
+  "trigger": "OWNER_NAMED_AUTHORIZATION_AFTER_AI_RECOMMENDATION",
+  "verdict": "PENDING_HUMAN_SIGNATURE",
+  "effectivity": null,
+  "proposal": "docs/dispatch/ONTO1-F-06分域激活解锁方案建议-V1.0-CANDIDATE.md",
+  "proposalId": "ONTO1-F06-ACTIVATION-AUTH-01",
+  "authorization": {
+    "marker": null,
+    "decisionMaker": "邵钟飞（Owner，最终裁决权）",
+    "verbatim": null,
+    "form": null,
+    "landedIn": null,
+    "recordedBy": "independent-qa-agent",
+    "signaturePageEquivalent": false,
+    "note": "AI 只预填字段与内容哈希；路线选择、逐项点名、签名与日期由 Owner 本人点名/填写。若按 §9 方式点名覆盖为独立智能体判定记录，仍不等于人类签署页、不冒充人类/委员会/四 Owner、不填人类姓名"
+  },
+  "ownerNamedAuthorization": {
+    "marker": "OWNER_OVERRIDE_20261216_F06",
+    "decisionMaker": "邵钟飞（Owner，最终裁决权）",
+    "form": "OWNER_NAMED_AUTHORIZATION_IN_CHAT",
+    "recordedBy": "independent-qa-agent",
+    "recordedAt": "2026-12-16",
+    "registeredIn": "docs/dispatch/ONTO1-F-06-Owner点名授权落盘登记-V1.0.md",
+    "route": "R-01_HUMAN_SIGNATURE_PAGE_14",
+    "waveUnlockNamingBlank": true,
+    "unlockExecuted": false,
+    "verbatim": "我「邵钟飞」点名授权：采纳 ONTO1-F06-ACTIVATION-AUTH-01 的最小采纳组合中的路线 ①，\n签署页 14 已由四席独立具名并有效返回；按建议页 §5 逐项点名 wave_unlock 范围：＿＿＿＿＿；\nhard veto 三行与 agent_must_not 五条原文保留，gateCeiling=DESIGN_APPROVED 不变，\nqa_attest.py 通道不放宽；不填任何 AI 代签字段；V1~V9 与 NOT_MET/INCONCLUSIVE 处置\n按 D4 逐项核对后另行列明；授权后按建议页 §7 顺序连续无人值守执行，清单内不再请示。",
+    "note": "路线 ① 已被点名采纳；逐项点名范围原文留空（空白授权，建议页 §6.1 不接受）、四席独立具名与有效签署页 14 回源证据不支持（OWNER_REVIEW 四席同一自然人 / PASS_WITH_REQUIRED_CHANGES 条件未关）、V1~V9 与 NOT_MET/INCONCLUSIVE 处置明确另行列明 ⇒ KERT D4 四项前置未闭环，不做回执正式化、不改 wave_unlock 状态位、不解锁 owner_activated；原文 PRESERVED，signedBy / signedAt 仍由 Owner 本人填写",
+    "gapReview": "loops/ONTO1-unattended-longhaul/evidence/W23-F06-UNLOCK-GAP-REVIEW.md"
+  },
+  "authorizationScope": {
+    "R-01_HUMAN_SIGNATURE_PAGE_14": "PENDING",
+    "R-02_AGENT_ISSUED_NAMED_OVERRIDE": "PENDING",
+    "R-03_CONTINUE_DEFERRED": "PENDING"
+  },
+  "waveUnlockNaming": {
+    "wave_minus_1": "PENDING",
+    "wave_0": "PENDING",
+    "wave_1": "PENDING",
+    "wave_2": "PENDING",
+    "wave_3": "PENDING",
+    "cq3_product_relations": "PENDING",
+    "owner_activated": "PENDING"
+  },
+  "waveUnlockNamingNote": "由 Owner 按建议页 §5 模板逐项点名；仅使用 loops/ONTO1-ontology-split/LOOP.yaml:53-60 既有词汇（ALLOWED / BLOCKED / CONDITIONAL 等），AI 不预填、不新造状态词汇；未点名项保持 BLOCKED",
+  "gateCeiling": "DESIGN_APPROVED",
+  "conditions": [
+    {
+      "text": "KERT D4：四席独立具名 + 有效签署页 14 + V1~V9 ACCEPTED + NOT_MET/INCONCLUSIVE 处置，才重新讨论解锁",
+      "source": "../Leibniz-KERT/specs/onto1-owner-decision-2026-12-15.yaml:74-77",
+      "ownerRole": "项目 Owner（邵钟飞）",
+      "dueAt": null,
+      "releaseCondition": "逐项核对并由 Owner 点名；V1~V9 实际闭环状态不清，不得由 AI 代判或据受理判定表外推为满足"
+    },
+    {
+      "text": "F-06 需 Owner 本人签署页 14，或明确按 §9 方式点名覆盖为独立智能体判定记录（仍不等于人类签署页）",
+      "source": "loops/ONTO1-unattended-longhaul/memory/authorization-receipt.FINAL-TARGET.json.conditions[0]",
+      "ownerRole": "项目 Owner（邵钟飞）",
+      "dueAt": null,
+      "releaseCondition": "点名授权落盘且 authorizationScope / waveUnlockNaming 逐项给出 GRANTED / DEFERRED / DENIED 或点名取值"
+    }
+  ],
+  "attendees": [
+    {"role": "L1 公共语义 Owner", "name": null, "writtenOpinion": null},
+    {"role": "L2 Knowledge Owner", "name": null, "writtenOpinion": null},
+    {"role": "L3 GITS Owner", "name": null, "writtenOpinion": null},
+    {"role": "L4 Integration Contract Owner（主持）", "name": null, "writtenOpinion": null},
+    {"role": "独立 QA（独立会话）", "name": null, "writtenOpinion": null}
+  ],
+  "namedIndependentQA": null,
+  "artifacts": [
+    {
+      "file": "docs/dispatch/ONTO1-F-06分域激活解锁方案建议-V1.0-CANDIDATE.md",
+      "sha256": "b37861bea20cc9b8534f2af64e4be1df74dbf4628102c78aa13275e98fc7cc81"
+    },
+    {
+      "file": "loops/ONTO1-ontology-split/LOOP.yaml",
+      "sha256": "677477330c796f97ea38bba80fd539c51627bebfbc2a2b3aabaf5eb6690f5fcf"
+    },
+    {
+      "file": "loops/ONTO1-unattended-longhaul/evidence/W21-CLOSURE-REGISTRATION.md",
+      "sha256": "3e708ad6e5b9ddd3ff34c7d488d9e4432e89e03514f270cc5d683b7eef94e7fe"
+    }
+  ],
+  "relatedReceiptPreserved": "loops/ONTO1-unattended-longhaul/memory/authorization-receipt.FINAL-TARGET.json",
+  "vetoes": [],
+  "veto_note": "hard veto 条目未删除、未改写；本字段为空不表示『无否决已获确认』，须由具名书面意见确认（ONTO1-三方评审召集规则-DRAFT.md:86,134）",
+  "signedBy": null,
+  "signedAt": null,
+  "evidenceRef": "loops/ONTO1-unattended-longhaul/evidence/W21-FINAL-INDEPENDENT-REVIEW.md",
+  "blockingMissing": [
+    "F-06 四 Owner 分域激活签署与 owner_activated 解锁（正式回执中 DEFERRED，本候选回执 PENDING_HUMAN_SIGNATURE）"
+  ],
+  "disclosure": {
+    "semantic-consumption": "NOT_MET",
+    "gate-injection-tests": "INCONCLUSIVE",
+    "CQ_R_15": "NOT_EVALUATED",
+    "S5_acceptance": "NO_S5_ACCEPTANCE",
+    "owner_activated": "BLOCKED",
+    "production_ready": "NO",
+    "index_freshness": "INDEX_ABSENT"
+  },
+  "non_claims": "预填机读回执候选（CANDIDATE / NOT_EFFECTIVE）；不构成四 Owner 签署页、委员会批准、ControlledAction 回执、QA_PASS、ARCHITECTURE_COMMITTEE_APPROVED、国标符合性声明、生产激活或生产就绪；不等于人类签署页；F-06 仍 DEFERRED、owner_activated 仍 BLOCKED；不代签、不冒充人类/委员会/四 Owner、不填 signedBy / signedAt / attendees[].name / namedIndependentQA、不放宽 scripts/qa_attest.py 通道、不提升 gate_state.current 超 A-09 上限、不手改 generated/、不启用隔离资产；INCONCLUSIVE / NOT_MET 按 F-08 如实披露、不计入生效判据；未落盘的点名结论视为不存在"
+}

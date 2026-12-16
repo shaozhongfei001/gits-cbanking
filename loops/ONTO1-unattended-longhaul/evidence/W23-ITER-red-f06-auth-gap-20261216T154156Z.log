@@ -1,0 +1,42 @@
+[PASS] W23 PLAN 已落盘  <- W23-PLAN.md
+[FAIL] 点名授权落盘登记载体已落  <- docs/dispatch/ONTO1-F-06-Owner点名授权落盘登记-V1.0.md
+[FAIL] AGENT_ISSUED 缺口复核已落  <- W23-F06-UNLOCK-GAP-REVIEW.md
+[FAIL] 候选回执登记 Owner 点名授权原文  <- authorization-receipt.F-06.CANDIDATE.json
+[PASS] 候选回执仍为 CANDIDATE / 未生效  <- authorization-receipt.F-06.CANDIDATE.json
+[PASS] 候选回执路线与 7 项点名仍全 PENDING  <- authorization-receipt.F-06.CANDIDATE.json
+[PASS] 候选回执签名字段与签署页等价性未变  <- authorization-receipt.F-06.CANDIDATE.json
+[PASS] 候选回执建议页哈希未漂移  <- authorization-receipt.F-06.CANDIDATE.json
+[FAIL] W23 make check 证据（exit=0）  <- evidence/W23-check-*.log
+[FAIL] W23 ITER 红测留证（exit=2）  <- evidence/W23-ITER-red-*.log
+[FAIL] W23 红测先登记 FAILURES.md  <- FAILURES.md
+[FAIL] W23 波次复跑留证存在  <- evidence/W23-ITER-green-*.log
+[PASS] 正式回执 F-06 仍 DEFERRED  <- authorization-receipt.FINAL-TARGET.json
+[PASS] 正式回执 artifacts 授权文档哈希可复算  <- authorization-receipt.FINAL-TARGET.json
+[PASS] 正式回执签名字段仍为空  <- authorization-receipt.FINAL-TARGET.json
+[PASS] STATE 仍为 qa_pass / W21 相位 / 未阻塞  <- STATE.json
+[PASS] ROLE_BOARD Baton 未交接  <- ROLE_BOARD.yaml
+[PASS] 授权文档哈希未漂移（正式回执 artifacts）  <- ONTO1-一次性授权请求与AI主导本体设计建议-V1.0-CANDIDATE.md
+[PASS] ontology-split/LOOP.yaml 哈希未漂移  <- ontology-split/LOOP.yaml
+[PASS] gate_state.current 未再提升（A-09 上限）  <- ontology-split/LOOP.yaml:19
+[PASS] owner_activated 仍 BLOCKED  <- ontology-split/LOOP.yaml:60
+[PASS] wave_unlock 6 项仍 BLOCKED  <- ontology-split/LOOP.yaml:53-60
+[PASS] agent_must_not 原文保留  <- ontology-split/LOOP.yaml:67-75
+[PASS] 冻结包 14 哈希未变  <- rereview-package/14-书面复审决议签署页.md
+[PASS] 归档件四席独立性原文与 V1~V9 未执行口径保留  <- ARCH-ONTO-2026-001_委员会书面复审决议_V1.0-20261216.md
+[PASS] 受理判定机读载体仍为单人签署 / 有条件批准  <- review-submission-verdict.json
+[PASS] APPROVE_WITH_CONDITIONS 口径原文保留  <- 三方评审:134
+[PASS] qa_attest.py 机读通道未放宽  <- scripts/qa_attest.py
+[PASS] EVIDENCE.json.independent_qa 未被改写  <- EVIDENCE.json
+[PASS] W22 建议页与候选回执仍在  <- W22 载体
+[PASS] 合同实例未发明字段 / 状态  <- projection-L1-GITS.json
+[PASS] W17 四条落地态仍在  <- CONTRACT_INDEX.yaml
+[PASS] 权威形状源哈希未变  <- l1-abox-authority.shacl.ttl
+[PASS] 形状哈希仍与 manifest 一致  <- generated/manifest.json
+[PASS] 基线本体哈希未漂移  <- gits-core.owl.ttl
+[PASS] 独立判定载体未被实现侧改写  <- evidence/gk-ke-semantic-consumption/observations.json
+[PASS] hard veto 第 36 行原文保留  <- 三方评审:36
+[PASS] hard veto 第 62 行原文保留  <- 三方评审:62
+[PASS] hard veto 第 79 行原文保留  <- 三方评审:79
+W23-f06-authorization-gap-test: FAIL (32/39)
+FAILED_CHECKS=点名授权落盘登记载体已落; AGENT_ISSUED 缺口复核已落; 候选回执登记 Owner 点名授权原文; W23 make check 证据（exit=0）; W23 ITER 红测留证（exit=2）; W23 红测先登记 FAILURES.md; W23 波次复跑留证存在
+EXIT_CODE=2

@@ -1,0 +1,42 @@
+[PASS] W20 PLAN 已落盘  <- W20-PLAN.md
+[PASS] 机读生效登记已落  <- W20-EFFECTIVITY-REGISTRY.json
+[PASS] 登记态为授权范围内生效  <- W20-EFFECTIVITY-REGISTRY.json
+[PASS] 登记含授权 marker 与 F-04 范围  <- W20-EFFECTIVITY-REGISTRY.json
+[PASS] 登记含投影与 KERT 权威实例对象  <- W20-EFFECTIVITY-REGISTRY.json
+[PASS] 钉值重钉含四项双侧值  <- W20-EFFECTIVITY-REGISTRY.json
+[PASS] 钉值重钉哈希可复算  <- W20-EFFECTIVITY-REGISTRY.json
+[PASS] 登记如实披露 F-08 与未闭合项  <- W20-EFFECTIVITY-REGISTRY.json
+[PASS] 登记不改门禁上限  <- W20-EFFECTIVITY-REGISTRY.json
+[PASS] 机读核验脚本已落  <- W20-effectivity-verify.py
+[PASS] 机读核验命令证据（exit=0）  <- evidence/W20-effectivity-verify-*.log
+[PASS] 核验结论与不变式具名输出  <- W20-effectivity-verify
+[PASS] 生效登记载体已落  <- W20-EFFECTIVITY-REGISTRATION.md
+[PASS] 载体为授权态登记且原文保留  <- W20-EFFECTIVITY-REGISTRATION.md
+[PASS] 载体声明不代签不冒充  <- W20-EFFECTIVITY-REGISTRATION.md
+[PASS] KERT LANDING 追加 W20 生效登记段  <- KERT LANDING.md
+[PASS] KERT LANDING 历史原文保留  <- KERT LANDING.md
+[PASS] W20 make check 证据（exit=0）  <- evidence/W20-check-*.log
+[PASS] W20 载体表已落  <- W20-EFFECTIVITY-TABLE.md
+[PASS] W20 ITER 红测留证（exit=2）  <- evidence/W20-ITER-red-*.log
+[PASS] W20 红测先登记 FAILURES.md  <- FAILURES.md
+[PASS] W20 波次复跑留证存在  <- evidence/W20-ITER-green-*.log
+[PASS] 回执 F-04/F-07/F-08 GRANTED、F-06 DEFERRED  <- authorization-receipt.FINAL-TARGET.json
+[PASS] 回执人类签名字段仍为空  <- authorization-receipt.FINAL-TARGET.json
+[PASS] 合同实例未发明 effective 字段 / 新状态  <- projection-L1-GITS.json / L1-ABOX-AUTHORITY.json
+[PASS] W19 独立判定记录仍在  <- W19-INDEPENDENT-JUDGEMENT-REPORT.md
+[PASS] W18 门禁证据未被改写  <- W18-dual-pin-gate
+[PASS] W17 四条落地态仍在  <- CONTRACT_INDEX.yaml
+[PASS] qa_attest.py 机读通道未放宽  <- scripts/qa_attest.py
+[PASS] EVIDENCE.json.independent_qa 未被改写  <- EVIDENCE.json
+[PASS] gate_state.current 未再提升（A-09 上限）  <- ontology-split/LOOP.yaml:19
+[PASS] owner_activated 仍 BLOCKED  <- ontology-split/LOOP.yaml:53-60
+[PASS] agent_must_not 原文保留  <- ontology-split/LOOP.yaml:70-76
+[PASS] 权威形状源哈希未变  <- l1-abox-authority.shacl.ttl
+[PASS] 形状哈希仍与 manifest 一致  <- generated/manifest.json
+[PASS] 基线本体哈希未漂移  <- gits-core.owl.ttl
+[PASS] 独立判定载体未被实现侧改写  <- evidence/gk-ke-semantic-consumption/observations.json
+[PASS] hard veto 第 36 行原文保留  <- 三方评审:36
+[PASS] hard veto 第 62 行原文保留  <- 三方评审:62
+[PASS] hard veto 第 79 行原文保留  <- 三方评审:79
+W20-effectivity-test: PASS (40/40)
+EXIT_CODE=0

@@ -1,0 +1,37 @@
+[PASS] W17 PLAN 已落盘  <- W17-PLAN.md
+[FAIL] 四条权威源改指 KERT 侧受控副本  <- CONTRACT_INDEX.yaml
+[PASS] 四条权威源磁盘可达且内容一致  <- KERT 只读副本
+[FAIL] 四条 migration_status 推进为既有落地态  <- CONTRACT_INDEX.yaml
+[PASS] migration_target / migration_adr 未改  <- CONTRACT_INDEX.yaml
+[FAIL] ABOX note 已同步 W17 事实  <- CTR-ONTO1-ABOX-001.note
+[PASS] 五个 ONTO1 合同在册  <- CONTRACT_INDEX.yaml
+[PASS] generated/contract-catalog.json 同步新权威源  <- generated/contract-catalog.json
+[PASS] manifest 源哈希与 KERT 副本一致  <- generated/manifest.json
+[PASS] generated/ 只读纪律  <- generated/
+[FAIL] W17-generate 命令证据（exit=0）  <- evidence/W17-generate-*.log
+[FAIL] W17-check 命令证据（exit=0）  <- evidence/W17-check-*.log
+[FAIL] W17-contract-verify 命令证据（exit=0）  <- evidence/W17-contract-verify-*.log
+[FAIL] W17 revision 登记覆盖全部口径同步文件  <- W2-artifacts.json
+[PASS] revision 当前哈希可复算  <- W2-artifacts.json
+[FAIL] 历史波次口径已同步落地态词表  <- memory/waves/W*-test.py
+[FAIL] W17 ITER 红测留证（exit=2）  <- evidence/W17-ITER-red-*.log
+[FAIL] W17 红测先登记 FAILURES.md  <- FAILURES.md
+[FAIL] W17 波次复跑留证存在  <- evidence/W17-ITER-green-*.log
+[FAIL] W17 载体表已落  <- W17-CONTRACT-MIGRATION-TABLE.md
+[PASS] 正式回执 F-03 GRANTED / F-06 DEFERRED  <- authorization-receipt.FINAL-TARGET.json
+[PASS] 回执人类签名字段仍为空  <- authorization-receipt.FINAL-TARGET.json
+[PASS] qa_attest.py 机读通道未放宽  <- scripts/qa_attest.py
+[PASS] EVIDENCE.json.independent_qa 未被改写  <- EVIDENCE.json
+[PASS] gate_state.current 未再提升（A-09 上限）  <- ontology-split/LOOP.yaml:19
+[PASS] owner_activated 仍 BLOCKED  <- ontology-split/LOOP.yaml:53-60
+[PASS] agent_must_not 原文保留  <- ontology-split/LOOP.yaml:70-76
+[PASS] 权威形状源哈希未变  <- l1-abox-authority.shacl.ttl
+[PASS] 形状哈希仍与 manifest 一致  <- generated/manifest.json
+[PASS] 基线本体哈希未漂移  <- gits-core.owl.ttl
+[PASS] 独立判定载体未被实现侧改写  <- evidence/gk-ke-semantic-consumption/observations.json
+[PASS] hard veto 第 36 行原文保留  <- 三方评审:36
+[PASS] hard veto 第 62 行原文保留  <- 三方评审:62
+[PASS] hard veto 第 79 行原文保留  <- 三方评审:79
+W17-contract-migration-test: FAIL (22/34)
+FAILED_CHECKS=四条权威源改指 KERT 侧受控副本; 四条 migration_status 推进为既有落地态; ABOX note 已同步 W17 事实; W17-generate 命令证据（exit=0）; W17-check 命令证据（exit=0）; W17-contract-verify 命令证据（exit=0）; W17 revision 登记覆盖全部口径同步文件; 历史波次口径已同步落地态词表; W17 ITER 红测留证（exit=2）; W17 红测先登记 FAILURES.md; W17 波次复跑留证存在; W17 载体表已落
+EXIT_CODE=2

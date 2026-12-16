@@ -1,0 +1,21 @@
+{
+  "status": "SIMULATION_ONLY / NOT_AUTHORITATIVE / SIM_REHEARSAL / NOT_EFFECTIVE",
+  "transitions": {
+    "IMPLEMENTED": {
+      "attained": false,
+      "evidence": true,
+      "reason": "Wave 0~5 未全绿；completed_gates 为空"
+    },
+    "OWNER_ACTIVATED": {
+      "attained": false,
+      "evidence": true,
+      "reason": "需 PSO/Knowledge/GITS/ICO 四 Owner 分域激活签署"
+    },
+    "QA_PASS": {
+      "attained": false,
+      "evidence": true,
+      "reason": "独立 QA 角色不得由 TL/AI 兼任；qa_actor 为空"
+    }
+  },
+  "verdict": "NOT_ATTAINED"
+}

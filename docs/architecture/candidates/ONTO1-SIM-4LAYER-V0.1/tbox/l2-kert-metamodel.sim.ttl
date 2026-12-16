@@ -1,0 +1,88 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix simcard: <https://onto1.sim.invalid/abox/kcard/> .
+@prefix simcust: <https://onto1.sim.invalid/abox/customer/> .
+@prefix simfield: <https://onto1.sim.invalid/fields/> .
+@prefix siml1: <https://onto1.sim.invalid/l1#> .
+@prefix siml2: <https://onto1.sim.invalid/l2#> .
+@prefix siml3: <https://onto1.sim.invalid/l3#> .
+@prefix siml4: <https://onto1.sim.invalid/l4#> .
+@prefix simprod: <https://onto1.sim.invalid/abox/product/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# SIM candidate ontology. SIMULATION_ONLY / NOT_AUTHORITATIVE / SIM_DESIGN_ONLY / NOT_EFFECTIVE
+# IRI policy: PENDING:{NS-L1}#X — no authoritative root domain, no versionIRI pin.
+
+<https://onto1.sim.invalid/l2> a owl:Ontology ;
+  rdfs:label "L2 KERT 知识供给元模型（SIM）"@zh ;
+  owl:imports <https://onto1.sim.invalid/l1> ;
+  dcterms:hasVersion "0.1.0-SIM" ;
+  rdfs:comment "SIMULATION_ONLY / NOT_AUTHORITATIVE / SIM_DESIGN_ONLY / NOT_EFFECTIVE" .
+
+siml2:ProductKnowledgeCard a owl:Class .
+siml2:ProductKnowledgeVersion a owl:Class .
+siml2:KnowledgeMapDefinition a owl:Class .
+siml2:SkillDefinition a owl:Class .
+siml2:AssetDefinition a owl:Class .
+siml2:KnowledgeItem a owl:Class .
+siml2:Segment a owl:Class .
+siml2:KnowledgeSource a owl:Class .
+siml2:ProductInterpretation a owl:Class .
+siml2:RuleBundle a owl:Class .
+siml2:EvidenceBundle a owl:Class .
+siml2:Projection a owl:Class .
+
+siml2:cardOfProduct a owl:ObjectProperty ;
+  rdfs:domain siml2:ProductKnowledgeCard ;
+  rdfs:range siml1:ProductOffering ;
+  rdfs:comment "SIM T-Box; range/domain 为暂定解释"@zh .
+siml2:versionOfProduct a owl:ObjectProperty ;
+  rdfs:domain siml2:ProductKnowledgeVersion ;
+  rdfs:range siml1:ProductOffering ;
+  rdfs:comment "SIM T-Box; range/domain 为暂定解释"@zh .
+siml2:supersedesVersion a owl:ObjectProperty ;
+  rdfs:domain siml2:ProductKnowledgeVersion ;
+  rdfs:range siml2:ProductKnowledgeVersion ;
+  rdfs:comment "SIM T-Box; range/domain 为暂定解释"@zh .
+siml2:requiresProduct a owl:ObjectProperty ;
+  rdfs:domain siml1:ProductOffering ;
+  rdfs:range siml1:ProductOffering ;
+  rdfs:comment "SIM T-Box; range/domain 为暂定解释"@zh .
+siml2:complementsProduct a owl:ObjectProperty ;
+  rdfs:domain siml1:ProductOffering ;
+  rdfs:range siml1:ProductOffering ;
+  rdfs:comment "SIM T-Box; range/domain 为暂定解释"@zh .
+siml2:mutuallyExclusiveWith a owl:ObjectProperty ;
+  rdfs:domain siml1:ProductOffering ;
+  rdfs:range siml1:ProductOffering ;
+  rdfs:comment "SIM T-Box; range/domain 为暂定解释"@zh .
+siml2:describesProduct a owl:ObjectProperty ;
+  rdfs:domain siml2:ProductKnowledgeCard ;
+  rdfs:range siml1:ProductOffering ;
+  rdfs:comment "SIM T-Box; range/domain 为暂定解释"@zh .
+siml2:evidenceOf a owl:ObjectProperty ;
+  rdfs:domain siml2:EvidenceBundle ;
+  rdfs:range siml2:KnowledgeItem ;
+  rdfs:comment "SIM T-Box; range/domain 为暂定解释"@zh .
+siml2:interprets a owl:ObjectProperty ;
+  rdfs:domain siml2:ProductInterpretation ;
+  rdfs:range siml1:ProductOffering ;
+  rdfs:comment "SIM T-Box; range/domain 为暂定解释"@zh .
+siml2:projectionOf a owl:ObjectProperty ;
+  rdfs:domain siml2:Projection ;
+  rdfs:range siml2:KnowledgeMapDefinition ;
+  rdfs:comment "SIM T-Box; range/domain 为暂定解释"@zh .
+siml2:rulesFor a owl:ObjectProperty ;
+  rdfs:domain siml2:RuleBundle ;
+  rdfs:range siml1:ProductOffering ;
+  rdfs:comment "SIM T-Box; range/domain 为暂定解释"@zh .
+siml2:segmentOf a owl:ObjectProperty ;
+  rdfs:domain siml2:Segment ;
+  rdfs:range siml2:KnowledgeItem ;
+  rdfs:comment "SIM T-Box; range/domain 为暂定解释"@zh .
+siml2:sourcedFrom a owl:ObjectProperty ;
+  rdfs:domain siml2:KnowledgeItem ;
+  rdfs:range siml2:KnowledgeSource ;
+  rdfs:comment "SIM T-Box; range/domain 为暂定解释"@zh .

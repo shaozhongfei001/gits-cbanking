@@ -1,0 +1,25 @@
+LOOP=ONTO1-unattended-longhaul
+GATE=W3-ITER-red
+COMMIT=b72b8bb2775237a3237346122cde28ebe790fbf7
+[PASS] Owner 连续开发决议已落盘  <- 授权文档 §8
+[PASS] scope 含 specs/  <- LOOP.yaml.scope.include
+[PASS] scope 含 docs/adr/  <- LOOP.yaml.scope.include
+[PASS] scope 含 ../Leibniz-KERT/specs/ontology/  <- LOOP.yaml.scope.include
+[FAIL] 合同条目已注册  <- CONTRACT_INDEX.yaml
+[FAIL] 权威源文件存在  <- /home/szf/dev/gits-cbanking/specs/ontology/l1-abox-authority.schema.json
+[FAIL] 归一化制品已生成  <- /home/szf/dev/gits-cbanking/generated/ontology/l1-abox-authority.schema.json
+[FAIL] manifest 记录新合同源哈希  <- manifest.source_hashes
+[FAIL] manifest 记录新制品哈希  <- manifest.generated_hashes
+[FAIL] generate/check 证据齐备  <- evidence/W3-*.log
+[PASS] W3 PLAN 已落盘  <- W3-PLAN.md
+[PASS] qa_actor 仍为空  <- STATE.json.qa_actor
+[PASS] 未记 QA_PASS  <- EVIDENCE.json
+[PASS] 未伪造签名  <- authorization-receipt.signedBy
+[PASS] gate_state.current 未提升  <- ontology-split/LOOP.yaml:19
+[PASS] 四条 migration_status 未改  <- CONTRACT_INDEX.yaml
+[PASS] hard veto 第 36 行原文保留  <- 三方评审:36
+[PASS] hard veto 第 62 行原文保留  <- 三方评审:62
+[PASS] hard veto 第 79 行原文保留  <- 三方评审:79
+W3-contract-chain-test: FAIL (13/19)
+FAILED_CHECKS=合同条目已注册; 权威源文件存在; 归一化制品已生成; manifest 记录新合同源哈希; manifest 记录新制品哈希; generate/check 证据齐备
+EXIT_CODE=2

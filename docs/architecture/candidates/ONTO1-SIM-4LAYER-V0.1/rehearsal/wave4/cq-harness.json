@@ -1,0 +1,68 @@
+{
+  "engine": "rdflib SPARQL",
+  "frozenCQMatrix": {
+    "CQ4_版本可重放": {
+      "executed": false,
+      "reason": "未跑 ActivationPlan planHash 重算与版本子块正/负例（含 PLAN_VERSION_INCOMPLETE 具名拒绝、篡改版本子块变异）",
+      "source": "docs/review/ARCH-ONTO-2026-001-rereview-package/08-CQ语义验收矩阵.md:41",
+      "verdict": "NOT_EVALUATED"
+    },
+    "CQ5_能力可见与可执行": {
+      "executed": false,
+      "reason": "未跑 L4 四对象四态正例与可区分原因码（NOT_PUBLISHED/NO_ENDPOINT/UNAUTHORIZED/VERSION_INCOMPATIBLE）及删 EndpointBinding 变异",
+      "source": "08-CQ语义验收矩阵.md:53",
+      "verdict": "NOT_EVALUATED"
+    },
+    "CQ6_动作与回执": {
+      "executed": false,
+      "reason": "未跑 Action/Receipt/HumanConfirmation 的确认人、回执与 planHash 复算",
+      "source": "08-CQ语义验收矩阵.md:65",
+      "verdict": "NOT_EVALUATED"
+    }
+  },
+  "frozenCQVerdict": "NOT_EVALUATED (未执行)",
+  "mutationMatrix": {
+    "M1_remove_describesProduct": {
+      "after": 12,
+      "before": 13,
+      "caught": true
+    }
+  },
+  "negativeFixture_equivalentClassCount": 0,
+  "sandboxProbes": {
+    "P1_客户主体来源计数": {
+      "rejection": "MISSING_SOURCE_IDENTIFIER / MISSING_AUTHORIZATION_BASIS",
+      "value": 0,
+      "verdict": "NOT_EVALUATED"
+    },
+    "P2_集团成员计数": {
+      "rejection": "SIM-GROUP-REGISTRY 零种子行",
+      "value": 0,
+      "verdict": "NOT_EVALUATED"
+    },
+    "P3_产品关系计数": {
+      "rejection": "SIM_FORMAL_RELATION_RELEASE_NOT_AUTHORIZED（磁盘 30 条 SIM 关系 + 10 未解析；本演练 A-Box 未投影，非「40 处全隔离零实例」）",
+      "value": 0,
+      "verdict": "NOT_EVALUATED"
+    },
+    "P4_知识卡指向产品身份": {
+      "expected": "13",
+      "rejection": null,
+      "value": 13,
+      "verdict": "SANDBOX_PROBE_MEASURED"
+    },
+    "P5_受控词表概念数": {
+      "expected": "3",
+      "rejection": null,
+      "value": 3,
+      "verdict": "SANDBOX_PROBE_MEASURED"
+    },
+    "P6_import_closure 数量": {
+      "expected": "2",
+      "rejection": null,
+      "value": 2,
+      "verdict": "SANDBOX_PROBE_MEASURED"
+    }
+  },
+  "status": "SIMULATION_ONLY / NOT_AUTHORITATIVE / SIM_REHEARSAL / NOT_EFFECTIVE"
+}

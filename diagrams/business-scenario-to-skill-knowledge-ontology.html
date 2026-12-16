@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>业务场景 → Skill 路由 → 知识 → 本体调用（典型链路与当前状态）</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --lane: #eef2f8;
+      --ink: #162033;
+      --muted: #5b6b82;
+      --line: #c7d2e2;
+      --green: #147d64;
+      --amber: #b47612;
+      --red: #b4232b;
+      --blue: #2f6fd0;
+      --gray: #7b8797;
+      --shadow: 0 8px 24px rgba(15, 23, 42, .08);
+    }
+    [data-theme="dark"] {
+      --bg: #0e1420;
+      --panel: #151d2b;
+      --lane: #111a28;
+      --ink: #e8eef7;
+      --muted: #9bacc2;
+      --line: #2c3a4f;
+      --green: #4fd1a5;
+      --amber: #f0b75a;
+      --red: #ff7a83;
+      --blue: #79b0ff;
+      --gray: #94a3b8;
+      --shadow: 0 10px 28px rgba(0, 0, 0, .35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    }
+    header { max-width: 1600px; margin: 0 auto 14px; }
+    h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: .01em; }
+    .sub { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 12px; }
+    button {
+      border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+      border-radius: 999px; padding: 6px 14px; cursor: pointer; font-size: 12px;
+    }
+    button:hover { border-color: var(--blue); }
+    .legend { display: flex; flex-wrap: wrap; gap: 16px; color: var(--muted); font-size: 12px; }
+    .legend i { display: inline-block; width: 34px; vertical-align: middle; margin-right: 6px; }
+    .l-solid { border-top: 3px solid var(--green); }
+    .l-dash { border-top: 3px dashed var(--amber); }
+    .l-dot { border-top: 3px dotted var(--red); }
+    .l-gray { border-top: 2px solid var(--gray); }
+    figure { max-width: 1600px; margin: 0 auto; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+    svg { display: block; width: 100%; height: auto; }
+    .notes { max-width: 1600px; margin: 18px auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+    .card h2 { margin: 0 0 8px; font-size: 16px; }
+    .card p, .card li { font-size: 13px; line-height: 1.65; color: var(--muted); }
+    .card ul { margin: 8px 0 0; padding-left: 20px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: var(--ink); }
+    @media (max-width: 900px) { .notes { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<header style="max-width:1600px;margin:0 auto 14px">
+  <h1 style="margin:0 0 6px;font-size:22px">业务场景 → Skill 路由 → 知识 → 本体调用</h1>
+  <p class="muted" style="margin:0;color:var(--muted);font-size:13px">
+    典型场景：客户经理查询「CUST-CORP-0003 可推荐哪些产品，依据是什么？」。实线是当前生产链；虚线/点线是本体相关但尚未接入业务入口的关系。HEAD <code>b72b8bb</code> · <code>INDEX_ABSENT</code> · CANDIDATE 级示意，非 Gate 结论。
+  </p>
+  <div class="legend" style="margin-top:12px">
+    <span><i class="l green"></i>当前生产路径（代码已装配）</span>
+    <span><i class="l amber"></i>GITS 本地 shadow 链（代码在，业务入口不可达）</span>
+    <span class="red"><i class="l red"></i>未装配 / NOT_MET / 候选</span>
+    <span><i class="grayline"></i>数据 / 证据引用</span>
+    <button id="themeBtn" type="button" style="margin-left:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer">切换深色</button>
+  </div>
+  <style>
+    .legend i.amber{border-top-color:var(--amber);border-top-style:dashed}
+    .legend i.red{border-top-color:var(--red);border-top-style:dotted}
+    .legend i.grayline{border-top:2px solid var(--gray)}
+  </style>
+</header>
+
+<figure>
+<svg viewBox="0 0 1600 1120" role="img" aria-label="业务场景到本体调用的流程图">
+  <defs>
+    <marker id="ag" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#147d64"/></marker>
+    <marker id="aa" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b47612"/></marker>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b4232b"/></marker>
+    <marker id="ax" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#7b8797"/></marker>
+    <style>
+      .lane{fill:var(--lane);stroke:var(--line);stroke-width:1.2}
+      .lane-title{font-size:12px;font-weight:700;fill:var(--muted);letter-spacing:.08em}
+      .node rect{fill:var(--panel);stroke:var(--line);stroke-width:1.6;rx:10}
+      .node.business rect{stroke:var(--blue);stroke-width:2}
+      .node.prod rect{stroke:var(--green);stroke-width:2}
+      .node.know rect{stroke:#178a9a;stroke-width:1.8}
+      .node.shadow rect{stroke:var(--amber);stroke-width:2;stroke-dasharray:6 4}
+      .node.notmet rect{stroke:var(--red);stroke-width:2;stroke-dasharray:3 3}
+      .t1{font-size:15px;font-weight:700;fill:var(--ink)}
+      .t2{font-size:12px;fill:var(--muted)}
+      .t3{font-size:10.5px;fill:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+      .edge-green{fill:none;stroke:var(--green);stroke-width:2.4;marker-end:url(#ag)}
+      .edge-amber{fill:none;stroke:var(--amber);stroke-width:2.2;stroke-dasharray:8 5;marker-end:url(#aa)}
+      .edge-red{fill:none;stroke:var(--red);stroke-width:2.2;stroke-dasharray:3 4;marker-end:url(#ar)}
+      .edge-gray{fill:none;stroke:var(--gray);stroke-width:1.8;marker-end:url(#ax)}
+      .edge-label{font-size:11px;fill:var(--muted)}
+      .warn{font-size:11px;fill:var(--red);font-weight:700}
+    </style>
+  </defs>
+
+  <!-- lanes -->
+  <rect class="lane" x="36" y="96" width="1528" height="132" rx="14"/>
+  <text class="lane-title" x="54" y="118">1 · 业务场景 / 意图</text>
+  <rect class="lane" x="36" y="252" width="1528" height="142" rx="14"/>
+  <text class="lane-title" x="54" y="274">2 · 入口与编排</text>
+  <rect class="lane" x="36" y="418" width="1528" height="154" rx="14"/>
+  <text class="lane-title" x="54" y="440">3 · Skill 路由与执行（生产链）</text>
+  <rect class="lane" x="36" y="596" width="1528" height="252" rx="14"/>
+  <text class="lane-title" x="54" y="618">4 · 知识、证据与回执</text>
+  <rect class="lane" x="36" y="872" width="1528" height="188" rx="14"/>
+  <text class="lane-title" x="54" y="894">5 · 本体 / 语义层（与生产链的关系）</text>
+
+  <!-- LANE 1 nodes -->
+  <g class="node business" transform="translate(56,128)">
+    <rect width="360" height="88" rx="10"/>
+    <text class="t1" x="14" y="26">典型业务问题</text>
+    <text class="t2" x="14" y="48">“客户 CUST-CORP-0003 可推荐哪些产品？依据？”</text>
+    <text class="t3" x="14" y="70">业务场景 = 对公访前准备 / 推荐解释</text>
+  </g>
+  <g class="node business" transform="translate(470,128)">
+    <rect width="360" height="88" rx="10"/>
+    <text class="t1" x="14" y="26">意图约束（禁止空泛）</text>
+    <text class="t2" x="14" y="48">customerId · need · asOf · 推荐目标 · 产品域</text>
+    <text class="t3" x="14" y="70">frontend/.../ProductRecommendationWorkspace.vue:159-187</text>
+  </g>
+  <g class="node business" transform="translate(884,128)">
+    <rect width="340" height="88" rx="10"/>
+    <text class="t1" x="14" y="26">前端工作区提交</text>
+    <text class="t2" x="14" y="48">submitCreate → store.createRun（幂等键）</text>
+    <text class="t3" x="14" y="70">frontend/src/stores/useProductRecommendationStore.ts:72-86</text>
+  </g>
+
+  <!-- LANE 2 nodes -->
+  <g class="node prod" transform="translate(120,286)">
+    <rect width="320" height="90" rx="10"/>
+    <text class="t1" x="14" y="26">REST 入口</text>
+    <text class="t2" x="14" y="48">POST /api/v1/product-recommendation-runs</text>
+    <text class="t3" x="14" y="70">frontend/src/api/productRecommendation.ts:266-274</text>
+  </g>
+  <g class="node prod" transform="translate(520,286)">
+    <rect width="300" height="90" rx="10"/>
+    <text class="t1" x="14" y="26">Controller（薄）</text>
+    <text class="t2" x="14" y="48">ProductRecommendationController.createRun</text>
+    <text class="t3" x="14" y="70">apps/api/.../controller/...:52-70</text>
+  </g>
+  <g class="node prod" transform="translate(900,286)">
+    <rect width="380" height="90" rx="10"/>
+    <text class="t1" x="14" y="26">应用服务编排</text>
+    <text class="t2" x="14" y="48">buildKertRequest：客户上下文 + need + 快照 + 权限</text>
+    <text class="t3" x="14" y="70">ProductRecommendationApplicationService.java:159-223</text>
+  </g>
+
+  <!-- LANE 3 nodes -->
+  <g class="node prod" transform="translate(70,452)">
+    <rect width="350" height="100" rx="10"/>
+    <text class="t1" x="14" y="26">Skill 路由（当前=固定映射）</text>
+    <text class="t2" x="14" y="48">SP-15 · AC-PRODUCT-RECOMMEND-001</text>
+    <text class="t3" x="14" y="70">ProductRecommendationApplicationService.java:47-51,159-180</text>
+    <text class="t3" x="14" y="88">不是 ActivationPlanner 动态路由</text>
+  </g>
+  <g class="node prod" transform="translate(500,452)">
+    <rect width="300" height="100" rx="10"/>
+    <text class="t1" x="14" y="26">SkillExecutionPort</text>
+    <text class="t2" x="14" y="48">execute(SkillExecutionCommand)</text>
+    <text class="t3" x="14" y="70">Service.java:168 · EngagementConfig.java:155-178</text>
+    <text class="t3" x="14" y="88">未配置 dsh.base-url 时 fail-closed</text>
+  </g>
+  <g class="node prod" transform="translate(880,452)">
+    <rect width="390" height="100" rx="10"/>
+    <text class="t1" x="14" y="26">HTTP 执行器 → KERT</text>
+    <text class="t2" x="14" y="48">DshHttpSkillExecutionAdapter → /api/skill/execute</text>
+    <text class="t3" x="14" y="70">DshHttpSkillExecutionAdapter.java:97-109</text>
+    <text class="t3" x="14" y="88">KERT 返回推荐结果 + evidenceBundleId</text>
+  </g>
+
+  <!-- LANE 4 top row -->
+  <g class="node know" transform="translate(62,638)">
+    <rect width="330" height="92" rx="10"/>
+    <text class="t1" x="14" y="26">KERT SP-15 结果</text>
+    <text class="t2" x="14" y="48">eligibility / fit / reasons / contentHash</text>
+    <text class="t3" x="14" y="70">Service.java:246-296 · ProductRecommendationInvariantGuard</text>
+  </g>
+  <g class="node know" transform="translate(450,638)">
+    <rect width="330" height="92" rx="10"/>
+    <text class="t1" x="14" y="26">产品知识检索（依据支链）</text>
+    <text class="t2" x="14" y="48">ProductKnowledgeRetrievalPort → KERT → LightRAG 回退</text>
+    <text class="t3" x="14" y="70">KertRetrievalAdapter.java:64-84,122-176</text>
+  </g>
+  <g class="node know" transform="translate(838,638)">
+    <rect width="340" height="92" rx="10"/>
+    <text class="t1" x="14" y="26">知识合同（候选）</text>
+    <text class="t2" x="14" y="48">EvidenceSpan · FieldAssertion · ProductKnowledgeRelease</text>
+    <text class="t3" x="14" y="70">specs/CONTRACT_INDEX.yaml:510-589（status CANDIDATE）</text>
+  </g>
+  <g class="node know" transform="translate(1236,638)">
+    <rect width="300" height="92" rx="10"/>
+    <text class="t1" x="14" y="26">解释与证据</text>
+    <text class="t2" x="14" y="48">evidenceRefs · sourceType · traceId</text>
+    <text class="t3" x="14" y="70">frontend/src/api/productRecommendation.ts:113-216</text>
+  </g>
+
+  <!-- LANE 4 bottom row -->
+  <g class="node prod" transform="translate(150,770)">
+    <rect width="330" height="62" rx="10"/>
+    <text class="t1" x="14" y="24">不变量守卫 + 版本落库</text>
+    <text class="t3" x="14" y="46">Service.java:246-296 · 违规 → FAILED_CLOSED</text>
+  </g>
+  <g class="node prod" transform="translate(570,770)">
+    <rect width="300" height="62" rx="10"/>
+    <text class="t1" x="14" y="24">人工闸门 HG-D01</text>
+    <text class="t3" x="14" y="46">Service.java:348-407 · 版本/ETag/证据/权限</text>
+  </g>
+  <g class="node prod" transform="translate(960,770)">
+    <rect width="330" height="62" rx="10"/>
+    <text class="t1" x="14" y="24">受控动作 / ActionReceipt</text>
+    <text class="t3" x="14" y="46">ControlledActionService.dispatch()</text>
+  </g>
+
+  <!-- LANE 5 nodes -->
+  <g class="node shadow" transform="translate(78,916)">
+    <rect width="340" height="104" rx="10"/>
+    <text class="t1" x="14" y="26">OntologyPort → JenaOntologyAdapter</text>
+    <text class="t2" x="14" y="48">真实装配：默认读 gits-core.owl.ttl</text>
+    <text class="t3" x="14" y="70">KnowledgeArchitectureConfig.java:167-174</text>
+    <text class="t3" x="14" y="88">JenaOntologyAdapter.java:22-35,53-97</text>
+  </g>
+  <g class="node shadow" transform="translate(470,916)">
+    <rect width="320" height="104" rx="10"/>
+    <text class="t1" x="14" y="26">本体合同源</text>
+    <text class="t2" x="14" y="48">specs/semantic/gits-core.owl.ttl</text>
+    <text class="t3" x="14" y="70">CTR-SEM-002 · 32 类 / 单一本体</text>
+    <text class="t3" x="14" y="88">CONTRACT_INDEX.yaml:50-60</text>
+  </g>
+  <g class="node shadow" transform="translate(842,916)">
+    <rect width="370" height="104" rx="10"/>
+    <text class="t1" x="14" y="26">ActivationPlanner / RoutePolicyEvaluator</text>
+    <text class="t2" x="14" y="48">先 load 本体 → route → 合同 → 地图 → 资产</text>
+    <text class="t3" x="14" y="70">DefaultActivationPlanner.java:115-203</text>
+    <text class="t3" x="14" y="88">⚠ 已装配但无生产业务入口（待接线）</text>
+  </g>
+  <g class="node notmet" transform="translate(1264,916)">
+    <rect width="272" height="104" rx="10"/>
+    <text class="t1" x="14" y="26">语义查询 / SIM 本体</text>
+    <text class="t2" x="14" y="48">SemanticQueryPort 未装配</text>
+    <text class="t3" x="14" y="70">ONTO1 SIM = CANDIDATE</text>
+    <text class="t3" x="14" y="88">semantic-consumption NOT_MET</text>
+  </g>
+
+  <!-- production edges -->
+  <path class="edge-green" d="M416 172 H470"/>
+  <path class="edge-green" d="M830 172 H884"/>
+  <path class="edge-green" d="M1054 216 V286 H280"/>
+  <path class="edge-green" d="M440 376 V286 H520"/>
+  <path class="edge-green" d="M820 376 V286 H900"/>
+  <path class="edge-green" d="M1280 376 V452 H245"/>
+  <path class="edge-green" d="M420 552 V452 H650"/>
+  <path class="edge-green" d="M800 552 V452 H1075"/>
+  <path class="edge-green" d="M1075 552 V638 H227"/>
+  <path class="edge-green" d="M227 730 V770"/>
+  <path class="edge-green" d="M480 801 H570"/>
+  <path class="edge-green" d="M870 801 H960"/>
+  <path class="edge-green" d="M1290 801 H1386" opacity="0"/>
+
+  <!-- knowledge / evidence edges -->
+  <path class="edge-gray" d="M392 684 H450"/>
+  <path class="edge-gray" d="M780 684 H838"/>
+  <path class="edge-gray" d="M1178 684 H1236"/>
+  <path class="edge-gray" d="M1536 684 V760 H1290"/>
+  <text class="edge-label" x="1298" y="752">证据链回流</text>
+
+  <!-- shadow ontology edges -->
+  <path class="edge-amber" d="M1018 916 V860 H970"/>
+  <path class="edge-amber" d="M842 968 H418"/>
+  <path class="edge-amber" d="M470 968 H248"/>
+  <text class="edge-label" x="640" y="858">本体内容 SHA-256 进入 planHash / ontologyEvidence</text>
+  <path class="edge-amber" d="M1200 916 V866 H1130"/>
+  <text class="warn" x="1138" y="858">无生产业务入口（待接线）</text>
+
+  <!-- not wired / NOT_MET edge -->
+  <path class="edge-red" d="M1400 916 V700 H1570 V600 H790 V552"/>
+  <line x1="780" y1="542" x2="800" y2="562" stroke="#b4232b" stroke-width="3"/>
+  <line x1="800" y1="542" x2="780" y2="562" stroke="#b4232b" stroke-width="3"/>
+  <text class="warn" x="1300" y="690">未装配 · 不参与当前推荐计算</text>
+
+  <!-- small annotations -->
+  <text class="edge-label" x="56" y="1082">读图：先沿绿色实线读生产链；本体只在琥珀虚线的 GITS shadow 链中被加载，红色点线表示尚未接入。</text>
+  <text class="edge-label" x="56" y="1102">结论：本体是语义约束与可解释底座（类/属性/IRI/版本哈希），不是当前“可推荐产品”计算的运行时依赖。</text>
+</svg>
+</figure>
+
+<section class="notes">
+  <div class="card">
+    <h2>典型业务场景与本体是什么关系？</h2>
+    <ul>
+      <li>业务真正执行的是 <code>KERT SP-15</code>：前端提交带 customerId / need / asOf 的意图，应用服务固定映射到 <code>SP-15</code> 与激活合同 <code>AC-PRODUCT-RECOMMEND-001</code>，经 <code>SkillExecutionPort</code> 调 KERT 得到推荐结果与证据。</li>
+      <li>本体没有直接参与这次推荐计算：<code>SemanticQueryPort</code> 在 <code>apps/api/src/main</code> 未装配，ONTO1 SIM 四层本体仍为 CANDIDATE / NOT_EFFECTIVE。</li>
+      <li>本体的真实价值在 GITS 本地“激活计划”链路：<code>DefaultActivationPlanner</code> 先加载 <code>gits-core.owl.ttl</code>，把本体内容 SHA-256 写入 <code>planHash</code> 与 <code>ontologyEvidence</code>——本体变，计划必变。</li>
+      <li>因此当前关系是“语义底座 / 可解释约束”，不是“推荐链路上的实时推理依赖”。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>状态与边界（避免误读）</h2>
+    <ul>
+      <li>绿色：已在生产装配路径上的代码（Controller / Service / SkillExecutionPort / DshHttpSkillExecutionAdapter / OntologyPort / JenaOntologyAdapter）。</li>
+      <li>琥珀：<code>ActivationPlanner</code>、<code>RoutePolicyEvaluator</code>、知识地图与资产解析代码齐全，但无生产业务入口；文件见 <code>docs/architecture/candidates/GITS-知识侧待接线清单-V1.0.md:52,80-98</code>。</li>
+      <li>红色：<code>SemanticQueryPort</code>、<code>FailClosedSemanticQueryGuard</code>、SIM 四层本体均属未装配/候选；<code>semantic-consumption=NOT_MET</code>。</li>
+      <li>合同状态：产品推荐、产品知识解读取证等仍多为 CANDIDATE；<code>CTR-PK-INT-001</code> 实现已下线。本图不构成 Gate 通过。</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  const btn = document.getElementById('themeBtn');
+  btn.addEventListener('click', () => {
+    const root = document.documentElement;
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    btn.textContent = next === 'dark' ? '切换浅色' : '切换深色';
+  });
+</script>
+</body>
+</html>

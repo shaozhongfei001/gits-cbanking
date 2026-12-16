@@ -1,0 +1,33 @@
+LOOP=ONTO1-unattended-longhaul
+SESSION=Owner 同意架构师建议后的开工前条件核验
+COMMIT=b72b8bb2775237a3237346122cde28ebe790fbf7
+OWNER_DECISION=同意你的建议，如果具备条件就开工
+--- C1 授权签署页 / 机读回执 ---
+(none)
+C1=ABSENT
+--- C2 T-8 数据平台方书面同意回执 ---
+C2=ABSENT
+--- C3 已批准 ADR（目标形态变更） ---
+docs/architecture/ADR-0018-oracle-data-understanding-migration-to-kert.md
+C3=ABSENT (仅 ADR-ONTO1-namespace-neutral-iri-DRAFT.md 为 DRAFT)
+--- C4 数据所有者授权 / 独立QA具名 / 四Owner签署 ---
+loops/ONTO1-unattended-longhaul/STATE.json:8:  "qa_actor": null,
+loops/ONTO1-unattended-longhaul/EVIDENCE.json:9:      "actor": "tech_lead",
+loops/ONTO1-unattended-longhaul/EVIDENCE.json:19:      "actor": "tech_lead",
+loops/ONTO1-unattended-longhaul/EVIDENCE.json:29:      "actor": "tech_lead",
+loops/ONTO1-unattended-longhaul/EVIDENCE.json:38:    "actor": null,
+C4=ABSENT
+--- C5 合同源与门禁状态 ---
+134:      "migration_status": "pending_kert_landing"
+178:      "migration_status": "pending_kert_landing"
+196:      "migration_status": "pending_kert_landing"
+214:      "migration_status": "pending_kert_landing"
+19:    "current": "RETURN_TO_HLD",
+--- C6 hard veto 完整性 ---
+| **数据平台方** | L1 A-Box 权威（客户/法人/集团/产品身份）、数据投影 | 数据 Owner（D4）+ 源系统代表 | 涉及 L1 实例权威或投影的决议**不得通过** |
+| T-8 | 数据投影合同生效（D4 域） | A-Box 权威不可由 GITS/KERT 自定 | 设计 §3.2 |
+| L1 实例权威 / 投影生效 | **数据平台方** | 设计 §3.2：GITS/KERT 只持授权投影 |
+**约束**：`veto` 必须**具名、书面、给理由与解除条件**；不得以"沉默"或"未回复"行使否决（沉默 ⇒ 该方未参与，决议按 §5.3 处理，**不得**视为同意）。
+C6=INTACT
+VERDICT=CONDITIONS_NOT_MET / HUMAN_GATE(T-8) / NO_START
+EXIT_CODE=2

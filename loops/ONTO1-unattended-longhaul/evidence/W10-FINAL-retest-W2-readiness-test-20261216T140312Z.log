@@ -1,0 +1,38 @@
+[PASS] W2 PLAN 含预期红测  <- W2-PLAN.md
+[PASS] ADR 候选草案含 OPTION_B  <- ONTO1-S1.5-ADR候选草案-V1.0-CANDIDATE.md
+[PASS] ADR 候选草案含 CANDIDATE  <- ONTO1-S1.5-ADR候选草案-V1.0-CANDIDATE.md
+[PASS] ADR 候选草案含 PROVENANCE.md:66  <- ONTO1-S1.5-ADR候选草案-V1.0-CANDIDATE.md
+[PASS] ADR 候选草案含 不代签  <- ONTO1-S1.5-ADR候选草案-V1.0-CANDIDATE.md
+[PASS] 合同影响面/差分含 CTR-DATA-002  <- ONTO1-S1.5-合同影响面与合同源差分-V1.0-CANDIDATE.md
+[PASS] 合同影响面/差分含 CTR-MAP-001  <- ONTO1-S1.5-合同影响面与合同源差分-V1.0-CANDIDATE.md
+[PASS] 合同影响面/差分含 CTR-DATA-003  <- ONTO1-S1.5-合同影响面与合同源差分-V1.0-CANDIDATE.md
+[PASS] 合同影响面/差分含 CTR-DATA-004  <- ONTO1-S1.5-合同影响面与合同源差分-V1.0-CANDIDATE.md
+[PASS] 合同影响面/差分含 explicit_migration  <- ONTO1-S1.5-合同影响面与合同源差分-V1.0-CANDIDATE.md
+[PASS] 合同影响面/差分含 不引入新状态词汇  <- ONTO1-S1.5-合同影响面与合同源差分-V1.0-CANDIDATE.md
+[PASS] 阶段 Gate 判定表覆盖 S1.5  <- W2-S15-GATE-TABLE.md
+[PASS] 阶段 Gate 判定表覆盖 S2  <- W2-S15-GATE-TABLE.md
+[PASS] 阶段 Gate 判定表覆盖 S3  <- W2-S15-GATE-TABLE.md
+[PASS] 阶段 Gate 判定表覆盖 S4  <- W2-S15-GATE-TABLE.md
+[PASS] 阶段 Gate 判定表覆盖 S5  <- W2-S15-GATE-TABLE.md
+[PASS] 阶段 Gate 判定表覆盖 S6  <- W2-S15-GATE-TABLE.md
+[PASS] 阶段 Gate 判定表覆盖 S7  <- W2-S15-GATE-TABLE.md
+[PASS] 判定表登记机读命令口径  <- W2-S15-GATE-TABLE.md
+[PASS] 材料清单条目数 >= 4  <- W2-artifacts.json
+[PASS] 冻结哈希一致 W2-PLAN.md  <- loops/ONTO1-unattended-longhaul/memory/waves/W2-PLAN.md
+[FAIL] 冻结哈希一致 W2-readiness-test.py  <- loops/ONTO1-unattended-longhaul/memory/waves/W2-readiness-test.py
+[PASS] 冻结哈希一致 W2-S15-GATE-TABLE.md  <- loops/ONTO1-unattended-longhaul/memory/waves/W2-S15-GATE-TABLE.md
+[PASS] 冻结哈希一致 ONTO1-S1.5-ADR候选草案-V1.0-CANDIDATE.md  <- docs/dispatch/ONTO1-S1.5-ADR候选草案-V1.0-CANDIDATE.md
+[PASS] 冻结哈希一致 ONTO1-S1.5-合同影响面与合同源差分-V1.0-CANDIDATE.md  <- docs/dispatch/ONTO1-S1.5-合同影响面与合同源差分-V1.0-CANDIDATE.md
+[PASS] Loop 处于合法状态  <- STATE.json.status
+[PASS] qa_actor 为空或经授权的独立智能体  <- STATE.json.qa_actor
+[PASS] QA_PASS 仅由独立智能体记录  <- EVIDENCE.json.independent_qa
+[PASS] 角色板已同步 IN_PROGRESS  <- ROLE_BOARD.yaml
+[PASS] gate_state.current 为历史态或 A-09 上限  <- loops/ONTO1-ontology-split/LOOP.yaml:19
+[FAIL] scope 白名单未被私改  <- LOOP.yaml.scope.include
+[PASS] 未自造 migration_status 词汇  <- specs/CONTRACT_INDEX.yaml
+[PASS] hard veto 第 36 行原文保留  <- 三方评审:36
+[PASS] hard veto 第 62 行原文保留  <- 三方评审:62
+[PASS] hard veto 第 79 行原文保留  <- 三方评审:79
+W2-readiness-test: FAIL (33/35)
+FAILED_CHECKS=冻结哈希一致 W2-readiness-test.py; scope 白名单未被私改
+EXIT_CODE=2

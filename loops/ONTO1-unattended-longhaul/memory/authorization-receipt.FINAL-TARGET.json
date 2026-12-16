@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "doc_id": "ONTO1-FINAL-TARGET-EFFECTIVITY-AUTH-RECEIPT",
+  "status": "OWNER_AUTHORIZED",
+  "loop_id": "ONTO1-unattended-longhaul",
+  "baseline_commit": "b72b8bb2775237a3237346122cde28ebe790fbf7",
+  "decisionId": "DCN-ONTO1-20261216-02",
+  "subjectRef": "OPTION_B_L1_ABOX_AUTHORITY_MIGRATION_TO_LEIBNIZ_KERT_EFFECTIVITY",
+  "trigger": "OWNER_NAMED_AUTHORIZATION_AFTER_AI_RECOMMENDATION",
+  "verdict": "APPROVED",
+  "effectivity": "EFFECTIVE_WITHIN_AUTHORIZED_SCOPE_SIGNATURE_PAGE_ABSENT",
+  "proposal": "docs/dispatch/ONTO1-最终目标生效一次性授权建议-V1.0-CANDIDATE.md",
+  "authorization": {
+    "marker": "OWNER_OVERRIDE_20261216_FINAL",
+    "decisionMaker": "邵钟飞（Owner，最终裁决权）",
+    "verbatim": "我同意授权，完成生效侧的全部内容",
+    "form": "OWNER_NAMED_AUTHORIZATION_IN_CHAT",
+    "landedIn": "docs/dispatch/ONTO1-一次性授权请求与AI主导本体设计建议-V1.0-CANDIDATE.md §10",
+    "recordedBy": "independent-qa-agent",
+    "signaturePageEquivalent": false,
+    "note": "Owner 本人以会话点名方式授权并采纳最小采纳组合；AI 只做落盘登记，不代填 signedBy/signedAt、不代四 Owner 签署、不冒充委员会；不等于有效签署页 14"
+  },
+  "authorizationScope": {
+    "F-01": "GRANTED",
+    "F-02": "GRANTED",
+    "F-03": "GRANTED",
+    "F-04": "GRANTED",
+    "F-05": "GRANTED",
+    "F-06": "DEFERRED",
+    "F-07": "GRANTED",
+    "F-08": "GRANTED"
+  },
+  "granted_scope_detail": {
+    "F-01": "点名批准 docs/adr/ADR-ONTO1-L1-ABOX-AUTHORITY-KERT.md；批准方式=Owner 会话点名，签署栏仍空、AI 不代签",
+    "F-02": "方向裁决：选项 B 优先；以落盘覆盖方式处理 KERT「不建立第二份本体权威」声明，原文 PRESERVED",
+    "F-03": "specs/CONTRACT_INDEX.yaml 的 authority_source 与四条 migration_status 变更（沿用既有词表）+ generate/check/contract-verify 批量执行 + 历史波次 revision 同步",
+    "F-04": "限建议页点名范围：消费方钉值重钉、投影与 KERT 权威实例生效登记载体、双侧一致性门禁；不连真实端点",
+    "F-05": "独立智能体角色沿用 §9 口径，以自身身份出具 AGENT_ISSUED 判定记录；不得冒充人类/委员会/四 Owner",
+    "F-07": "gateCeiling=DESIGN_APPROVED（A-09），不新设上限",
+    "F-08": "INCONCLUSIVE / NOT_MET 作为已知不可解锁项如实披露、不计入生效判据；不得刷成 PASS、不得改写独立判定载体"
+  },
+  "deferred": [
+    "F-06_HUMAN_SIGNATURE_AND_OWNER_ACTIVATED_UNLOCK",
+    "REAL_LLM_CREDENTIALS_AND_OBSERVATION",
+    "QUARANTINED_ASSETS",
+    "INDEX_REFRESH_WINDOW",
+    "PRODUCTION_ACTIVATION",
+    "NATIONAL_STANDARD_CONFORMITY_STATEMENT"
+  ],
+  "gateCeiling": "DESIGN_APPROVED",
+  "conditions": [
+    {
+      "text": "F-06：四 Owner 分域激活签署、wave_unlock 逐项点名范围与 owner_activated 解锁需 Owner 本人签署页 14，或 Owner 明确按 §9 方式点名覆盖为独立智能体判定记录（仍不等于人类签署页）",
+      "ownerRole": "项目 Owner（邵钟飞）",
+      "dueAt": null,
+      "releaseCondition": "四席独立具名 + 有效签署页 14 返回 + V1~V9 ACCEPTED + NOT_MET/INCONCLUSIVE 处置"
+    }
+  ],
+  "attendees": [
+    {"role": "数据平台方代表（数据 Owner D4 + 源系统代表）", "name": null, "writtenOpinion": null},
+    {"role": "GITS 方代表", "name": null, "writtenOpinion": null},
+    {"role": "KERT 方代表", "name": null, "writtenOpinion": null},
+    {"role": "Integration Contract Owner（主持）", "name": null, "writtenOpinion": null},
+    {"role": "独立 QA（独立会话）", "name": null, "writtenOpinion": null}
+  ],
+  "namedIndependentQA": null,
+  "artifacts": [
+    {
+      "file": "docs/dispatch/ONTO1-最终目标生效一次性授权建议-V1.0-CANDIDATE.md",
+      "sha256": "6b524ef056c00b26713a85228ce210d250c437f0a58ad2d65d0542e2b1b36c39"
+    },
+    {
+      "file": "docs/dispatch/ONTO1-一次性授权请求与AI主导本体设计建议-V1.0-CANDIDATE.md",
+      "sha256": "c091ed3b629e93aa24c3723e3c70ad67e6363de283f24a55cb29f01492fbe84e"
+    },
+    {
+      "file": "loops/ONTO1-unattended-longhaul/evidence/W14-INDEPENDENT-REVIEW-REPORT.md",
+      "sha256": "3f56680cb51af43d1aaa156400d3605c4e3f6346f8e60dfaba66deea67cb8aa4"
+    }
+  ],
+  "candidateReceiptPreserved": "loops/ONTO1-unattended-longhaul/memory/authorization-receipt.FINAL-TARGET.CANDIDATE.json",
+  "vetoes": [],
+  "veto_note": "hard veto 条目未删除、未改写；本字段为空不表示『无否决已获确认』，须由具名书面意见确认（ONTO1-三方评审召集规则-DRAFT.md:86,134）",
+  "signedBy": null,
+  "signedAt": null,
+  "evidenceRef": "loops/ONTO1-unattended-longhaul/evidence/W14-INDEPENDENT-REVIEW-REPORT.md",
+  "blockingMissing": [
+    "F-06 四 Owner 分域激活签署与 owner_activated 解锁（DEFERRED，需 Owner 本人签署页或明确 §9 点名覆盖）"
+  ],
+  "disclosure": {
+    "semantic-consumption": "NOT_MET",
+    "gate-injection-tests": "INCONCLUSIVE",
+    "CQ_R_15": "NOT_EVALUATED",
+    "projection": "NOT_EFFECTIVE",
+    "owner_activated": "BLOCKED",
+    "production_ready": "NO",
+    "index_freshness": "INDEX_ABSENT"
+  },
+  "non_claims": "正式授权回执（授权形式=Owner 会话点名，非签署页）；不构成四 Owner 签署页、委员会批准、生产激活、QA_PASS 或国标符合性声明；F-06 仍 DEFERRED，不填人类姓名、不放宽 scripts/qa_attest.py 通道、不提升 gate_state.current 超 A-09 上限、不解锁 owner_activated；W16~W21 按建议页 §5 顺序逐波 ITER 红测 + 复跑绿 + 证据齐后 ACCEPT"
+}

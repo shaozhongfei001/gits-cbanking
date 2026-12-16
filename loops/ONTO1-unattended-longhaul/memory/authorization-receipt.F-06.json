@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "doc_id": "ONTO1-F06-ACTIVATION-AUTH-RECEIPT",
+  "status": "OWNER_AUTHORIZED",
+  "loop_id": "ONTO1-unattended-longhaul",
+  "baseline_commit": "b72b8bb2775237a3237346122cde28ebe790fbf7",
+  "decisionId": "DCN-ONTO1-20261216-03",
+  "subjectRef": "F-06_FOUR_OWNER_DOMAIN_ACTIVATION_SIGNATURE_AND_OWNER_ACTIVATED_UNLOCK_AUTHORIZATION_RECORD",
+  "trigger": "OWNER_SECOND_NAMED_AUTHORIZATION_AFTER_AI_DISCLOSURE",
+  "verdict": "APPROVED",
+  "effectivity": "NOT_EFFECTIVE",
+  "proposal": "docs/dispatch/ONTO1-F-06分域激活解锁方案建议-V1.0-CANDIDATE.md",
+  "proposalId": "ONTO1-F06-ACTIVATION-AUTH-01",
+  "authorization": {
+    "marker": "OWNER_OVERRIDE_20261216_F06",
+    "secondMarker": "OWNER_OVERRIDE_20261216_F06_FILL",
+    "decisionMaker": "邵钟飞（Owner，最终裁决权）",
+    "verbatim": "我「邵钟飞」点名授权：采纳 ONTO1-F06-ACTIVATION-AUTH-01 的最小采纳组合中的路线 ①，\n签署页 14 已由四席独立具名并有效返回；按建议页 §5 逐项点名 wave_unlock 范围：＿＿＿＿＿；\nhard veto 三行与 agent_must_not 五条原文保留，gateCeiling=DESIGN_APPROVED 不变，\nqa_attest.py 通道不放宽；不填任何 AI 代签字段；V1~V9 与 NOT_MET/INCONCLUSIVE 处置\n按 D4 逐项核对后另行列明；授权后按建议页 §7 顺序连续无人值守执行，清单内不再请示。",
+    "secondVerbatim": "让解锁继续执行，落盘你提到的四项，signedBy / signedAt 我授权填写",
+    "form": "OWNER_NAMED_AUTHORIZATION_IN_CHAT",
+    "landedIn": "docs/dispatch/ONTO1-F-06-Owner点名授权落盘登记-V1.0.md；docs/dispatch/ONTO1-F-06-Owner二次点名授权落盘登记-V1.0.md",
+    "recordedBy": "independent-qa-agent",
+    "signaturePageEquivalent": false,
+    "recordType": "OWNER_REVIEW",
+    "note": "正式授权回执只登记授权事实与签名字段誊写；授权形式=Owner 会话点名，不是有效签署页 14、不是四 Owner 签署、不构成 ARCHITECTURE_COMMITTEE_APPROVED 或 QA_PASS；不解锁 owner_activated、不改 wave_unlock 状态位"
+  },
+  "signatureTranscription": {
+    "recordType": "OWNER_REVIEW",
+    "authorizationMarker": "OWNER_OVERRIDE_20261216_F06_FILL",
+    "transcribedBy": "independent-qa-agent（秘书处/登记角色）",
+    "ownerSpecifiedValues": {"signedBy": "邵钟飞", "signedAt": "2026-12-16"},
+    "note": "按 Owner 点名授权由登记角色机械誊写 Owner 指定值，沿用 docs/review/ARCH-ONTO-2026-001_委员会书面复审决议_V1.0-20261216.md:9,131 的既有先例；记录类型 OWNER_REVIEW，四席同一自然人，不声称四席独立性成立；不等于有效签署页 14、不代四 Owner 签署、不代勾六项决议、不伪造书面意见；attendees[].name 与 namedIndependentQA 仍为 null",
+    "overrideObject": "建议页 §6.1「由 AI 代填 signedBy 或代四 Owner 签署」这一不接受形式、授权文档 §10 红线「不填 signedBy / signedAt」，仅限 F-06 授权回执的这两个字段；原条款文本 PRESERVED",
+    "notOverridden": ["agent_must_not 五条", "hard veto 三行", "forbidden_now 八条", "role_holders", "no_premature_promotion", "scripts/qa_attest.py 通道", "gateCeiling=DESIGN_APPROVED", "attendees[].name", "namedIndependentQA"]
+  },
+  "authorizationScope": {
+    "R-01_HUMAN_SIGNATURE_PAGE_14": "GRANTED",
+    "R-02_AGENT_ISSUED_NAMED_OVERRIDE": "DENIED",
+    "R-03_CONTINUE_DEFERRED": "DENIED"
+  },
+  "waveUnlockNaming": {
+    "wave_minus_1": "PENDING",
+    "wave_0": "PENDING",
+    "wave_1": "PENDING",
+    "wave_2": "PENDING",
+    "wave_3": "PENDING",
+    "cq3_product_relations": "PENDING",
+    "owner_activated": "PENDING"
+  },
+  "waveUnlockNamingNote": "Owner 未给出 7 项逐项点名取值（首次授权原文留 ＿＿＿＿＿，二次授权未补值）；空白授权不可执行，AI 不代选择治理判据、不新造状态词汇；loops/ONTO1-ontology-split/LOOP.yaml:53-60 原有 6 项 BLOCKED 未改",
+  "unlockExecuted": false,
+  "gateCeiling": "DESIGN_APPROVED",
+  "conditions": [
+    {
+      "text": "KERT D4：四席独立具名 + 有效签署页 14 + V1~V9 ACCEPTED + NOT_MET/INCONCLUSIVE 处置，才重新讨论解锁",
+      "source": "../Leibniz-KERT/specs/onto1-owner-decision-2026-12-15.yaml:74-77",
+      "ownerRole": "项目 Owner（邵钟飞）",
+      "releaseCondition": "四项逐项核对并具名落盘；AI 不代判、不外推为满足"
+    }
+  ],
+  "attendees": [
+    {"role": "L1 公共语义 Owner", "name": null, "writtenOpinion": null},
+    {"role": "L2 Knowledge Owner", "name": null, "writtenOpinion": null},
+    {"role": "L3 GITS Owner", "name": null, "writtenOpinion": null},
+    {"role": "L4 Integration Contract Owner（主持）", "name": null, "writtenOpinion": null},
+    {"role": "独立 QA（独立会话）", "name": null, "writtenOpinion": null}
+  ],
+  "namedIndependentQA": null,
+  "artifacts": [
+    {
+      "file": "docs/dispatch/ONTO1-F-06分域激活解锁方案建议-V1.0-CANDIDATE.md",
+      "sha256": "b37861bea20cc9b8534f2af64e4be1df74dbf4628102c78aa13275e98fc7cc81"
+    },
+    {
+      "file": "docs/dispatch/ONTO1-F-06-Owner点名授权落盘登记-V1.0.md",
+      "sha256": "5bd95a338717329afb733dd3857673c97b10c3b737ddc1ce6d2569e20be02b6a"
+    },
+    {
+      "file": "docs/dispatch/ONTO1-F-06-Owner二次点名授权落盘登记-V1.0.md",
+      "sha256": "638b7ad717d58196a5fcaa569f79b5557789dfaba4940cbd1b4cd44595afe000"
+    },
+    {
+      "file": "loops/ONTO1-unattended-longhaul/evidence/W24-F06-V1-V9-ITEMIZED-REVIEW.md",
+      "sha256": "cdde7c351c25d3ca7e669cb672253dd1c01fa3fd648baaa71369d21c9d503e1a"
+    }
+  ],
+  "candidateReceiptPreserved": "loops/ONTO1-unattended-longhaul/memory/authorization-receipt.F-06.CANDIDATE.json",
+  "relatedReceiptPreserved": "loops/ONTO1-unattended-longhaul/memory/authorization-receipt.FINAL-TARGET.json",
+  "vetoes": [],
+  "veto_note": "hard veto 条目未删除、未改写；本字段为空不表示『无否决已获确认』，须由具名书面意见确认（ONTO1-三方评审召集规则-DRAFT.md:86,134）",
+  "signedBy": "邵钟飞",
+  "signedAt": "2026-12-16",
+  "evidenceRef": "loops/ONTO1-unattended-longhaul/evidence/W23-F06-UNLOCK-GAP-REVIEW.md",
+  "blockingMissing": [
+    "建议页 §5 的 7 项 wave_unlock 逐项点名取值（空白授权，AI 不代选择治理判据）",
+    "四席独立具名的书面意见与有效签署页 14（现归档件为 OWNER_REVIEW 四席同一自然人、PASS_WITH_REQUIRED_CHANGES 条件未关）",
+    "V1~V9 ACCEPTED 的人类/独立受理判定（W24 仅落 AGENT_ISSUED 逐项核对，不构成 ACCEPTED）",
+    "NOT_MET / INCONCLUSIVE 具体处置的责任方/窗口点名（F-08 口径为如实披露、不计入生效判据）"
+  ],
+  "disclosure": {
+    "semantic-consumption": "NOT_MET",
+    "gate-injection-tests": "INCONCLUSIVE",
+    "CQ_R_15": "NOT_EVALUATED",
+    "S5_acceptance": "NO_S5_ACCEPTANCE",
+    "owner_activated": "BLOCKED",
+    "production_ready": "NO",
+    "index_freshness": "INDEX_ABSENT"
+  },
+  "non_claims": "F-06 正式授权回执（授权形式=Owner 会话点名；signedBy/signedAt 为 Owner 点名授权下机械誊写的 Owner 指定值，记录类型 OWNER_REVIEW）；不构成有效签署页 14、四 Owner 独立具名签署、委员会批准、ControlledAction、Gate ACCEPT、QA_PASS、ARCHITECTURE_COMMITTEE_APPROVED、国标符合性声明、owner_activated 解锁、生产激活或生产就绪；FINAL-TARGET 正式回执 F-06 仍 DEFERRED、其 signedBy 仍 null；waveUnlockNaming 7 项仍 PENDING，unlockExecuted=false；不冒充人类/委员会/四 Owner、不填 attendees[].name / namedIndependentQA、不伪造书面意见、不放宽 scripts/qa_attest.py 通道、不提升 gate_state.current 超 A-09 上限、不手改 generated/、不启用隔离资产；INCONCLUSIVE / NOT_MET 按 F-08 如实披露、不计入生效判据；未落盘点名结论视为不存在"
+}

@@ -1,0 +1,23 @@
+{
+  "authoritativeRootDomain": null,
+  "iriPolicy": "PENDING:{NS-L1}#X（D3 未签署，禁止正式根域字面量）",
+  "prefixes": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "simcard": "https://onto1.sim.invalid/abox/kcard/",
+    "simcust": "https://onto1.sim.invalid/abox/customer/",
+    "simfield": "https://onto1.sim.invalid/fields/",
+    "siml1": "https://onto1.sim.invalid/l1#",
+    "siml2": "https://onto1.sim.invalid/l2#",
+    "siml3": "https://onto1.sim.invalid/l3#",
+    "siml4": "https://onto1.sim.invalid/l4#",
+    "simprod": "https://onto1.sim.invalid/abox/product/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "productionNamespaceUntouched": "https://gientech.com/gits/kno/",
+  "simNamespace": "https://onto1.sim.invalid/",
+  "status": "SIMULATION_ONLY / NOT_AUTHORITATIVE / SIM_DESIGN_ONLY / NOT_EFFECTIVE",
+  "versionIRIPin": null
+}

@@ -1,0 +1,39 @@
+[PASS] W13 PLAN 已落盘  <- W13-PLAN.md
+[PASS] W12 权威形状源哈希未变  <- l1-abox-authority.shacl.ttl
+[PASS] 形状哈希仍与 manifest 一致  <- generated/manifest.json
+[PASS] 运行时加载测试已落  <- adapters/semantic-jena/src/test/java/com/gien/gits/adapter/jena/Onto1L1AboxRuntimeLoadingTest.java
+[PASS] 复用既有 OntologyPort 适配器  <- Onto1L1AboxRuntimeLoadingTest.java
+[PASS] 复用既有形状验证适配器  <- Onto1L1AboxRuntimeLoadingTest.java
+[PASS] 个体计数可机读留证  <- Onto1L1AboxRuntimeLoadingTest.java
+[PASS] fail-closed 缺失态  <- Onto1L1AboxRuntimeLoadingTest.java
+[PASS] fail-closed 畸形态  <- Onto1L1AboxRuntimeLoadingTest.java
+[PASS] W12 具名码可见性联动  <- Onto1L1AboxRuntimeLoadingTest.java
+[PASS] JUnit 复跑绿留证  <- evidence/W13-ITER-green-junit-*.log
+[PASS] JUnit 绿且 exit=0  <- W13-ITER-green-junit-20261216T143140Z.log
+[PASS] 候选数据图个体数 >0 已留证  <- W13-ITER-green-junit-20261216T143140Z.log
+[PASS] W13 make check 证据（exit=0）  <- evidence/W13-check-*.log
+[PASS] W13 ITER 红测留证（exit=2）  <- evidence/W13-ITER-red-runtime-*.log
+[PASS] W13 红测先登记 FAILURES.md  <- FAILURES.md
+[PASS] W13 波次复跑留证存在  <- evidence/W13-ITER-green-runtime-*.log
+[PASS] 运行时 A-Box 证据载体表已落  <- W13-RUNTIME-ABOX-TABLE.md
+[PASS] 载体表声明不代替独立 QA 判定  <- W13-RUNTIME-ABOX-TABLE.md
+[PASS] 载体表如实披露生产运行时个体仍 0  <- W13-RUNTIME-ABOX-TABLE.md
+[PASS] 载体表如实披露 NOT_EVALUATED  <- W13-RUNTIME-ABOX-TABLE.md
+[PASS] 载体表如实披露 INCONCLUSIVE  <- W13-RUNTIME-ABOX-TABLE.md
+[PASS] 载体表如实披露 NOT_EFFECTIVE  <- W13-RUNTIME-ABOX-TABLE.md
+[PASS] 五个 ONTO1 合同在册  <- CONTRACT_INDEX.yaml
+[PASS] scope 仍含授权白名单  <- LOOP.yaml.scope.include
+[PASS] QA_PASS 仅由独立智能体记录  <- EVIDENCE.json
+[PASS] 人类签名字段仍为空  <- authorization-receipt.signedBy
+[PASS] gate_state.current 为历史态或 A-09 上限  <- ontology-split/LOOP.yaml:19
+[PASS] agent_must_not 原文保留  <- ontology-split/LOOP.yaml:70-76
+[PASS] owner_activated 仍 BLOCKED  <- ontology-split/LOOP.yaml:53-60
+[PASS] wave_0 仍 BLOCKED  <- ontology-split/LOOP.yaml:53-60
+[PASS] 基线本体哈希未漂移  <- gits-core.owl.ttl
+[PASS] 四条 migration_status 未改  <- CONTRACT_INDEX.yaml
+[PASS] 独立判定载体未被实现侧改写  <- evidence/gk-ke-semantic-consumption/observations.json
+[PASS] hard veto 第 36 行原文保留  <- 三方评审:36
+[PASS] hard veto 第 62 行原文保留  <- 三方评审:62
+[PASS] hard veto 第 79 行原文保留  <- 三方评审:79
+W13-runtime-abox-test: PASS (37/37)
+EXIT_CODE=0

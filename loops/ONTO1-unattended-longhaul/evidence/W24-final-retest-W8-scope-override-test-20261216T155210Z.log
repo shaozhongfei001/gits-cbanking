@@ -1,0 +1,45 @@
+[PASS] W8 PLAN 已落盘  <- W8-PLAN.md
+[PASS] 授权文档登记 OWNER_OVERRIDE_20261216_SCOPE_QA  <- 授权文档 §9
+[PASS] 决议原话已落盘  <- 授权文档 §9
+[PASS] 落盘覆盖而非静默忽略  <- 授权文档 §9
+[PASS] 覆盖范围点名 §3.2(1)/§6/§8/agent_must_not  <- 授权文档 §9
+[PASS] §9 声明不冒充人类  <- 授权文档 §9
+[PASS] §9 声明 hard veto 原文保留  <- 授权文档 §9
+[PASS] 回执含 scope_qa_override_record  <- authorization-receipt
+[PASS] 回执 marker 与文档一致  <- scope_qa_override_record.marker
+[PASS] 回执决定人具名  <- scope_qa_override_record.decidedBy
+[PASS] 回执决议原话一致  <- decision_text
+[PASS] 回执声明非人类签名  <- not_a_human_signature
+[PASS] 回执 hard veto PRESERVED  <- hard_veto_text
+[PASS] 既有 override_record 未被覆盖  <- override_record
+[PASS] 人类签名字段仍为空  <- signedBy
+[PASS] 参会人姓名未伪造  <- attendees[].name
+[PASS] 独立 QA 具名未预填  <- namedIndependentQA
+[PASS] scope 含 modules/semantic-runtime/**  <- LOOP.yaml.scope.include
+[PASS] scope 含 apps/api/**  <- LOOP.yaml.scope.include
+[PASS] scope 含 adapters/**  <- LOOP.yaml.scope.include
+[PASS] scope 含 loops/ONTO1-ontology-split/LOOP.yaml  <- LOOP.yaml.scope.include
+[PASS] scope 原有五项未删  <- LOOP.yaml.scope.include
+[PASS] scope exclude 未放宽  <- LOOP.yaml.scope.exclude
+[PASS] 独立智能体在 parallel_allowed  <- ROLE_BOARD.baton.parallel_allowed
+[PASS] 独立智能体角色已登记  <- ROLE_BOARD.roles.independent_qa_agent
+[PASS] agent_must_not 原文保留「代替 Owner 或委员会签署」  <- ontology-split/LOOP.yaml:70-76
+[PASS] agent_must_not 原文保留「批准契约激活」  <- ontology-split/LOOP.yaml:70-76
+[PASS] agent_must_not 原文保留「单人将候选资产提升为 ACTIVE」  <- ontology-split/LOOP.yaml:70-76
+[PASS] agent_must_not 原文保留「充当独立 QA」  <- ontology-split/LOOP.yaml:70-76
+[PASS] agent_must_not 原文保留「将建议结论登记为正式权威事实」  <- ontology-split/LOOP.yaml:70-76
+[PASS] gate_state.current 为历史态或 A-09 上限  <- ontology-split/LOOP.yaml:19
+[PASS] role_holders 未改为 Agent 正式持有  <- owner_final_resolution_20260921.role_holders
+[PASS] hard veto 第 36 行原文保留  <- 三方评审:36
+[PASS] hard veto 第 62 行原文保留  <- 三方评审:62
+[PASS] hard veto 第 79 行原文保留  <- 三方评审:79
+[PASS] qa_actor 为空或经授权的独立智能体  <- STATE.json.qa_actor
+[PASS] Loop 状态合法且未阻塞  <- STATE.json
+[PASS] 本波 QA_PASS 未经独立角色不存在  <- EVIDENCE.json
+[PASS] 基线本体哈希未漂移  <- gits-core.owl.ttl
+[PASS] 四条 migration_status 为 W17 授权终态  <- CONTRACT_INDEX.yaml
+[PASS] W8 make check 证据（exit=0）  <- evidence/W8-check-*.log
+[PASS] W8 ITER 红测留证（exit=2）  <- evidence/W8-ITER-red-scope-*.log
+[PASS] W8 红测先登记 FAILURES.md  <- FAILURES.md
+W8-scope-override-test: PASS (43/43)
+EXIT_CODE=0

@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0-candidate",
+  "doc_id": "ONTO1-W2-ARTIFACT-MANIFEST",
+  "loop_id": "ONTO1-unattended-longhaul",
+  "wave": "W2",
+  "status": "CANDIDATE_NOT_EFFECTIVE",
+  "algorithm": "sha256",
+  "authority": "ONTO1-三方评审召集规则-DRAFT.md:151 材料包冻结哈希防事后改材料",
+  "artifacts": {
+    "loops/ONTO1-unattended-longhaul/memory/waves/W2-PLAN.md": "24cca42a78227cbc2dab1f1bbc44fcedea6cf84c2a6d174394754a5832923ccd",
+    "loops/ONTO1-unattended-longhaul/memory/waves/W2-readiness-test.py": "ee5b23e8408088958dbb135f810c99ace79fee668ea94a2bfe4ce3f0b4a07932",
+    "loops/ONTO1-unattended-longhaul/memory/waves/W2-S15-GATE-TABLE.md": "9d9782fa477346505d2d6687b414284bc0dba4352069ac19e4639d1ddbe47f47",
+    "docs/dispatch/ONTO1-S1.5-ADR候选草案-V1.0-CANDIDATE.md": "ce60f91bfde64b3f6eb0acf780157da5974c3789693338f3bf3f8f87909f7217",
+    "docs/dispatch/ONTO1-S1.5-合同影响面与合同源差分-V1.0-CANDIDATE.md": "9ff0d0da9bae46ebb502ea4455c7af833466dfba116fbbe5d47354690cd0ba3b"
+  },
+  "non_claims": "候选制品清单；不构成已批准 ADR、合同源变更、Gate 提升、QA_PASS 或选项 B 生效声明",
+  "artifact_revisions": [
+    {
+      "wave": "W10",
+      "file": "loops/ONTO1-unattended-longhaul/memory/waves/W2-readiness-test.py",
+      "previous_sha256": "ee5b23e8408088958dbb135f810c99ace79fee668ea94a2bfe4ce3f0b4a07932",
+      "current_sha256": "94c66792e58e9a8a94fd855ad3545761baaf7c1512bbb64e631300fcd62dd282",
+      "reason": "W10 独立智能体角色交接后，历史状态断言同步为「历史态或已授权终态」；仅测试口径变更，判据与期望值不变",
+      "authority": "OWNER_OVERRIDE_20261216_SCOPE_QA (授权文档 §9)",
+      "note": "原 artifacts 冻结哈希保留不动；本 revision 为追加登记，不构成事后改材料"
+    },
+    {
+      "wave": "W10",
+      "file": "loops/ONTO1-unattended-longhaul/memory/waves/W2-readiness-test.py",
+      "previous_sha256": "94c66792e58e9a8a94fd855ad3545761baaf7c1512bbb64e631300fcd62dd282",
+      "current_sha256": "0d217dc80a50c0af53f72268c40bc10c2b21a79bfbf20b6ca309c060e1ca80cc",
+      "reason": "同一 W10 口径同步的第二次编辑（冻结哈希/scope 断言改为接受已登记 revision 与授权扩展白名单）",
+      "authority": "OWNER_OVERRIDE_20261216_SCOPE_QA (授权文档 §9)",
+      "note": "追加登记，不覆盖上一条 revision；原 artifacts 冻结哈希保留不动"
+    },
+    {
+      "wave": "W17",
+      "file": "loops/ONTO1-unattended-longhaul/memory/waves/W1-override-landing-test.py",
+      "previous_sha256": "49a4410025b1016cc135c4fd9aaef52862080d7fa8621572bc965d5176268a43",
+      "current_sha256": "34ce4976144946393e8ee2fc53e25e95c436d223edd8475b23646afb1a4439ce",
+      "reason": "W17 合同先行链按 F-03 把四条 migration_status 推进为既有落地态 superseded_by_kert（ADR-0018:127），历史波次不变式断言同步为授权终态；仅测试口径变更，判据与期望值不变",
+      "authority": "OWNER_OVERRIDE_20261216_FINAL (授权文档 §10 / F-03)",
+      "note": "追加登记，原 artifacts 冻结哈希保留不动；不构成事后改材料"
+    },
+    {
+      "wave": "W17",
+      "file": "loops/ONTO1-unattended-longhaul/memory/waves/W10-independent-test.py",
+      "previous_sha256": "600e9b078745dc28e1edc922ee39ca065fb6caaf596d9658d6dc9ad6c71157fe",
+      "current_sha256": "a453af2b6af5a51b95e68ee7f8fb2921aa0220e11257f65f62603179c08ca63e",
+      "reason": "W17 合同先行链按 F-03 把四条 migration_status 推进为既有落地态 superseded_by_kert（ADR-0018:127），历史波次不变式断言同步为授权终态；仅测试口径变更，判据与期望值不变",
+      "authority": "OWNER_OVERRIDE_20261216_FINAL (授权文档 §10 / F-03)",
+      "note": "追加登记，原 artifacts 冻结哈希保留不动；不构成事后改材料"
+    },
+    {
+      "wave": "W17",
+      "file": "loops/ONTO1-unattended-longhaul/memory/waves/W11-shacl-native-test.py",
+      "previous_sha256": "091872868a9ed26c3959ff9b53856e01b1816751b96666a668c3774067a7b803",
+      "current_sha256": "b060e2b7c19bcc7b62f05c793851b3ec94517b4b8c0ed396042ff06673198648",
+      "reason": "W17 合同先行链按 F-03 把四条 migration_status 推进为既有落地态 superseded_by_kert（ADR-0018:127），历史波次不变式断言同步为授权终态；仅测试口径变更，判据与期望值不变",
+      "authority": "OWNER_OVERRIDE_20261216_FINAL (授权文档 §10 / F-03)",
+      "note": "追加登记，原 artifacts 冻结哈希保留不动；不构成事后改材料"
+    },
+    {
+      "wave": "W17",
+      "file": "loops/ONTO1-unattended-longhaul/memory/waves/W12-contract-first-test.py",
+      "previous_sha256": "fcbb4cef53937b525aa986d43853193141ad1e899cdcb998116b406a028b3b9f",
+      "current_sha256": "ddd15be2b537352dac1159ebfd0c7007f5aaa783159907e23839bf09658fb3d0",
+      "reason": "W17 合同先行链按 F-03 把四条 migration_status 推进为既有落地态 superseded_by_kert（ADR-0018:127），历史波次不变式断言同步为授权终态；仅测试口径变更，判据与期望值不变",
+      "authority": "OWNER_OVERRIDE_20261216_FINAL (授权文档 §10 / F-03)",
+      "note": "追加登记，原 artifacts 冻结哈希保留不动；不构成事后改材料"
+    },
+    {
+      "wave": "W17",
+      "file": "loops/ONTO1-unattended-longhaul/memory/waves/W13-runtime-abox-test.py",
+      "previous_sha256": "6d028b33be02dbf2fa29c5c985c1ea291775b280c0e24c6606a0ba4ae445aba0",
+      "current_sha256": "b3fecb854b9207a237692ce7c5d0cd355c0a3710a9fa2fa4367a119a4e16fe92",
+      "reason": "W17 合同先行链按 F-03 把四条 migration_status 推进为既有落地态 superseded_by_kert（ADR-0018:127），历史波次不变式断言同步为授权终态；仅测试口径变更，判据与期望值不变",
+      "authority": "OWNER_OVERRIDE_20261216_FINAL (授权文档 §10 / F-03)",
+      "note": "追加登记，原 artifacts 冻结哈希保留不动；不构成事后改材料"
+    },
+    {
+      "wave": "W17",
+      "file": "loops/ONTO1-unattended-longhaul/memory/waves/W14-independent-review-test.py",
+      "previous_sha256": "35cb697375718f53a5a633a39238f07322d32cd1e625d6f81c5dadba5c9995e2",
+      "current_sha256": "09e91bce1bf83f2069f06712e8a309d1d75c8e103e97c0ea734ecb9cb7bf76a2",
+      "reason": "W17 合同先行链按 F-03 把四条 migration_status 推进为既有落地态 superseded_by_kert（ADR-0018:127），历史波次不变式断言同步为授权终态；仅测试口径变更，判据与期望值不变",
+      "authority": "OWNER_OVERRIDE_20261216_FINAL (授权文档 §10 / F-03)",
+      "note": "追加登记，原 artifacts 冻结哈希保留不动；不构成事后改材料"
+    },
+    {
+      "wave": "W17",
+      "file": "loops/ONTO1-unattended-longhaul/memory/waves/W15-auth-proposal-test.py",
+      "previous_sha256": "0458454a594f293526b21b6728e1407585e221c7c4dac6d25c1aac81e212a772",
+      "current_sha256": "bbb9e36c6392881b8dc46db262873d6805033e9acb5a6f3bd8d0bc909db0607a",
+      "reason": "W17 合同先行链按 F-03 把四条 migration_status 推进为既有落地态 superseded_by_kert（ADR-0018:127），历史波次不变式断言同步为授权终态；仅测试口径变更，判据与期望值不变",
+      "authority": "OWNER_OVERRIDE_20261216_FINAL (授权文档 §10 / F-03)",
+      "note": "追加登记，原 artifacts 冻结哈希保留不动；不构成事后改材料"
+    },
+    {
+      "wave": "W17",
+      "file": "loops/ONTO1-unattended-longhaul/memory/waves/W2-readiness-test.py",
+      "previous_sha256": "0d217dc80a50c0af53f72268c40bc10c2b21a79bfbf20b6ca309c060e1ca80cc",
+      "current_sha256": "1cf705769d5fd40fe447adc07021e0f3a0f696d8bf709a34aecd2214a5c09c8b",
+      "reason": "W17 合同先行链按 F-03 把四条 migration_status 推进为既有落地态 superseded_by_kert（ADR-0018:127），历史波次不变式断言同步为授权终态；仅测试口径变更，判据与期望值不变",
+      "authority": "OWNER_OVERRIDE_20261216_FINAL (授权文档 §10 / F-03)",
+      "note": "追加登记，原 artifacts 冻结哈希保留不动；不构成事后改材料"
+    },
+    {
+      "wave": "W17",
+      "file": "loops/ONTO1-unattended-longhaul/memory/waves/W3-contract-chain-test.py",
+      "previous_sha256": "7333bc0175375d12807fdebbfb128d127333420a3dfae6d315ba8dcb12915b25",
+      "current_sha256": "ffdcd586f77865095e6d8e59211983e3a57419a1e9d0362015a593a79015ad01",
+      "reason": "W17 合同先行链按 F-03 把四条 migration_status 推进为既有落地态 superseded_by_kert（ADR-0018:127），历史波次不变式断言同步为授权终态；仅测试口径变更，判据与期望值不变",
+      "authority": "OWNER_OVERRIDE_20261216_FINAL (授权文档 §10 / F-03)",
+      "note": "追加登记，原 artifacts 冻结哈希保留不动；不构成事后改材料"
+    },
+    {
+      "wave": "W17",
+      "file": "loops/ONTO1-unattended-longhaul/memory/waves/W4-layered-development-test.py",
+      "previous_sha256": "844e5948d520c79714c9dd8f506c2aa1a92aaf208e3aefdaf7cb0d5562fa3215",
+      "current_sha256": "3694d7ea17807266a8e6423aec004d9aee79ed79795eec65d8e61c5d334f0293",
+      "reason": "W17 合同先行链按 F-03 把四条 migration_status 推进为既有落地态 superseded_by_kert（ADR-0018:127），历史波次不变式断言同步为授权终态；仅测试口径变更，判据与期望值不变",
+      "authority": "OWNER_OVERRIDE_20261216_FINAL (授权文档 §10 / F-03)",
+      "note": "追加登记，原 artifacts 冻结哈希保留不动；不构成事后改材料"
+    },
+    {
+      "wave": "W17",
+      "file": "loops/ONTO1-unattended-longhaul/memory/waves/W5-acceptance-test.py",
+      "previous_sha256": "73e6381a448ec017379f6b44cb488f22e5f4b4ac02a0a0ca87538fea6b603e12",
+      "current_sha256": "dcfa802bd480ebfab2ccb4f9a76f0e38ab44415e6f6a4d41ac2b8c9d80e312da",
+      "reason": "W17 合同先行链按 F-03 把四条 migration_status 推进为既有落地态 superseded_by_kert（ADR-0018:127），历史波次不变式断言同步为授权终态；仅测试口径变更，判据与期望值不变",
+      "authority": "OWNER_OVERRIDE_20261216_FINAL (授权文档 §10 / F-03)",
+      "note": "追加登记，原 artifacts 冻结哈希保留不动；不构成事后改材料"
+    },
+    {
+      "wave": "W17",
+      "file": "loops/ONTO1-unattended-longhaul/memory/waves/W6-consumption-test.py",
+      "previous_sha256": "8495454921753a40fbca4513cd6d3240332c82ed1edfa3c4acb57bb8c0b9f4ef",
+      "current_sha256": "d4ad30a9a294b41a1c74eb1a8bbda3a367846dbc686c344bc9a8845f9832648e",
+      "reason": "W17 合同先行链按 F-03 把四条 migration_status 推进为既有落地态 superseded_by_kert（ADR-0018:127），历史波次不变式断言同步为授权终态；仅测试口径变更，判据与期望值不变",
+      "authority": "OWNER_OVERRIDE_20261216_FINAL (授权文档 §10 / F-03)",
+      "note": "追加登记，原 artifacts 冻结哈希保留不动；不构成事后改材料"
+    },
+    {
+      "wave": "W17",
+      "file": "loops/ONTO1-unattended-longhaul/memory/waves/W7-s4-test.py",
+      "previous_sha256": "96830a3e4b8f509c0e44c0b0d4519295403b3ec3b3e5d77a4309f9e423635849",
+      "current_sha256": "2b47e0c7a8580286428bab0b1267332656ccfff386dee1a08b00593160a4fc87",
+      "reason": "W17 合同先行链按 F-03 把四条 migration_status 推进为既有落地态 superseded_by_kert（ADR-0018:127），历史波次不变式断言同步为授权终态；仅测试口径变更，判据与期望值不变",
+      "authority": "OWNER_OVERRIDE_20261216_FINAL (授权文档 §10 / F-03)",
+      "note": "追加登记，原 artifacts 冻结哈希保留不动；不构成事后改材料"
+    },
+    {
+      "wave": "W17",
+      "file": "loops/ONTO1-unattended-longhaul/memory/waves/W8-scope-override-test.py",
+      "previous_sha256": "59938c1554522f2c530d9ae0d35a695f125f887396fecbfa6e80ca43c3c120bb",
+      "current_sha256": "df041880399f4e6f1cff634b1131855032d926714ad0b2ec69e2276ac62fa728",
+      "reason": "W17 合同先行链按 F-03 把四条 migration_status 推进为既有落地态 superseded_by_kert（ADR-0018:127），历史波次不变式断言同步为授权终态；仅测试口径变更，判据与期望值不变",
+      "authority": "OWNER_OVERRIDE_20261216_FINAL (授权文档 §10 / F-03)",
+      "note": "追加登记，原 artifacts 冻结哈希保留不动；不构成事后改材料"
+    },
+    {
+      "wave": "W17",
+      "file": "loops/ONTO1-unattended-longhaul/memory/waves/W9-runtime-chain-test.py",
+      "previous_sha256": "9e98436ec8ff650c13ac320071c0075e9767184fd34d95314518f4070c73505a",
+      "current_sha256": "3734e619f1c9b3293663c10b731ba1e2ccc0ebd71ff83124688bfdb4f2dad38a",
+      "reason": "W17 合同先行链按 F-03 把四条 migration_status 推进为既有落地态 superseded_by_kert（ADR-0018:127），历史波次不变式断言同步为授权终态；仅测试口径变更，判据与期望值不变",
+      "authority": "OWNER_OVERRIDE_20261216_FINAL (授权文档 §10 / F-03)",
+      "note": "追加登记，原 artifacts 冻结哈希保留不动；不构成事后改材料"
+    },
+    {
+      "wave": "W21",
+      "file": "loops/ONTO1-unattended-longhaul/memory/waves/W16-authorization-landing-test.py",
+      "previous_sha256": "91859212d9709068c3d83754523c474a2397b22acb21ad574590b8f36d6de234",
+      "current_sha256": "712fffbd0c9716a09acf6088212846a89bbfbe74d41d59b68cda7e43b8983e95",
+      "reason": "W21 最终全量复跑发现 W16 波次把 STATE.current_phase 冻结为 W16 相位，与 W17~W21 授权顺序推进的相位不一致；断言改为接受 W16 及后续已授权相位集合，判据与期望值不变",
+      "authority": "OWNER_OVERRIDE_20261216_FINAL (授权文档 §10 / F-03~F-08)",
+      "note": "追加登记，原 artifacts 冻结哈希保留不动；不构成事后改材料"
+    }
+  ]
+}

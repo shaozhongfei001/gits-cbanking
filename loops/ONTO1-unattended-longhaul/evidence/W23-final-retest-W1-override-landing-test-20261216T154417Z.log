@@ -1,0 +1,16 @@
+[PASS] §6 决议登记含 OWNER_OVERRIDE_20261216  <- /home/szf/dev/gits-cbanking/docs/dispatch/ONTO1-一次性授权请求与AI主导本体设计建议-V1.0-CANDIDATE.md
+[PASS] §6 决议登记含 邵钟飞  <- /home/szf/dev/gits-cbanking/docs/dispatch/ONTO1-一次性授权请求与AI主导本体设计建议-V1.0-CANDIDATE.md
+[PASS] §6 决议登记含 不删除  <- /home/szf/dev/gits-cbanking/docs/dispatch/ONTO1-一次性授权请求与AI主导本体设计建议-V1.0-CANDIDATE.md
+[PASS] §6 决议登记含 不代签  <- /home/szf/dev/gits-cbanking/docs/dispatch/ONTO1-一次性授权请求与AI主导本体设计建议-V1.0-CANDIDATE.md
+[PASS] §6 决议登记含 不记 `QA_PASS`  <- /home/szf/dev/gits-cbanking/docs/dispatch/ONTO1-一次性授权请求与AI主导本体设计建议-V1.0-CANDIDATE.md
+[PASS] 回执 A-03 已按 Owner 决议覆盖  <- authorizationScope.A-03
+[PASS] 回执含 override_record  <- override_record
+[PASS] 回执未伪造签名  <- signedBy
+[PASS] Loop 已解除阻塞或进入独立判定态  <- STATE.json.status/blocked
+[PASS] qa_actor 为空或经授权的独立智能体（不代签独立 QA）  <- STATE.json.qa_actor
+[PASS] hard veto 第 36 行原文保留  <- docs/governance/ONTO1-三方评审召集规则-DRAFT.md:36
+[PASS] hard veto 第 62 行原文保留  <- docs/governance/ONTO1-三方评审召集规则-DRAFT.md:62
+[PASS] hard veto 第 79 行原文保留  <- docs/governance/ONTO1-三方评审召集规则-DRAFT.md:79
+[PASS] 未自造 migration_status 词汇（W17 授权终态）  <- specs/CONTRACT_INDEX.yaml
+W1-override-landing-test: PASS (14/14)
+EXIT_CODE=0

@@ -1,0 +1,27 @@
+LOOP=ONTO1-unattended-longhaul
+GATE=S1.5 权威迁移 Gate 前置核验（R2 §3 :140 / §0 :39）
+COMMIT=b72b8bb2775237a3237346122cde28ebe790fbf7
+TARGET_STATE=OPTION_B (L1 A-Box 权威正式迁入 Leibniz-KERT)
+--- ① 已批准 ADR（目标形态变更） ---
+① STATUS=ABSENT (无已批准 ADR 记录目标形态变更为选项 B；现有 ADR-ONTO1-namespace-neutral-iri-DRAFT.md 为 DRAFT)
+--- ② T-8 数据平台方书面同意回执 ---
+./loops/ONTO1-unattended-longhaul/evidence/W0-ITER-red-S15-preconditions-20261216T020711Z.log:7:--- ② T-8 数据平台方书面同意回执 ---
+② STATUS=ABSENT (全仓无书面同意回执；hard veto 条目仍在 ONTO1-三方评审召集规则-DRAFT.md:36,62,79)
+--- ③ CONTRACT_INDEX 权威条目变更 ---
+134:      "migration_status": "pending_kert_landing"
+178:      "migration_status": "pending_kert_landing"
+196:      "migration_status": "pending_kert_landing"
+214:      "migration_status": "pending_kert_landing"
+③ STATUS=NOT_CHANGED (4 条仍 pending_kert_landing)
+--- ④ 专用 Loop / 数据所有者授权 ---
+3:  "loop_id": "ONTO1-unattended-longhaul",
+5:  "status": "in_progress",
+52:  "mode": "longhaul"
+④ 专用 Loop=EXISTS / 数据所有者授权=ABSENT
+--- ⑤ hard veto 条目完整性 ---
+| **数据平台方** | L1 A-Box 权威（客户/法人/集团/产品身份）、数据投影 | 数据 Owner（D4）+ 源系统代表 | 涉及 L1 实例权威或投影的决议**不得通过** |
+| T-8 | 数据投影合同生效（D4 域） | A-Box 权威不可由 GITS/KERT 自定 | 设计 §3.2 |
+| L1 实例权威 / 投影生效 | **数据平台方** | 设计 §3.2：GITS/KERT 只持授权投影 |
+⑤ STATUS=INTACT (未删除、未改写)
+VERDICT=NOT_EFFECTIVE / HUMAN_GATE / BLOCKED
+EXIT_CODE=2

@@ -1,0 +1,30 @@
+LOOP=ONTO1-unattended-longhaul
+GATE=W4-ITER-red
+COMMIT=b72b8bb2775237a3237346122cde28ebe790fbf7
+[PASS] W4 PLAN 已落盘  <- W4-PLAN.md
+[PASS] 合同已注册 CTR-ONTO1-ABOX-001  <- CONTRACT_INDEX.yaml
+[FAIL] 合同已注册 CTR-ONTO1-LAYERS-001  <- CONTRACT_INDEX.yaml
+[FAIL] 合同已注册 CTR-ONTO1-SKOS-001  <- CONTRACT_INDEX.yaml
+[FAIL] 四层发布合同源存在  <- /home/szf/dev/gits-cbanking/specs/ontology/layer-publication.schema.json
+[FAIL] SKOS 词表源存在  <- /home/szf/dev/gits-cbanking/specs/semantic/task-type-scheme.ttl
+[FAIL] L1 发布实例存在  <- /home/szf/dev/gits-cbanking/specs/ontology/instances/layer-L1.json
+[FAIL] L2 发布实例存在  <- /home/szf/dev/gits-cbanking/specs/ontology/instances/layer-L2.json
+[FAIL] L3 发布实例存在  <- /home/szf/dev/gits-cbanking/specs/ontology/instances/layer-L3.json
+[FAIL] L4 发布实例存在  <- /home/szf/dev/gits-cbanking/specs/ontology/instances/layer-L4.json
+[FAIL] KERT 侧权威定义已落  <- /home/szf/dev/Leibniz-KERT/specs/ontology/l1-abox-authority/L1-ABOX-AUTHORITY.json
+[FAIL] KERT 侧落地说明已落  <- /home/szf/dev/Leibniz-KERT/specs/ontology/l1-abox-authority/LANDING.md
+[FAIL] ADR 已落正式路径  <- /home/szf/dev/gits-cbanking/docs/adr/ADR-ONTO1-L1-ABOX-AUTHORITY-KERT.md
+[FAIL] 四层归一化制品已生成  <- /home/szf/dev/gits-cbanking/generated/ontology/layer-publication.schema.json
+[FAIL] W4 generate/check 证据齐备  <- evidence/W4-*.log
+[PASS] qa_actor 仍为空  <- STATE.json.qa_actor
+[PASS] 未记 QA_PASS  <- EVIDENCE.json
+[PASS] 未伪造签名  <- authorization-receipt.signedBy
+[PASS] gate_state.current 未提升  <- ontology-split/LOOP.yaml:19
+[PASS] 基线本体哈希未漂移  <- gits-core.owl.ttl
+[PASS] 四条 migration_status 未改  <- CONTRACT_INDEX.yaml
+[PASS] hard veto 第 36 行原文保留  <- 三方评审:36
+[PASS] hard veto 第 62 行原文保留  <- 三方评审:62
+[PASS] hard veto 第 79 行原文保留  <- 三方评审:79
+W4-layered-development-test: FAIL (11/24)
+FAILED_CHECKS=合同已注册 CTR-ONTO1-LAYERS-001; 合同已注册 CTR-ONTO1-SKOS-001; 四层发布合同源存在; SKOS 词表源存在; L1 发布实例存在; L2 发布实例存在; L3 发布实例存在; L4 发布实例存在; KERT 侧权威定义已落; KERT 侧落地说明已落; ADR 已落正式路径; 四层归一化制品已生成; W4 generate/check 证据齐备
+EXIT_CODE=2

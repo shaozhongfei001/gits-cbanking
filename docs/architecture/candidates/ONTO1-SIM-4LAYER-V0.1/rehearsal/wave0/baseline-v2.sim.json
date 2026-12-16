@@ -1,0 +1,81 @@
+{
+  "baselineCommit": "71169042227ce86f870cea81b50f77bf985ffe7f",
+  "checklist": [
+    {
+      "anchor": "A4 基线本体",
+      "input": "specs/semantic/gits-core.owl.ttl",
+      "sha256": "705578d6324abd0c1bd2bd670e6f3c0ffd8e04c358d0134246c89a3acfc38d00",
+      "status": "READY"
+    },
+    {
+      "anchor": "A1 映射表",
+      "input": "docs/review/ARCH-ONTO-2026-001-rereview-package/04-基线32项映射表.md",
+      "sha256": "c4f00811701216acf4bbe15a598f7c18c7be006b92391729675d18aad3e6d505",
+      "status": "READY"
+    },
+    {
+      "anchor": "A2 产品实例",
+      "input": "specs/knowledge-architecture/instances/product/products.ttl",
+      "sha256": "e1b6e09e57d5834aa8c9b33ad016d91a5e59295480ade5ba55bba843f107c514",
+      "status": "READY"
+    },
+    {
+      "anchor": "A3 客户种子",
+      "input": "demo-bootstrap/bundle/gits/db-migration/h2/V018__customer_seed_data.sql",
+      "sha256": "7dcef62b2b761d37184000645a041e87888f734c25d9e1648bb4e6d17baa84da",
+      "status": "READY"
+    },
+    {
+      "anchor": "A5 任务种子",
+      "input": "scenario/seed/06_interactions/tasks.jsonl",
+      "sha256": "52572c1c0a924545a6f013b1b67783d0c06b41fa1943f47b0a6c61472a773f0c",
+      "status": "READY"
+    },
+    {
+      "anchor": "A11 已签署 14",
+      "reason": "签署栏全空白，V1~V9 未判定",
+      "status": "BLOCKING"
+    }
+  ],
+  "failureConditions": [
+    "IRI 差异",
+    "计数不符",
+    "扫描缺漏"
+  ],
+  "inputs": {
+    "baseline_owl": {
+      "path": "specs/semantic/gits-core.owl.ttl",
+      "sha256": "705578d6324abd0c1bd2bd670e6f3c0ffd8e04c358d0134246c89a3acfc38d00"
+    },
+    "customer_seed": {
+      "path": "demo-bootstrap/bundle/gits/db-migration/h2/V018__customer_seed_data.sql",
+      "sha256": "7dcef62b2b761d37184000645a041e87888f734c25d9e1648bb4e6d17baa84da"
+    },
+    "mapping_table": {
+      "path": "docs/review/ARCH-ONTO-2026-001-rereview-package/04-基线32项映射表.md",
+      "sha256": "c4f00811701216acf4bbe15a598f7c18c7be006b92391729675d18aad3e6d505"
+    },
+    "product_instances": {
+      "path": "specs/knowledge-architecture/instances/product/products.ttl",
+      "sha256": "e1b6e09e57d5834aa8c9b33ad016d91a5e59295480ade5ba55bba843f107c514"
+    },
+    "projection_config": {
+      "path": "specs/knowledge-architecture/instances/product/projection-config.json",
+      "sha256": "50989536392dbefce42df56c197ffd626fd784a39f400a84afc17f57b376db08"
+    },
+    "sim_product_relations": {
+      "path": "specs/knowledge-architecture/instances/product/sim/product-relations.SIM.ttl",
+      "sha256": "d63f504ba4ab64181be2d01736455f2253347129174fd2a925b70cd547acdc5d"
+    },
+    "task_seed": {
+      "path": "scenario/seed/06_interactions/tasks.jsonl",
+      "sha256": "52572c1c0a924545a6f013b1b67783d0c06b41fa1943f47b0a6c61472a773f0c"
+    },
+    "unresolved_references": {
+      "path": "specs/knowledge-architecture/instances/product/UNRESOLVED.json",
+      "sha256": "4ccde4aed0d9468a01193d54c97471864abb78f9e92f5c5c7cf165f76e4f40f4"
+    }
+  },
+  "scenarioAsOf": "2026-12-11",
+  "status": "SIMULATION_ONLY / NOT_AUTHORITATIVE / SIM_REHEARSAL / NOT_EFFECTIVE"
+}

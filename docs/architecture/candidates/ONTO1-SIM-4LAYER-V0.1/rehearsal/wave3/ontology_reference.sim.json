@@ -1,0 +1,18 @@
+{
+  "contentSha256": {
+    "L1": "4f70ab04489b43096b4430cb319c1710873b13589784563ee17e9ac0464782a5",
+    "L2": "485c915a5f70b5ead66bbe5fe4abf82698b1066e19fa6ec6ce43e3f83ff65cbf",
+    "L3": "543c79c7eb32c853489d73528af23a27776b62a86b83b1a7f82d635fa7f7585e",
+    "L4": "a04d028e312cdacfaa7ae67ae964b0af194fa9f0244d83a703c966667da9f7c1"
+  },
+  "contractIds": [
+    "CTR-SEM-003",
+    "CTR-SEM-004",
+    "CTR-SEM-005"
+  ],
+  "kertProductionPinUntouched": true,
+  "oldPinPreserved": true,
+  "planHash": "f0ba514369d5d243399471d07b38edc98e1dc071fb5e5ccdfce49d804432ed02",
+  "status": "SIMULATION_ONLY / NOT_AUTHORITATIVE / SIM_REHEARSAL / NOT_EFFECTIVE",
+  "versionIRI": null
+}
