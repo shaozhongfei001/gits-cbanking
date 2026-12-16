@@ -791,3 +791,14 @@ make: *** [Makefile:25: check] Error 1
 **修复后复核**：`body_checkboxes_x=9`、`body_checkboxes_empty=7`、`d1_d4_ticked=4`、`d1_d4_unticked=0`、`signature_rows_empty=5`、冻结包 `14` sha256 `df2933d1e183b9d50e…`；产物 `docs/dispatch/ONTO1-14签署页-Owner指定值誊写件-V1.0-CANDIDATE.md`（生成时为 `CANDIDATE / NOT_SIGNED / NOT_EFFECTIVE`、签署表仍空；**后续 Owner 点名授权代填后已更新**，见 `memory/OWNER-DECISIONS-2026-09-21-LANDING.md` §十五）。幂等复跑两次哈希一致。
 
 **复核发现（既存口径差，非本轮引入、非 Gate 失败）**：`onto1_signature_verify.py --verify <归档件>` 输出 `verdict=INCOMPLETE` / `seats_filled=1` / `v8_verdict=FAIL` —— 工具 `REQUIRED_SEATS` 用新版四席名，14 号签署表沿用旧版角色名（`ROLE_BOARD.yaml:230` 已登记未决项）。V6 与改写后 V8 的**文本判据**满足；本轮未擅自改工具、签署页或重发 V1.2 包，处置方式待 Owner 决定。
+
+## 20261216T155500Z｜`git push origin main` 失败（origin 为只读迁移 bundle）
+
+- Loop ID: `ONTO1-unattended-longhaul`；Gate: `git-push-origin`；提交哈希: `be6b83283607100f78fa26d21677da834a3aad96`（推送 GitHub 成功后）
+- Command: `git push origin main`（另以 `git push --verbose origin main` 复现）
+- Exit: `1`；输出 `Pushing to /home/szf/migration/migration-transfer/gits-cbanking-migrate.bundle` + `error: failed to push some refs to '/home/szf/migration/migration-transfer/gits-cbanking-migrate.bundle'`
+- 环境事实：`git remote -v` 中 `origin` 的 fetch/push URL 均为本地 bundle 文件 `/home/szf/migration/migration-transfer/gits-cbanking-migrate.bundle`（152665374 字节，2026-10-27，`git bundle verify` 报 "The bundle records a complete history."）；真正的 GitHub 远端名为 `github`（`git@github.com:shaozhongfei001/gits-cbanking.git`），`main` 跟踪 `github/main`。
+- Classification: `ENVIRONMENT_CONSTRAINT` → 根因：bundle 是只读归档文件，不是可写 Git 远端，git 传输层无法向其 push；**不是**权限/认证失败、不是提交内容问题、不是非快进冲突（`git merge-base --is-ancestor origin/main main` 返回 0，`rev-list --left-right --count origin/main...HEAD` 为 `0 53`，即 origin/main 为祖先、纯快进）。
+- 已完成部分：`make generate` / `make check` / `make security-check` 均 exit 0；568 个文件分 4 个原子提交（`b3e247e`、`1a33589`、`88ccfa2`、`be6b832`）；`git push github main` 成功 `fc4b2e7..be6b832  main -> main`，`github/main` = `main` = `be6b832`。
+- Next（需 Owner 决定，本波不自行处置）：① 把 `origin` 改指向 GitHub 并 `git fetch origin`，使 `origin/main` 真实快进到 `be6b832`；② 保持 `origin` 为只读 bundle，`origin/main` 维持 `9df2ba8` 作历史基线；③ 重新生成迁移 bundle（需写工作区外路径）。**不采用** `git update-ref refs/remotes/origin/main` 伪造远端跟踪引用：`.codebuddy/rules/integration/RULE.mdc:32` 与 `.codebuddy/rules/contract-check/RULE.mdc:32` 用 `BASELINE=origin/main` 做合同漂移基线，伪造会使基线包含本次合同变更本身，掩盖漂移且虚报远端状态。
+- 边界：`NOT_MET` / `INCONCLUSIVE` / `NOT_EVALUATED` / `NOT_EFFECTIVE` / `BLOCKED` 一律如实披露、不计为通过；不代签、不提升门禁、不解锁 `owner_activated`、不宣称生产激活或生产就绪。
